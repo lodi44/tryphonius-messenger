@@ -23,6 +23,13 @@ The week-1 batch below is **implemented** on top of `main`, verified with
 | B2 HTML sanitising + size cap | done | `blog/BlogHtml.kt` (Jsoup safelist, 64 KiB cap), `BlogHtmlTest` |
 | B6 unencrypted-settings contract | done | doc comment + key-contract test in `UnencryptedSettingsImplTest` |
 | B8 update notice (minimal) | done | `updates/Version.kt` + `updates/UpdateChecker.kt`, `ui/UpdateBanner.kt`, opt-in toggle in Settings → Actions, `VersionTest`. Inert until the project publishes `https://briarproject.org/briar-desktop/latest-version.txt` |
+| A7 expiry as policy, not a lock | done | `expiration/ExpirationUtils.kt`: snapshot builds never expire, release builds warn 60 days ahead and afterwards show a permanent banner with a download button — no forced stop any more (`expiration/ExpirationBanner.kt`, `ui/BriarUi.kt`) |
+| B3 clipboard hygiene | done | handshake links are cleared from the clipboard after 60 s unless something else was copied (`contact/add/remote/AddContactDialog.kt`); the clipboard is only read when the user presses *paste* |
+| B4 password lifecycle | done | the password is dropped from the view-model state as soon as the database is unlocked (`login/LoginSubViewModel.kt`); the show/hide toggle exists in `androidx/compose/material/OutlinedTextFieldExt.kt` |
+| B7 dependency verification | done | `gradle/verification-metadata.xml`: 368 components / 658 artifacts pinned by SHA-256, including the bundled Tor and lyrebird binaries; a tampered artifact fails the build (verified by flipping a checksum) |
+| C1 connection panel | done | Settings → Connections shows Tor, local network and mailbox state live, with a *Reconnect* action for Tor (`settings/SettingsViewModel.kt`, `settings/SettingDetails.kt`) |
+| C3 non-blocking transport hint | done | `ui/TransportStatusBanner.kt` above the content area when Tor is inactive (silent while connecting or deliberately disabled) |
+| C4 keyboard shortcuts | done | `Ctrl+Q`/`Ctrl+W` close, `F11` toggles maximised (`ui/BriarUi.kt`) |
 
 Two additional bugs were found while implementing:
 
@@ -38,9 +45,12 @@ data directory on a real display — window renders (800×600 default), `logs/br
 written with the directory at 0700, no uncaught exceptions, no update banner while the
 check is disabled.
 
-Not yet implemented: A7 (expiry as build property), A8 (CI/macOS/dependency verification),
-B3–B5, B7, and all of WS-C (C1–C9). Signal that B8 needs a decision: the endpoint does not
-exist yet, so treat it as inert until someone publishes the version file.
+Still open after the second batch: A8 (only Linux CI exists — macOS packaging and signing need
+a real Mac to validate), B5 (Tor configuration posture lives in the bramble submodule and needs
+a fork of it, not a patch here), and the product work in WS-C: C2 (tray icon), C5 (search),
+C6 (drag and drop onto a conversation), C8 (full accessibility audit), C9 (backup/export needs
+core changes). Signal that B8 needs a decision: the endpoint does not exist yet, so treat it as
+inert until someone publishes the version file.
 
 ---
 

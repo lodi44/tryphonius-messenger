@@ -20,6 +20,11 @@ handling, local data handling). Out of scope: the Briar protocol implementation 
 | Area | Measure |
 |---|---|
 | External links | `utils/UrlPolicy` — only `http`/`https`/`mailto`, no user-info, length capped; enforced at the single choke point `DesktopUtils.browseLinkIfSupported`, and unsafe `href`s are dropped before they become clickable |
+| Dependencies | `gradle/verification-metadata.xml` pins 368 components (658 artifacts) to their SHA-256, including the bundled Tor and lyrebird binaries. A replaced or corrupted artifact stops the build |
+| Clipboard | handshake links are removed again after 60 seconds unless something else was copied in the meantime; the clipboard is read only when you press *paste*, never when a dialog opens |
+| Password | the password leaves the UI state as soon as the database is unlocked; it is masked by default with an explicit show/hide toggle |
+| Build lifetime | snapshot builds never expire; release builds warn 60 days before the end of their support window and afterwards show a permanent banner — never a lock-out |
+| Connection state | Settings → Connections shows the live state of every transport and can restart Tor without restarting the app |
 | Remote HTML | `blog/BlogHtml` — Jsoup safelist matching exactly what the renderer supports, 64 KiB cap, truncation marker |
 | Local data | data directory 0700, log directory 0700, crash reports 0600, database encrypted |
 | Uncaught errors | `CrashHandler` logs, writes an owner-only report and shows a dialog instead of dying silently; dialogs are rate-limited |

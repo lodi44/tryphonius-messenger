@@ -109,6 +109,16 @@ tryphonius [--version] [--debug] [-v]… [--data-dir PATH] [--socks-port PORT] [
 * The only optional network request besides messaging is the update check, which is **off
   by default** (Settings → Actions) and contacts `briarproject.org` directly, revealing
   your IP address to that host.
+* Every dependency is pinned to a SHA-256 checksum in `gradle/verification-metadata.xml`,
+  including the bundled Tor and lyrebird binaries.
+
+## Keyboard
+
+| Keys | Action |
+|---|---|
+| `Ctrl+Q`, `Ctrl+W` | Quit (the window geometry is saved) |
+| `F11` | Toggle maximised |
+| `Ctrl+V` | Paste a handshake link (only where a link field is focused) |
 
 More: [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/SECURITY.md](docs/SECURITY.md).
 
@@ -122,6 +132,15 @@ More: [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/SECURITY.md](docs/SECURITY.md
 ```
 
 Requirements, artefact paths and troubleshooting: [docs/BUILDING.md](docs/BUILDING.md).
+
+If you change dependencies, `gradle/verification-metadata.xml` has to be regenerated:
+
+```bash
+./gradlew --write-verification-metadata sha256 briar-desktop:check
+```
+
+Commit the resulting file together with the dependency change, otherwise CI fails — that is
+the point of the pinning.
 Details about the code: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Project documentation
