@@ -21,6 +21,13 @@ package app.tryphonius.desktop.contact
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.contact.add.remote.PendingContactItem
+import app.tryphonius.desktop.conversation.ConversationMessagesReadEvent
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.utils.KLoggerUtils.i
+import app.tryphonius.desktop.utils.clearAndAddAll
+import app.tryphonius.desktop.utils.removeFirst
+import app.tryphonius.desktop.viewmodel.asState
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.connection.ConnectionRegistry
 import org.briarproject.bramble.api.contact.ContactManager
@@ -35,13 +42,6 @@ import org.briarproject.bramble.api.lifecycle.LifecycleManager
 import org.briarproject.briar.api.conversation.ConversationManager
 import org.briarproject.briar.api.conversation.event.ConversationMessageTrackedEvent
 import org.briarproject.briar.api.identity.AuthorManager
-import app.tryphonius.desktop.contact.add.remote.PendingContactItem
-import app.tryphonius.desktop.conversation.ConversationMessagesReadEvent
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.utils.KLoggerUtils.i
-import app.tryphonius.desktop.utils.clearAndAddAll
-import app.tryphonius.desktop.utils.removeFirst
-import app.tryphonius.desktop.viewmodel.asState
 import javax.inject.Inject
 
 class ContactListViewModel

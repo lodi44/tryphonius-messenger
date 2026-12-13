@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Style and unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: ktlint and unit tests
+        run: ./gradlew --no-daemon briar-desktop:check
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: briar-desktop/build/test-results/test/*.xml
+          if-no-files-found: ignore
+
+  package:
+    name: Debian package
+    runs-on: ubuntu-24.04
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-package-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-package-${{ runner.os }}-
+
+      - name: Build .deb
+        run: ./gradlew --no-daemon briar-desktop:pinpitPackageDefaultDebUbuntuNobleX64
+
+      - name: Build Arch package
+        run: |
+          mkdir -p dist
+          cp briar-desktop/build/pinpit/binaries/main-default/linux/x64/deb/*.deb dist/
+          ./utils/create-arch-package.sh
+
+      - name: Smoke test the packaged launcher
+        run: |
+          mkdir -p "$HOME/pkgtest"
+          dpkg-deb -x briar-desktop/build/pinpit/binaries/main-default/linux/x64/deb/*.deb "$HOME/pkgtest"
+          "$HOME/pkgtest/opt/tryphonius/bin/Tryphonius" --version
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: |
+            dist/*.deb
+            dist/*.pkg.tar.zst
+          if-no-files-found: error

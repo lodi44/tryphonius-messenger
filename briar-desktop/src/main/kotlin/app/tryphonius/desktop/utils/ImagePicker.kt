@@ -20,10 +20,10 @@ package app.tryphonius.desktop.utils
 
 import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.graphics.ImageBitmap
-import io.github.oshai.kotlinlogging.KotlinLogging
 import app.tryphonius.desktop.utils.ImageUtils.loadImageBitmap
 import app.tryphonius.desktop.utils.KLoggerUtils.d
 import app.tryphonius.desktop.utils.KLoggerUtils.w
+import io.github.oshai.kotlinlogging.KotlinLogging
 import java.io.FileInputStream
 
 object ImagePicker {

@@ -18,11 +18,11 @@
 
 package app.tryphonius.desktop.viewmodel
 
+import app.tryphonius.desktop.threading.BriarExecutors
 import org.briarproject.bramble.api.db.TransactionManager
 import org.briarproject.bramble.api.event.EventBus
 import org.briarproject.bramble.api.event.EventListener
 import org.briarproject.bramble.api.lifecycle.LifecycleManager
-import app.tryphonius.desktop.threading.BriarExecutors
 
 abstract class EventListenerDbViewModel(
     briarExecutors: BriarExecutors,

@@ -31,10 +31,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.contact.ContactId
-import org.briarproject.bramble.api.identity.AuthorId
-import org.briarproject.briar.api.identity.AuthorInfo
-import org.briarproject.briar.api.identity.AuthorInfo.Status
 import app.tryphonius.desktop.privategroup.sharing.GroupMemberItem
 import app.tryphonius.desktop.ui.TrustIndicatorShort
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
@@ -44,6 +40,10 @@ import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.appendCommaSeparated
 import app.tryphonius.desktop.utils.buildBlankAnnotatedString
 import app.tryphonius.desktop.utils.getRandomAuthorInfo
+import org.briarproject.bramble.api.contact.ContactId
+import org.briarproject.bramble.api.identity.AuthorId
+import org.briarproject.briar.api.identity.AuthorInfo
+import org.briarproject.briar.api.identity.AuthorInfo.Status
 import java.time.Instant
 
 @Suppress("HardCodedStringLiteral")

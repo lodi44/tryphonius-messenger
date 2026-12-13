@@ -20,6 +20,13 @@ package app.tryphonius.desktop.introduction
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.contact.ContactItem
+import app.tryphonius.desktop.contact.ContactsViewModel
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.utils.InternationalizationUtils
+import app.tryphonius.desktop.utils.StringUtils.takeUtf8
+import app.tryphonius.desktop.viewmodel.asState
 import org.briarproject.bramble.api.connection.ConnectionRegistry
 import org.briarproject.bramble.api.contact.ContactId
 import org.briarproject.bramble.api.contact.ContactManager
@@ -30,13 +37,6 @@ import org.briarproject.briar.api.conversation.ConversationManager
 import org.briarproject.briar.api.identity.AuthorManager
 import org.briarproject.briar.api.introduction.IntroductionConstants.MAX_INTRODUCTION_TEXT_LENGTH
 import org.briarproject.briar.api.introduction.IntroductionManager
-import app.tryphonius.desktop.contact.ContactItem
-import app.tryphonius.desktop.contact.ContactsViewModel
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.utils.InternationalizationUtils
-import app.tryphonius.desktop.utils.StringUtils.takeUtf8
-import app.tryphonius.desktop.viewmodel.asState
 import javax.inject.Inject
 
 class IntroductionViewModel

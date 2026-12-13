@@ -18,15 +18,17 @@
 
 package app.tryphonius.desktop.settings
 
-import io.github.oshai.kotlinlogging.KotlinLogging
-import org.briarproject.bramble.api.lifecycle.IoExecutor
 import app.tryphonius.desktop.settings.UnencryptedSettings.Language
 import app.tryphonius.desktop.settings.UnencryptedSettings.Language.DEFAULT
 import app.tryphonius.desktop.settings.UnencryptedSettings.Theme
 import app.tryphonius.desktop.settings.UnencryptedSettings.Theme.AUTO
 import app.tryphonius.desktop.utils.InternationalizationUtils
 import app.tryphonius.desktop.utils.KLoggerUtils.e
+import app.tryphonius.desktop.utils.KLoggerUtils.i
+import app.tryphonius.desktop.utils.KLoggerUtils.w
 import app.tryphonius.desktop.viewmodel.SingleStateEvent
+import io.github.oshai.kotlinlogging.KotlinLogging
+import org.briarproject.bramble.api.lifecycle.IoExecutor
 import java.util.prefs.Preferences
 import kotlin.reflect.KProperty
 
@@ -50,6 +52,9 @@ const val PREF_WINDOW_MAXIMIZED = "windowMaximized" // NON-NLS
 const val PREF_CHECK_FOR_UPDATES = "checkForUpdates" // NON-NLS
 const val PREF_SKIPPED_UPDATE_VERSION = "skippedUpdateVersion" // NON-NLS
 
+/** Preference node of the previous branding, read once to migrate the UI settings. */
+private const val LEGACY_PREFS_NODE = "org/briarproject/briar/desktop/settings" // NON-NLS
+
 class UnencryptedSettingsImpl(
     unencryptedSettingsPostfix: String? = null,
 ) : UnencryptedSettings {
@@ -60,9 +65,32 @@ class UnencryptedSettingsImpl(
 
     // used for unencrypted settings, namely theme, language and UI scale factor
     private val prefs = Preferences.userNodeForPackage(this::class.java).let { node ->
-        if (unencryptedSettingsPostfix != null)
+        if (unencryptedSettingsPostfix != null) {
             node.node(unencryptedSettingsPostfix)
-        else node
+        } else {
+            node.also { it.migrateFromLegacyNode() }
+        }
+    }
+
+    /**
+     * Copies the settings of the previous branding (theme, language, UI scale) over once,
+     * so that the app does not suddenly start in the wrong language or with the default
+     * window size. Only runs while this node is still empty.
+     */
+    private fun Preferences.migrateFromLegacyNode() {
+        try {
+            if (keys().isNotEmpty()) return
+            val root = Preferences.userRoot()
+            if (!root.nodeExists(LEGACY_PREFS_NODE)) return
+            val legacy = root.node(LEGACY_PREFS_NODE)
+            val names = legacy.keys()
+            if (names.isEmpty()) return
+            names.forEach { key -> legacy.get(key, null)?.let { put(key, it) } }
+            flush()
+            LOG.i { "Copied ${names.size} setting(s) from the previous preference node" }
+        } catch (e: Exception) {
+            LOG.w(e) { "Could not migrate the old settings" }
+        }
     }
 
     override val invalidateScreen = SingleStateEvent<Unit>()

@@ -33,7 +33,6 @@ object Strings {
     // the AGPLv3. The attribution must stay visible in the about screen.
     const val APP_AUTHORS = "The Briar Project"
     const val LICENSE = "GNU Affero General Public License v3"
-    const val WEBSITE = "https://briarproject.org"
+    const val WEBSITE = "https://github.com/lodi44/tryphonius-messenger"
     const val EMAIL = "noone@nowhere.com"
-    const val LIBERAPAY = "https://liberapay.com/Briar/"
 }

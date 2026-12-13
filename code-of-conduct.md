@@ -1,5 +1,14 @@
-# Briar Code of Conduct
+# Code of Conduct
 
-Thank you for being a part of the Briar project. We value your participation and want everyone to have an enjoyable and fulfilling experience. Accordingly, all participants are expected to follow this Code of Conduct, and to show respect, understanding, and consideration to one another. Thank you for helping make this a welcoming, friendly community for everyone.
+This project wants to be a place where people can contribute without being harassed or
+belittled, regardless of experience level, background, identity or opinion.
 
-Please see [briarproject.org/code-of-conduct](https://briarproject.org/code-of-conduct).
+**Expected:** be patient with questions, criticise code and not people, assume good intent,
+accept that maintainers sometimes say no, and keep discussions on topic.
+
+**Not acceptable:** insults, personal or political attacks, sexualised attention, publishing
+private information, sustained disruption, or dismissing someone's report of a security or
+privacy problem.
+
+Violations: contact the maintainer at **noone@nowhere.com**. Reports are handled discreetly;
+maintainers may edit or delete contributions and block accounts that do not comply.

@@ -18,8 +18,8 @@
 
 package app.tryphonius.desktop.settings
 
-import org.briarproject.bramble.api.FeatureFlags
 import app.tryphonius.desktop.DesktopFeatureFlags
+import org.briarproject.bramble.api.FeatureFlags
 import javax.inject.Inject
 
 class ConfigurationImpl

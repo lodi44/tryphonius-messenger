@@ -18,6 +18,7 @@
 
 package app.tryphonius.desktop.utils
 
+import app.tryphonius.desktop.utils.KLoggerUtils.w
 import ch.qos.logback.classic.LoggerContext
 import ch.qos.logback.classic.encoder.PatternLayoutEncoder
 import ch.qos.logback.classic.spi.ILoggingEvent
@@ -26,7 +27,6 @@ import ch.qos.logback.core.rolling.RollingFileAppender
 import ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy
 import ch.qos.logback.core.util.FileSize
 import io.github.oshai.kotlinlogging.KotlinLogging
-import app.tryphonius.desktop.utils.KLoggerUtils.w
 import org.slf4j.LoggerFactory
 import org.slf4j.bridge.SLF4JBridgeHandler
 import java.nio.charset.StandardCharsets
@@ -40,7 +40,7 @@ object LogUtils {
     private val LOG = KotlinLogging.logger {}
 
     internal const val LOG_DIR_NAME = "logs" // NON-NLS
-    private const val LOG_FILE_NAME = "briar.log" // NON-NLS
+    private const val LOG_FILE_NAME = "tryphonius.log" // NON-NLS
     private const val MAX_LOG_FILES = 5
     private val MAX_LOG_FILE_SIZE = FileSize.valueOf("2MB") // NON-NLS
 
@@ -99,7 +99,7 @@ object LogUtils {
                 this.context = context
                 minIndex = 1
                 maxIndex = MAX_LOG_FILES
-                fileNamePattern = dir.resolve("briar.%i.log").toAbsolutePath().toString() // NON-NLS
+                fileNamePattern = dir.resolve("tryphonius.%i.log").toAbsolutePath().toString() // NON-NLS
             }
 
             val triggeringPolicy = SizeBasedTriggeringPolicy<ILoggingEvent>().apply {

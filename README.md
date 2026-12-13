@@ -1,187 +1,150 @@
 # Tryphonius
 
-**Tryphonius** is a rebranded build of [Briar Desktop](https://briarproject.org).
-The product name and artwork were replaced; the code, protocol and data format are
-still Briar's, so this build interoperates with Briar and keeps using
-`~/.briar/desktop` as its data directory. Briar Desktop is licensed under the AGPLv3
-and remains copyright of The Briar Project — see `LICENSE.md` and the headers in the
-source files.
+Tryphonius is a desktop messenger for people who do not want a server in the middle.
+Messages are exchanged directly between devices — over the Tor network when the internet
+is available, and over the local network when it is not. There is no account on a server,
+no phone number, no e-mail address and no contact list in the cloud.
 
----
+The application is built on top of the [Briar](https://briarproject.org) protocol
+libraries (AGPLv3, © The Briar Project) and is a rebranded, independently packaged build of
+Briar Desktop. See [Licence and attribution](#licence-and-attribution).
 
-# Briar Desktop
+|  |  |
+|---|---|
+| **Platform** | Linux (x86_64), with the same source building for Windows and macOS |
+| **Runtime** | Ships its own Java 17 runtime — no JRE needed |
+| **Network** | Tor (bundled), local Wi-Fi/LAN, optional Mailbox for offline delivery |
+| **Storage** | One encrypted database per device, `<data-dir>` protected by a password |
 
-[![pipeline status](https://code.briarproject.org/briar/briar-desktop/badges/main/pipeline.svg)](https://code.briarproject.org/briar/briar-desktop/commits/main)
-[![coverage report](https://code.briarproject.org/briar/briar-desktop/badges/main/coverage.svg)](https://code.briarproject.org/briar/briar-desktop/commits/main)
+## Features
 
-A desktop program for [Briar](https://briar.app), bringing secure messaging to your desktop and mobile devices.
+* **Private messages** — one-to-one chats with delivery status, images and disappearing
+  messages
+* **Private groups** — invitation-only group chats
+* **Forums** — public discussion boards shared between contacts, with threaded topics
+* **Blogs** — long-form posts with RSS-style feeds, HTML formatting and sharing controls
+* **Contacts** — added in person by exchanging a handshake link; no directory lookup
+* **Mailbox** — optional relay so messages arrive while both devices are offline
+* **Two transports** — Tor for the internet, LAN for the same network; automatic failover
+* **Localisation** — 35 languages
 
-![Screenshot showing a private chat](utils/screenshots/briar-desktop-1.png)
-![Screenshot showing a forum](utils/screenshots/briar-desktop-2.png)
+## Install
 
-## Installation
+### Debian / Ubuntu
 
-We plan to ship Briar as Flatpak and in Debian (and related distributions) as _.deb_,
-but until now, there are only semi-official installation methods available. You might want to use them now
-in order to not having to wait, but please note that those installation methods will be deprecated
-once Briar is officially available.
-
-### Beta releases
-
-From Briar's website you can download different binaries:
-[briarproject.org/download-briar-desktop](https://briarproject.org/download-briar-desktop/)
-
-### Nightly builds
-
-Each night a new build is compiled by Briar's GitLab CI.
-
-#### Self-contained Java .jar
-
-The simplest way is to download the nightly
-[briar-desktop-linux.jar](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-linux.jar?job=b_package_linux_x64)
-or
-[briar-desktop-windows.jar](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-windows.jar?job=b_package_windows)
-and execute it from the command-line with
-`java -jar briar-desktop-linux.jar` or `java -jar briar-desktop-windows.jar` respectively.
-Note that you need at least version 17 of the Java Runtime Environment.
-
-#### Self-contained .deb
-
-For Debian- and Ubuntu-based Linux distributions, a set of .deb files is available.
-Depending on which version of Debian/Ubuntu your OS is based on,
-you can choose the right .deb file:
-
-* [Ubuntu 24.04 (Noble)](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-ubuntu-24.04.deb?job=b_package_ubuntu_x64)
-* [Ubuntu 22.04 (Jammy)](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-ubuntu-22.04.deb?job=b_package_ubuntu_x64)
-* [Ubuntu 20.04 (Focal)](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-ubuntu-20.04.deb?job=b_package_ubuntu_x64)
-* [Ubuntu 18.04 (Bionic)](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-ubuntu-18.04.deb?job=b_package_ubuntu_x64)
-* [Debian stable (bookworm)](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-debian-bookworm.deb?job=b_package_linux_x64)
-* [Debian oldstable (bullseye)](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-debian-bullseye.deb?job=b_package_linux_x64)
-
-Here are some examples of popular distributions and their respective .deb file:
-
-* Ubuntu 24.04 (Noble) and compatible:
-  Linux Mint 22.X (Wilma, Xia), elementaryOS 8.X (Circe), Trisquel 12 (Ecne)
-* Ubuntu 22.04 (Jammy) and compatible:
-  Linux Mint 21.X (Vanessa, Vera, Victoria, Virginia), elementaryOS 7.X (Horus), Trisquel 11 (Aramo)
-* Ubuntu 20.04 (Focal) and compatible:
-  Linux Mint 20.X (Ulyana, Ulyssa, Uma, Una), elementaryOS 6.X (Odin, Jólnir), Trisquel 10 (Nabia)
-* Ubuntu 18.04 (Bionic) and compatible:
-  Linux Mint 19.X (Tara, Tessa, Tina, Tricia), elementaryOS 5.X (Juno, Hera), Trisquel 9 (
-  Etiona)
-* Debian stable (bookworm) and compatible:
-  MX Linux MX-23 (Libretto)
-* Debian oldstable (bullseye) and compatible:
-  MX Linux MX-21 (Wildflower)
-
-#### AppImage for X64 and ARM 64
-
-For other Linux distributions or users not willing to install a debian package,
-we also provide AppImage binaries:
-
-* [AppImage X64](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-x64.AppImage?job=b_package_linux_x64)
-* [AppImage ARM64](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-arm64.AppImage?job=b_package_linux_arm)
-
-#### Tarball for Linux ARM 64
-
-For ARM-based devices, there's a tarball available:
-
-* [Tarball for ARM 64](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/briar-desktop-linux-arm64.tar.gz?job=b_package_linux_arm)
-
-#### Windows installer .msi
-
-For Windows, an .msi installer package is available:
-
-* [Windows MSI](https://code.briarproject.org/briar/briar-desktop/-/jobs/artifacts/main/raw/Briar-Desktop.msi?job=b_package_windows)
-
-## Developers
-
-### Download Source Code
-
-Briar dependencies are included as [Git Submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
-To be able to build Briar Desktop, download the source code and the submodules using
-
-```shell
-git clone --recurse-submodules git@code.briarproject.org:briar/briar-desktop.git
+```bash
+sudo apt install ./tryphonius-ubuntu-24.04-x64-0.6.5-snapshot.deb
 ```
 
-or
+The package installs to `/opt/tryphonius`, adds `/usr/bin/tryphonius`, a menu entry and
+the AppStream metadata. Builds are published as release assets of this repository.
 
-```shell
-git clone --recurse-submodules https://code.briarproject.org/briar/briar-desktop.git
+### Arch Linux
+
+```bash
+sudo pacman -U tryphonius-0.6.5-1-x86_64.pkg.tar.zst
 ```
 
-### Intellij IDEA
+Or build from source with `packaging/arch/PKGBUILD`, see [docs/PACKAGING.md](docs/PACKAGING.md).
 
-The easiest and most convenient way to build Briar Desktop is by using
-[Intellij IDEA](https://www.jetbrains.com/idea/).
+### Run from a checkout
 
-### UI Previews
+```bash
+git clone --recurse-submodules <this repository>
+cd briar-desktop
+./gradlew pinpitRun
+```
 
-Briar Desktop makes use of [Compose for Desktop](https://www.jetbrains.com/lp/compose/)
-to build its UI. The Intellij IDEA plugin
-[Compose Multiplatform IDE Support](https://plugins.jetbrains.com/plugin/16541-compose-multiplatform-ide-support)
-provides static previews of
-composable functions without parameters which are annotated with `@Preview`.
+## First start
 
-### Building and Running
+1. Choose a nickname. It cannot be changed later — it is part of your identity and is
+   shown next to everything you post.
+2. Choose a password. It encrypts the database on this device; there is no reset, no
+   recovery e-mail and no backup copy anywhere.
+3. Wait for the Tor bootstrap to finish (the status indicator in the sidebar). Adding
+   contacts and posting only work while the app is online.
+4. Add a contact: *Contacts → plus →* share the handshake link in person or over another
+   channel, then paste the link your contact sends back.
 
-In order to build and run the application from the command line, execute this:
+## Where your data lives
 
-    ./gradlew pinpitRun
+| Path | Content |
+|---|---|
+| `~/.tryphonius/desktop/` | Account, contacts, messages (encrypted database) |
+| `~/.tryphonius/desktop/logs/tryphonius.log` | Rotating log files (5 × 2 MB), owner-only |
+| `~/.tryphonius/desktop/logs/crash-*.log` | Crash reports, written when the UI hits an unexpected error |
 
-You can specify arguments to the app using the `--args` option of the
-Gradle task. For example to show the usage info:
+`~/.briar/desktop` from earlier Briar-branded builds is moved to the new location on the
+first start; the old preference node (theme, language, UI scale) is copied once as well.
+Override the location with `--data-dir PATH` or the environment variable
+`TRYPHONIUS_DATA_DIR`.
 
-    ./gradlew pinpitRun --args="--help"
+**Back up your data directory while the app is closed.** Without it there is no way to get
+your identity or your messages back — by design.
 
-To specify a different data directory and enable the debug output:
+## Command line
 
-    ./gradlew pinpitRun --args="--debug --data-dir=/tmp/briar-tmp"
+```
+tryphonius [--version] [--debug] [-v]… [--data-dir PATH] [--socks-port PORT] [--control-port PORT]
+```
 
-In case you want to build a self-contained Debian packages and an MSI installer,
-note that you need at least JDK 17:
+| Option | Meaning |
+|---|---|
+| `--version` | Print the build information and exit |
+| `--debug`, `-d` | Log everything (very verbose) |
+| `-v`, `-vv` | Info / debug logging |
+| `--data-dir PATH` | Data directory (default `~/.tryphonius/desktop`) |
+| `--socks-port`, `--control-port` | Ports used to talk to the bundled Tor |
 
-    ./gradlew pinpitPackageDefault
+## Security model (short version)
 
-If you want to use the JDKs downloaded by Intellij IDEA, you can for example specify the path like this:
+* Traffic leaves the device exclusively through Tor or the local network. Nothing is sent
+  to an operator, including anonymous telemetry — there is none.
+* The database is encrypted with your password. Logs contain no message content, no
+  contact names and no onion addresses.
+* Links from remote content (for example blog posts) are restricted to `http`, `https` and
+  `mailto` before the operating system sees them, and HTML is sanitised against a fixed
+  allow-list.
+* Notification texts only contain counts, never message content.
+* The only optional network request besides messaging is the update check, which is **off
+  by default** (Settings → Actions) and contacts `briarproject.org` directly, revealing
+  your IP address to that host.
 
-    ./gradlew pinpitPackageDefault -Dorg.gradle.java.home=$HOME/.jdks/openjdk-17.0.2
+More: [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/SECURITY.md](docs/SECURITY.md).
 
-Take a look at [_.gitlab-ci.yml_](.gitlab-ci.yml) if you have problems with Kotlin and JDK 17.
+## Building, testing, packaging
 
-## Translations
+```bash
+./gradlew pinpitRun                # run from source
+./gradlew briar-desktop:check      # ktlint + all unit tests
+./gradlew pinpitPackageDefaultDebUbuntuNobleX64
+./utils/create-arch-package.sh     # Arch package from the pinpit distributable
+```
 
-See [TRANSLATION.md](./TRANSLATION.md) for more information.
+Requirements, artefact paths and troubleshooting: [docs/BUILDING.md](docs/BUILDING.md).
+Details about the code: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Hacking
+## Project documentation
 
-See [HACKING.md](./HACKING.md) for useful information when trying to work
-with the source code.
+| Document | Content |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the app is put together |
+| [docs/BUILDING.md](docs/BUILDING.md) | Toolchain, commands, tests |
+| [docs/PACKAGING.md](docs/PACKAGING.md) | deb, Arch, Windows, AppImage |
+| [docs/RELEASING.md](docs/RELEASING.md) | Cutting a release and uploading assets |
+| [docs/PRIVACY.md](docs/PRIVACY.md) | What is stored and what leaves the device |
+| [docs/SECURITY.md](docs/SECURITY.md) | Reporting vulnerabilities, hardening notes |
+| [docs/FAQ.md](docs/FAQ.md) | Data location, backups, password loss |
+| [docs/proposal-stability-security-ux.md](docs/proposal-stability-security-ux.md) | Hardening backlog and its status |
 
-## Design Goals
+## Licence and attribution
 
-* Intuitive UI, similar to Briar Android client
-* Main platform is GNU/Linux, but also support (at least) Windows and macOS
-* Analogously, main platform is x86, but also support (at least) arm
-* Adaptive to different screen sizes (desktop and mobile devices)
-* Has [phone constraints](https://developer.puri.sm/Librem5/Apps/Guides/Design/Constraints.html) in mind
+Tryphonius is free software under the **GNU Affero General Public License v3**; see
+[LICENSE.md](LICENSE.md). It is a modified build of
+[Briar Desktop](https://code.briarproject.org/briar/briar-desktop), © The Briar Project,
+which remains visible in the source headers and in the about screen. The Briar protocol
+libraries (`bramble-*`, `briar-core`) are used unmodified as a git submodule.
 
-## FAQ
-
-### How can I delete my account?
-
-When restarting Briar Desktop you can select "I have forgotten my password"
-in order to delete your account.
-
-## License
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
-published by the Free Software Foundation, either version 3 of the
-License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-[GNU Affero General Public License](LICENSE.md) for more details.
+“Briar” is a trademark of the Briar Project; this build uses its own name and artwork and
+is not published or supported by the Briar Project. The names of the Mailbox app and of
+the Briar network are used only to describe compatibility.

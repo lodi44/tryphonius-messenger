@@ -44,16 +44,16 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.briarproject.bramble.api.crypto.DecryptionResult
-import org.briarproject.bramble.api.crypto.DecryptionResult.INVALID_PASSWORD
 import app.tryphonius.desktop.login.PasswordForm
 import app.tryphonius.desktop.settings.ChangePasswordSubViewModel.DialogState
 import app.tryphonius.desktop.ui.ModalLoader
 import app.tryphonius.desktop.utils.AccessibilityUtils.description
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.PreviewUtils.preview
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.briarproject.bramble.api.crypto.DecryptionResult
+import org.briarproject.bramble.api.crypto.DecryptionResult.INVALID_PASSWORD
 import java.lang.Float.min
 
 @Suppress("HardCodedStringLiteral")

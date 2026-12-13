@@ -18,8 +18,8 @@
 
 package app.tryphonius.desktop.utils
 
-import io.github.oshai.kotlinlogging.KotlinLogging
 import app.tryphonius.desktop.utils.KLoggerUtils.w
+import io.github.oshai.kotlinlogging.KotlinLogging
 import java.awt.Desktop
 import java.awt.Desktop.getDesktop
 import java.awt.Desktop.isDesktopSupported

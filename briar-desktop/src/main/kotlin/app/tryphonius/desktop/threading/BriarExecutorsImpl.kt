@@ -18,6 +18,7 @@
 
 package app.tryphonius.desktop.threading
 
+import app.tryphonius.desktop.utils.KLoggerUtils.w
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.suspendCancellableCoroutine
 import org.briarproject.bramble.api.db.DatabaseExecutor
@@ -26,7 +27,6 @@ import org.briarproject.bramble.api.db.Transaction
 import org.briarproject.bramble.api.db.TransactionManager
 import org.briarproject.bramble.api.lifecycle.IoExecutor
 import org.briarproject.bramble.api.lifecycle.LifecycleManager
-import app.tryphonius.desktop.utils.KLoggerUtils.w
 import java.util.concurrent.Executor
 import javax.inject.Inject
 import kotlin.coroutines.resume

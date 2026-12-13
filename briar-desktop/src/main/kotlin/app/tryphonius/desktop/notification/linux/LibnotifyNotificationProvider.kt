@@ -17,16 +17,16 @@
  */
 package app.tryphonius.desktop.notification.linux
 
-import com.sun.jna.Library
-import com.sun.jna.Native
-import com.sun.jna.Pointer
-import com.sun.jna.ptr.PointerByReference
-import io.github.oshai.kotlinlogging.KotlinLogging
 import app.tryphonius.desktop.Strings
 import app.tryphonius.desktop.notification.AbstractNotificationProvider
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.KLoggerUtils.e
 import app.tryphonius.desktop.utils.KLoggerUtils.i
+import com.sun.jna.Library
+import com.sun.jna.Native
+import com.sun.jna.Pointer
+import com.sun.jna.ptr.PointerByReference
+import io.github.oshai.kotlinlogging.KotlinLogging
 
 object LibnotifyNotificationProvider : AbstractNotificationProvider() {
 
@@ -105,7 +105,7 @@ object LibnotifyNotificationProvider : AbstractNotificationProvider() {
          * This can be used by the daemon to retrieve the correct icon for the application, for logging purposes, etc.
          */
         // todo: desktop file usually not present for jar file, provide app_icon/image instead?
-        libNotify.notify_notification_set_desktop_entry(notification, "org.briarproject.Tryphonius")
+        libNotify.notify_notification_set_desktop_entry(notification, "app.tryphonius.desktop")
 
         /**
          * suppress-sound

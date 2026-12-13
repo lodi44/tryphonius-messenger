@@ -18,12 +18,12 @@
 
 package app.tryphonius.desktop.privategroup.conversation
 
-import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
-import org.briarproject.briar.api.privategroup.GroupMessageHeader
-import org.briarproject.briar.api.privategroup.JoinMessageHeader
 import app.tryphonius.desktop.threadedgroup.conversation.ThreadItem
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
+import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
+import org.briarproject.briar.api.privategroup.GroupMessageHeader
+import org.briarproject.briar.api.privategroup.JoinMessageHeader
 import javax.annotation.concurrent.NotThreadSafe
 
 @NotThreadSafe

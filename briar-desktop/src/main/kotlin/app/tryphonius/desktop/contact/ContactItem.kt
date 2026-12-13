@@ -18,6 +18,7 @@
 
 package app.tryphonius.desktop.contact
 
+import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 import org.briarproject.bramble.api.connection.ConnectionRegistry
 import org.briarproject.bramble.api.contact.Contact
 import org.briarproject.bramble.api.contact.ContactId
@@ -27,7 +28,6 @@ import org.briarproject.briar.api.client.MessageTracker
 import org.briarproject.briar.api.conversation.ConversationManager
 import org.briarproject.briar.api.identity.AuthorInfo
 import org.briarproject.briar.api.identity.AuthorManager
-import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 import kotlin.math.max
 
 data class ContactItem(

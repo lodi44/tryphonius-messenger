@@ -37,13 +37,16 @@ import app.tryphonius.desktop.utils.FileUtils
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
 import app.tryphonius.desktop.utils.KLoggerUtils.i
+import app.tryphonius.desktop.utils.KLoggerUtils.w
 import app.tryphonius.desktop.utils.LogUtils
 import org.jetbrains.annotations.NonNls
 import java.io.File.separator
 import java.io.IOException
 import java.lang.System.getProperty
+import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 import java.nio.file.Paths
 import java.time.Instant
 import java.time.ZoneId
@@ -54,7 +57,14 @@ import java.util.logging.Level.WARNING
 import kotlin.system.exitProcess
 
 @NonNls
-private val DEFAULT_DATA_DIR = getProperty("user.home") + separator + ".briar" + separator + "desktop"
+private val DEFAULT_DATA_DIR = getProperty("user.home") + separator + ".tryphonius" + separator + "desktop"
+
+/**
+ * Where the previous branding kept its data. It is moved to [DEFAULT_DATA_DIR] on the
+ * first start of this build, so that existing accounts keep working.
+ */
+@NonNls
+private val LEGACY_DATA_DIR = getProperty("user.home") + separator + ".briar" + separator + "desktop"
 
 private class Main : CliktCommand(
     name = "tryphonius", // NON-NLS
@@ -83,7 +93,7 @@ private class Main : CliktCommand(
         "--data-dir", // NON-NLS
         help = i18nF("main.help.data", DEFAULT_DATA_DIR),
         metavar = "PATH",
-        envvar = "BRIAR_DATA_DIR" // NON-NLS
+        envvar = "TRYPHONIUS_DATA_DIR" // NON-NLS
     ).default(DEFAULT_DATA_DIR)
     private val socksPort by option(
         "--socks-port", // NON-NLS
@@ -144,7 +154,8 @@ private class Main : CliktCommand(
     }
 
     private fun getDataDir(): Path {
-        val file = Paths.get(dataDir)
+        var file = Paths.get(dataDir)
+        if (file.toString() == DEFAULT_DATA_DIR) file = migrateLegacyDataDir(file)
         if (!Files.exists(file)) {
             Files.createDirectories(file)
             if (!Files.exists(file)) {
@@ -156,6 +167,32 @@ private class Main : CliktCommand(
         }
         FileUtils.setRWX(file)
         return file
+    }
+
+    /**
+     * Moves the data directory of the previous branding to [target] if it exists and
+     * [target] does not, so that users keep their account, contacts and messages.
+     *
+     * Returns the directory that should actually be used. Moving can fail (read-only
+     * home, permissions, exotic file systems); in that case the old directory keeps being
+     * used, because starting a fresh empty account would look like data loss.
+     */
+    private fun migrateLegacyDataDir(target: Path): Path {
+        val legacy = Paths.get(LEGACY_DATA_DIR)
+        if (!Files.isDirectory(legacy) || Files.exists(target)) return target
+        try {
+            target.parent?.let { Files.createDirectories(it) }
+            try {
+                Files.move(legacy, target, StandardCopyOption.ATOMIC_MOVE)
+            } catch (e: AtomicMoveNotSupportedException) {
+                Files.move(legacy, target)
+            }
+            LOG.i { "Moved the data directory to ${target.parent.fileName}" }
+            return target
+        } catch (e: Exception) {
+            LOG.w(e) { "Could not move the old data directory, continuing to use it" }
+            return legacy
+        }
     }
 }
 

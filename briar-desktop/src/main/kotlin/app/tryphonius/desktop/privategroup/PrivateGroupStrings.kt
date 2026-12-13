@@ -18,12 +18,12 @@
 
 package app.tryphonius.desktop.privategroup
 
-import org.briarproject.briar.api.privategroup.PrivateGroupConstants.MAX_GROUP_NAME_LENGTH
-import org.briarproject.briar.api.privategroup.PrivateGroupConstants.MAX_GROUP_POST_TEXT_LENGTH
 import app.tryphonius.desktop.threadedgroup.ThreadedGroupStrings
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nP
+import org.briarproject.briar.api.privategroup.PrivateGroupConstants.MAX_GROUP_NAME_LENGTH
+import org.briarproject.briar.api.privategroup.PrivateGroupConstants.MAX_GROUP_POST_TEXT_LENGTH
 
 object PrivateGroupStrings : ThreadedGroupStrings(
     listTitle = i18n("group.search.title"),

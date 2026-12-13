@@ -18,6 +18,9 @@
 
 package app.tryphonius.desktop
 
+import app.tryphonius.desktop.testdata.DeterministicTestDataCreator
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.ui.BriarUi
 import dagger.Component
 import org.briarproject.bramble.BrambleCoreEagerSingletons
 import org.briarproject.bramble.BrambleCoreModule
@@ -42,9 +45,6 @@ import org.briarproject.briar.api.privategroup.PrivateGroupManager
 import org.briarproject.briar.api.privategroup.invitation.GroupInvitationFactory
 import org.briarproject.briar.api.privategroup.invitation.GroupInvitationManager
 import org.briarproject.briar.api.test.TestDataCreator
-import app.tryphonius.desktop.testdata.DeterministicTestDataCreator
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.ui.BriarUi
 import java.util.concurrent.Executor
 import javax.inject.Singleton
 

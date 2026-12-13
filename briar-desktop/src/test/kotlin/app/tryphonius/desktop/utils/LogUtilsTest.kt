@@ -44,7 +44,7 @@ class LogUtilsTest {
         val message = "log file test message"
         LoggerFactory.getLogger(javaClass).info(message)
 
-        val logFile = dataDir.resolve("logs").resolve("briar.log")
+        val logFile = dataDir.resolve("logs").resolve("tryphonius.log")
         assertTrue(Files.exists(logFile), "log file was not created at $logFile")
         assertTrue(
             Files.readAllLines(logFile).any { it.contains(message) },

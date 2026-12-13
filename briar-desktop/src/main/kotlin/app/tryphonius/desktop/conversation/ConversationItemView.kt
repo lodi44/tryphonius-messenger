@@ -49,9 +49,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.sync.GroupId
-import org.briarproject.bramble.api.sync.MessageId
-import org.briarproject.briar.api.client.SessionId
 import app.tryphonius.desktop.conversation.ConversationRequestItem.RequestType.INTRODUCTION
 import app.tryphonius.desktop.theme.msgIn
 import app.tryphonius.desktop.theme.msgOut
@@ -64,6 +61,9 @@ import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.TimeUtils.getFormattedTimestamp
 import app.tryphonius.desktop.utils.appendCommaSeparated
 import app.tryphonius.desktop.utils.buildBlankAnnotatedString
+import org.briarproject.bramble.api.sync.GroupId
+import org.briarproject.bramble.api.sync.MessageId
+import org.briarproject.briar.api.client.SessionId
 import java.time.Instant
 
 @Suppress("HardCodedStringLiteral")

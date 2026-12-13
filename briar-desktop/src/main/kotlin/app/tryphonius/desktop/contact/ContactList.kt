@@ -40,10 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.contact.ContactId
-import org.briarproject.bramble.api.contact.PendingContactId
-import org.briarproject.bramble.api.contact.PendingContactState
-import org.briarproject.bramble.api.identity.AuthorId
 import app.tryphonius.desktop.contact.add.remote.PendingContactItem
 import app.tryphonius.desktop.contact.add.remote.PendingContactItemView
 import app.tryphonius.desktop.theme.surfaceVariant
@@ -55,6 +51,10 @@ import app.tryphonius.desktop.ui.VerticallyScrollableArea
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.getRandomAuthorInfo
+import org.briarproject.bramble.api.contact.ContactId
+import org.briarproject.bramble.api.contact.PendingContactId
+import org.briarproject.bramble.api.contact.PendingContactState
+import org.briarproject.bramble.api.identity.AuthorId
 import java.time.Instant
 
 @Suppress("HardCodedStringLiteral")

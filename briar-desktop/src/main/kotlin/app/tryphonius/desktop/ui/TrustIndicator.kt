@@ -38,16 +38,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import app.tryphonius.desktop.theme.Lime500
+import app.tryphonius.desktop.theme.Orange500
+import app.tryphonius.desktop.theme.Red500
+import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import org.briarproject.briar.api.identity.AuthorInfo.Status
 import org.briarproject.briar.api.identity.AuthorInfo.Status.NONE
 import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
 import org.briarproject.briar.api.identity.AuthorInfo.Status.UNKNOWN
 import org.briarproject.briar.api.identity.AuthorInfo.Status.UNVERIFIED
 import org.briarproject.briar.api.identity.AuthorInfo.Status.VERIFIED
-import app.tryphonius.desktop.theme.Lime500
-import app.tryphonius.desktop.theme.Orange500
-import app.tryphonius.desktop.theme.Red500
-import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

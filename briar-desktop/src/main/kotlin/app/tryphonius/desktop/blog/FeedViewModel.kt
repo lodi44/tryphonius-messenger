@@ -21,6 +21,15 @@ package app.tryphonius.desktop.blog
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.blog.sharing.BlogSharingViewModel
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.ui.UnreadFabsInfo
+import app.tryphonius.desktop.ui.UnreadPostInfo
+import app.tryphonius.desktop.utils.clearAndAddAll
+import app.tryphonius.desktop.utils.replaceIf
+import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
+import app.tryphonius.desktop.viewmodel.asState
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.db.DatabaseExecutor
 import org.briarproject.bramble.api.db.Transaction
@@ -37,15 +46,6 @@ import org.briarproject.briar.api.blog.BlogManager
 import org.briarproject.briar.api.blog.BlogPostFactory
 import org.briarproject.briar.api.blog.BlogPostHeader
 import org.briarproject.briar.api.blog.event.BlogPostAddedEvent
-import app.tryphonius.desktop.blog.sharing.BlogSharingViewModel
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.ui.UnreadFabsInfo
-import app.tryphonius.desktop.ui.UnreadPostInfo
-import app.tryphonius.desktop.utils.clearAndAddAll
-import app.tryphonius.desktop.utils.replaceIf
-import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
-import app.tryphonius.desktop.viewmodel.asState
 import org.briarproject.briar.util.HtmlUtils
 import javax.inject.Inject
 

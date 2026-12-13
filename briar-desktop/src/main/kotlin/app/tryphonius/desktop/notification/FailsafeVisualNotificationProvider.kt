@@ -18,9 +18,9 @@
 
 package app.tryphonius.desktop.notification
 
-import io.github.oshai.kotlinlogging.KotlinLogging
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.KLoggerUtils.e
+import io.github.oshai.kotlinlogging.KotlinLogging
 
 /**
  * Wraps a [VisualNotificationProvider] so that a failure inside a platform specific

@@ -18,7 +18,7 @@
   -->
 
 <component type="desktop-application">
-    <id>org.briarproject.Tryphonius</id>
+    <id>app.tryphonius.desktop</id>
     <metadata_license>CC-BY-4.0</metadata_license>
     <project_license>AGPL-3.0-only</project_license>
 
@@ -38,26 +38,14 @@
         </p>
     </description>
 
-    <launchable type="desktop-id">org.briarproject.Tryphonius.desktop</launchable>
+    <launchable type="desktop-id">app.tryphonius.desktop.desktop</launchable>
 
-    <url type="homepage">https://code.briarproject.org/briar/briar-desktop</url>
-    <url type="bugtracker">https://code.briarproject.org/briar/briar-desktop/-/issues</url>
-    <url type="faq">https://code.briarproject.org/briar/briar-desktop/blob/main/README.md#faq</url>
-    <url type="help">https://briarproject.org/manual/</url>
-    <url type="translate">https://www.transifex.com/otf/briar/</url>
-    <url type="donation">https://liberapay.com/Briar/donate</url>
+    <url type="homepage">https://github.com/lodi44/tryphonius-messenger</url>
+    <url type="bugtracker">https://github.com/lodi44/tryphonius-messenger/issues</url>
     <project_group>Tryphonius</project_group>
-    <developer_name>The Briar Project</developer_name>
+    <developer_name>Sus Anntigoon</developer_name>
     <update_contact>noone@nowhere.com</update_contact>
 
-    <screenshots>
-        <screenshot type="default">
-            <caption>A private chat with a test contact 'Polonius', containing a text by Shakespeare</caption>
-            <image type="source">
-                https://code.briarproject.org/briar/briar-desktop/-/raw/main/utils/screenshots/briar-desktop-1.png
-            </image>
-        </screenshot>
-    </screenshots>
 
 
     <content_rating type="oars-1.1">

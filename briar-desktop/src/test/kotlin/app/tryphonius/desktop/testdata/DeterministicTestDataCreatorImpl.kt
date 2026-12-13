@@ -18,6 +18,17 @@
 
 package app.tryphonius.desktop.testdata
 
+import app.tryphonius.desktop.GroupCountHelper
+import app.tryphonius.desktop.attachment.media.ImageCompressor
+import app.tryphonius.desktop.testdata.conversation.Direction
+import app.tryphonius.desktop.testdata.conversation.Message
+import app.tryphonius.desktop.testdata.conversation.conversations
+import app.tryphonius.desktop.testdata.forum.Post
+import app.tryphonius.desktop.testdata.forum.PostAuthor
+import app.tryphonius.desktop.testdata.forum.forums
+import app.tryphonius.desktop.utils.KLoggerUtils.i
+import app.tryphonius.desktop.utils.KLoggerUtils.w
+import app.tryphonius.desktop.utils.ResourceUtils.getResourceAsStream
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.FormatException
 import org.briarproject.bramble.api.client.ClientHelper
@@ -59,17 +70,6 @@ import org.briarproject.briar.api.privategroup.PrivateGroup
 import org.briarproject.briar.api.privategroup.PrivateGroupFactory
 import org.briarproject.briar.api.privategroup.PrivateGroupManager
 import org.briarproject.briar.api.test.TestAvatarCreator
-import app.tryphonius.desktop.GroupCountHelper
-import app.tryphonius.desktop.attachment.media.ImageCompressor
-import app.tryphonius.desktop.testdata.conversation.Direction
-import app.tryphonius.desktop.testdata.conversation.Message
-import app.tryphonius.desktop.testdata.conversation.conversations
-import app.tryphonius.desktop.testdata.forum.Post
-import app.tryphonius.desktop.testdata.forum.PostAuthor
-import app.tryphonius.desktop.testdata.forum.forums
-import app.tryphonius.desktop.utils.KLoggerUtils.i
-import app.tryphonius.desktop.utils.KLoggerUtils.w
-import app.tryphonius.desktop.utils.ResourceUtils.getResourceAsStream
 import java.io.IOException
 import java.io.InputStream
 import java.time.LocalDateTime

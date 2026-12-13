@@ -52,8 +52,8 @@ install -Dm644 "$REPO/briar-desktop/src/packagingResources/linux/launcher.deskto
     "$STAGE/usr/share/applications/$PKGNAME.desktop"
 install -Dm644 "$REPO/briar-desktop/src/main/resources/images/tryphonius_logo.png" \
     "$STAGE/usr/share/icons/hicolor/512x512/apps/$PKGNAME.png"
-install -Dm644 "$REPO/briar-desktop/src/appResources/linux/org.briarproject.Tryphonius.metainfo.xml" \
-    "$STAGE/usr/share/metainfo/org.briarproject.Tryphonius.metainfo.xml"
+install -Dm644 "$REPO/briar-desktop/src/appResources/linux/app.tryphonius.desktop.metainfo.xml" \
+    "$STAGE/usr/share/metainfo/app.tryphonius.desktop.metainfo.xml"
 install -Dm644 "$REPO/LICENSE.md" "$STAGE/usr/share/licenses/$PKGNAME/LICENSE"
 install -Dm644 "$REPO/briar-desktop/src/packagingResources/linux/deb/copyright" \
     "$STAGE/usr/share/licenses/$PKGNAME/copyright"

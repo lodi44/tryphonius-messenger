@@ -39,9 +39,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.briarproject.briar.api.conversation.DeletionResult
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.PreviewUtils.preview
+import org.briarproject.briar.api.conversation.DeletionResult
 
 @Suppress("HardCodedStringLiteral")
 fun main() = preview(

@@ -19,6 +19,10 @@
 package app.tryphonius.desktop.contact.add.remote
 
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.utils.KLoggerUtils.w
+import app.tryphonius.desktop.viewmodel.DbViewModel
+import app.tryphonius.desktop.viewmodel.asState
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.FormatException
 import org.briarproject.bramble.api.contact.ContactManager
@@ -29,10 +33,6 @@ import org.briarproject.bramble.api.db.TransactionManager
 import org.briarproject.bramble.api.identity.AuthorConstants
 import org.briarproject.bramble.api.lifecycle.LifecycleManager
 import org.briarproject.bramble.util.StringUtils
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.utils.KLoggerUtils.w
-import app.tryphonius.desktop.viewmodel.DbViewModel
-import app.tryphonius.desktop.viewmodel.asState
 import java.security.GeneralSecurityException
 import javax.inject.Inject
 

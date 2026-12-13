@@ -19,6 +19,12 @@
 package app.tryphonius.desktop.privategroup.conversation
 
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.privategroup.sharing.PrivateGroupSharingViewModel
+import app.tryphonius.desktop.threadedgroup.conversation.ThreadItem
+import app.tryphonius.desktop.threadedgroup.conversation.ThreadedConversationViewModel
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.viewmodel.asState
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
@@ -43,12 +49,6 @@ import org.briarproject.briar.api.privategroup.JoinMessageHeader
 import org.briarproject.briar.api.privategroup.PrivateGroupManager
 import org.briarproject.briar.api.privategroup.event.GroupDissolvedEvent
 import org.briarproject.briar.api.privategroup.event.GroupMessageAddedEvent
-import app.tryphonius.desktop.privategroup.sharing.PrivateGroupSharingViewModel
-import app.tryphonius.desktop.threadedgroup.conversation.ThreadItem
-import app.tryphonius.desktop.threadedgroup.conversation.ThreadedConversationViewModel
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.viewmodel.asState
 import java.lang.Long.max
 import javax.inject.Inject
 

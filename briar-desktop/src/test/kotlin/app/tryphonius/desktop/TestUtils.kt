@@ -20,6 +20,7 @@
 
 package app.tryphonius.desktop
 
+import app.tryphonius.desktop.utils.FileUtils
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.Bytes.compare
 import org.briarproject.bramble.api.FormatException
@@ -39,7 +40,6 @@ import org.briarproject.briar.api.forum.event.ForumInvitationRequestReceivedEven
 import org.briarproject.briar.api.privategroup.PrivateGroupManager
 import org.briarproject.briar.api.privategroup.event.GroupInvitationRequestReceivedEvent
 import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHAREABLE
-import app.tryphonius.desktop.utils.FileUtils
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path

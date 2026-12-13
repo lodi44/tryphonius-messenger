@@ -19,6 +19,12 @@
 package app.tryphonius.desktop.privategroup
 
 import androidx.compose.runtime.mutableStateListOf
+import app.tryphonius.desktop.privategroup.conversation.PrivateGroupConversationViewModel
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupListViewModel
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupMessageReadEvent
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.utils.removeFirst
+import app.tryphonius.desktop.utils.replaceFirst
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
@@ -42,12 +48,6 @@ import org.briarproject.briar.api.privategroup.PrivateGroupFactory
 import org.briarproject.briar.api.privategroup.PrivateGroupManager
 import org.briarproject.briar.api.privategroup.event.GroupDissolvedEvent
 import org.briarproject.briar.api.privategroup.event.GroupMessageAddedEvent
-import app.tryphonius.desktop.privategroup.conversation.PrivateGroupConversationViewModel
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupListViewModel
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupMessageReadEvent
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.utils.removeFirst
-import app.tryphonius.desktop.utils.replaceFirst
 import javax.inject.Inject
 
 class PrivateGroupListViewModel

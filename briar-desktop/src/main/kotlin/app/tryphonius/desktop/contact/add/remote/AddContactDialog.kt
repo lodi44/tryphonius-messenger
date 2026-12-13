@@ -84,8 +84,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberDialogState
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import app.tryphonius.desktop.contact.add.remote.AddContactViewModel.AddContactError
 import app.tryphonius.desktop.contact.add.remote.AddContactViewModel.AliasInvalidError
 import app.tryphonius.desktop.contact.add.remote.AddContactViewModel.ContactAlreadyExistsError
@@ -108,6 +106,8 @@ import app.tryphonius.desktop.utils.PreviewUtils
 import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.UiUtils.DensityDimension
 import app.tryphonius.desktop.viewmodel.viewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 @Suppress("HardCodedStringLiteral")
 const val link = "briar://ady23gvb2r76afe5zhxh5kvnh4b22zrcnxibn63tfknrdcwrw7zrs"

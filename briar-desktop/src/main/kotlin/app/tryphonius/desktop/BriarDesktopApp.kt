@@ -18,12 +18,12 @@
 
 package app.tryphonius.desktop
 
+import app.tryphonius.desktop.ui.BriarUi
 import dagger.Component
 import org.briarproject.bramble.BrambleCoreEagerSingletons
 import org.briarproject.bramble.BrambleCoreModule
 import org.briarproject.briar.BriarCoreEagerSingletons
 import org.briarproject.briar.BriarCoreModule
-import app.tryphonius.desktop.ui.BriarUi
 import javax.inject.Singleton
 
 // corresponding Briar Android class in

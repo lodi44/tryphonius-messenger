@@ -51,7 +51,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.singleWindowApplication
-import org.briarproject.bramble.api.UniqueId
 import app.tryphonius.desktop.settings.UnencryptedSettings
 import app.tryphonius.desktop.theme.BriarTheme
 import app.tryphonius.desktop.ui.LocalWindowFocusState
@@ -59,6 +58,7 @@ import app.tryphonius.desktop.ui.LocalWindowScope
 import app.tryphonius.desktop.ui.WindowFocusState
 import app.tryphonius.desktop.utils.UiUtils.DensityDimension
 import app.tryphonius.desktop.viewmodel.SingleStateEvent
+import org.briarproject.bramble.api.UniqueId
 import org.jetbrains.annotations.NonNls
 import java.util.prefs.Preferences
 import kotlin.random.Random

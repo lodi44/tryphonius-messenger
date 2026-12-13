@@ -19,9 +19,9 @@
 @file:Suppress("HardCodedStringLiteral")
 package app.tryphonius.desktop
 
+import app.tryphonius.desktop.TestUtils.connectAppsInstantly
 import org.briarproject.bramble.api.contact.Contact
 import org.briarproject.bramble.api.contact.event.ContactAddedEvent
-import app.tryphonius.desktop.TestUtils.connectAppsInstantly
 
 fun main() = RunWithMultipleTemporaryAccounts(listOf("alice", "bob", "eve")) {
     val alice = this[0]

@@ -18,9 +18,9 @@
 
 package app.tryphonius.desktop.utils
 
+import app.tryphonius.desktop.utils.KLoggerUtils.w
 import com.ibm.icu.text.MessageFormat
 import io.github.oshai.kotlinlogging.KotlinLogging
-import app.tryphonius.desktop.utils.KLoggerUtils.w
 import java.util.Locale
 import java.util.MissingResourceException
 import java.util.ResourceBundle

@@ -17,10 +17,10 @@
  */
 package app.tryphonius.desktop.notification
 
-import io.github.oshai.kotlinlogging.KotlinLogging
 import app.tryphonius.desktop.utils.AudioUtils.loadAudioFromResource
 import app.tryphonius.desktop.utils.AudioUtils.play
 import app.tryphonius.desktop.utils.KLoggerUtils.e
+import io.github.oshai.kotlinlogging.KotlinLogging
 import javax.sound.sampled.Clip
 
 object SoundNotificationProvider : NotificationProvider {

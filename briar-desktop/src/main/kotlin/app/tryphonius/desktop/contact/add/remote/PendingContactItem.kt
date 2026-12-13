@@ -18,10 +18,10 @@
 
 package app.tryphonius.desktop.contact.add.remote
 
+import app.tryphonius.desktop.contact.ContactListItem
 import org.briarproject.bramble.api.contact.PendingContact
 import org.briarproject.bramble.api.contact.PendingContactId
 import org.briarproject.bramble.api.contact.PendingContactState
-import app.tryphonius.desktop.contact.ContactListItem
 
 data class PendingContactItem(
     val id: PendingContactId,

@@ -21,6 +21,15 @@ package app.tryphonius.desktop.privategroup.sharing
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.threadedgroup.sharing.InvitationSentEvent
+import app.tryphonius.desktop.threadedgroup.sharing.ThreadedGroupSharingViewModel
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.utils.InternationalizationUtils
+import app.tryphonius.desktop.utils.clearAndAddAll
+import app.tryphonius.desktop.utils.replaceFirst
+import app.tryphonius.desktop.viewmodel.asState
+import app.tryphonius.desktop.viewmodel.update
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
@@ -56,15 +65,6 @@ import org.briarproject.briar.api.sharing.SharingManager
 import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHAREABLE
 import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHARING
 import org.briarproject.briar.api.sharing.event.ContactLeftShareableEvent
-import app.tryphonius.desktop.threadedgroup.sharing.InvitationSentEvent
-import app.tryphonius.desktop.threadedgroup.sharing.ThreadedGroupSharingViewModel
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.utils.InternationalizationUtils
-import app.tryphonius.desktop.utils.clearAndAddAll
-import app.tryphonius.desktop.utils.replaceFirst
-import app.tryphonius.desktop.viewmodel.asState
-import app.tryphonius.desktop.viewmodel.update
 import javax.inject.Inject
 
 class PrivateGroupSharingViewModel @Inject constructor(

@@ -54,14 +54,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.sync.GroupId
-import org.briarproject.bramble.api.sync.MessageId
-import org.briarproject.briar.api.blog.BlogCommentHeader
-import org.briarproject.briar.api.blog.BlogPostHeader
-import org.briarproject.briar.api.blog.MessageType
-import org.briarproject.briar.api.identity.AuthorInfo
-import org.briarproject.briar.api.identity.AuthorInfo.Status.NONE
-import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
 import app.tryphonius.desktop.contact.ProfileCircle
 import app.tryphonius.desktop.contact.ProfileCircleRss
 import app.tryphonius.desktop.theme.Blue500
@@ -78,6 +70,14 @@ import app.tryphonius.desktop.utils.UiUtils.modifyIf
 import app.tryphonius.desktop.utils.getRandomAuthor
 import app.tryphonius.desktop.utils.getRandomId
 import app.tryphonius.desktop.utils.getRandomString
+import org.briarproject.bramble.api.sync.GroupId
+import org.briarproject.bramble.api.sync.MessageId
+import org.briarproject.briar.api.blog.BlogCommentHeader
+import org.briarproject.briar.api.blog.BlogPostHeader
+import org.briarproject.briar.api.blog.MessageType
+import org.briarproject.briar.api.identity.AuthorInfo
+import org.briarproject.briar.api.identity.AuthorInfo.Status.NONE
+import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
 import kotlin.random.Random
 
 @Suppress("HardCodedStringLiteral")

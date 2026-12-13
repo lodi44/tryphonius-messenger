@@ -44,12 +44,6 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.rememberWindowState
-import io.github.oshai.kotlinlogging.KotlinLogging
-import org.briarproject.bramble.api.event.EventBus
-import org.briarproject.bramble.api.event.EventListener
-import org.briarproject.bramble.api.lifecycle.LifecycleManager
-import org.briarproject.bramble.api.lifecycle.LifecycleManager.LifecycleState.RUNNING
-import org.briarproject.bramble.api.lifecycle.event.LifecycleEvent
 import app.tryphonius.desktop.BuildData
 import app.tryphonius.desktop.Strings
 import app.tryphonius.desktop.attachment.media.AvatarManager
@@ -77,6 +71,12 @@ import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.KLoggerUtils.w
 import app.tryphonius.desktop.utils.UiUtils.DensityDimension
 import app.tryphonius.desktop.viewmodel.ViewModelProvider
+import io.github.oshai.kotlinlogging.KotlinLogging
+import org.briarproject.bramble.api.event.EventBus
+import org.briarproject.bramble.api.event.EventListener
+import org.briarproject.bramble.api.lifecycle.LifecycleManager
+import org.briarproject.bramble.api.lifecycle.LifecycleManager.LifecycleState.RUNNING
+import org.briarproject.bramble.api.lifecycle.event.LifecycleEvent
 import java.awt.event.WindowEvent
 import java.awt.event.WindowFocusListener
 import javax.annotation.concurrent.Immutable

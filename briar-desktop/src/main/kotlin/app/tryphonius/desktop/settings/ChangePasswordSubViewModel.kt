@@ -20,13 +20,13 @@ package app.tryphonius.desktop.settings
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.viewmodel.asState
 import org.briarproject.bramble.api.account.AccountManager
 import org.briarproject.bramble.api.crypto.DecryptionException
 import org.briarproject.bramble.api.crypto.DecryptionResult
 import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator
 import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator.QUITE_WEAK
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.viewmodel.asState
 import javax.inject.Inject
 
 class ChangePasswordSubViewModel

@@ -18,8 +18,8 @@
 
 package app.tryphonius.desktop.testdata
 
-import org.briarproject.briar.api.test.TestAvatarCreator
 import app.tryphonius.desktop.attachment.media.ImageCompressor
+import org.briarproject.briar.api.test.TestAvatarCreator
 import java.awt.Color
 import java.awt.Graphics2D
 import java.awt.RenderingHints

@@ -29,13 +29,13 @@ import androidx.compose.ui.Alignment.Companion.Start
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.sync.GroupId
-import org.briarproject.bramble.api.sync.MessageId
 import app.tryphonius.desktop.theme.textPrimary
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nP
 import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.appendAfterColon
+import org.briarproject.bramble.api.sync.GroupId
+import org.briarproject.bramble.api.sync.MessageId
 import java.time.Instant
 
 @Suppress("HardCodedStringLiteral")

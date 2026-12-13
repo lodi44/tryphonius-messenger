@@ -19,14 +19,14 @@
 package app.tryphonius.desktop.settings
 
 import androidx.compose.runtime.mutableStateOf
-import org.briarproject.bramble.api.db.TransactionManager
-import org.briarproject.bramble.api.lifecycle.LifecycleManager
 import app.tryphonius.desktop.notification.VisualNotificationProvider
 import app.tryphonius.desktop.settings.SettingsViewModel.NotificationProviderState.ERROR
 import app.tryphonius.desktop.settings.SettingsViewModel.NotificationProviderState.READY
 import app.tryphonius.desktop.threading.BriarExecutors
 import app.tryphonius.desktop.viewmodel.DbViewModel
 import app.tryphonius.desktop.viewmodel.asState
+import org.briarproject.bramble.api.db.TransactionManager
+import org.briarproject.bramble.api.lifecycle.LifecycleManager
 import javax.inject.Inject
 
 enum class SettingCategory {

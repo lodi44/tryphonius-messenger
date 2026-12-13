@@ -18,6 +18,16 @@
 
 package app.tryphonius.desktop.ui
 
+import app.tryphonius.desktop.blog.BlogPostsReadEvent
+import app.tryphonius.desktop.conversation.ConversationMessagesReadEvent
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupMessageReadEvent
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.ui.MessageCounterDataType.Blog
+import app.tryphonius.desktop.ui.MessageCounterDataType.Forum
+import app.tryphonius.desktop.ui.MessageCounterDataType.PrivateGroup
+import app.tryphonius.desktop.ui.MessageCounterDataType.PrivateMessage
+import app.tryphonius.desktop.utils.KLoggerUtils.e
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.Multiset
 import org.briarproject.bramble.api.contact.ContactId
@@ -36,16 +46,6 @@ import org.briarproject.briar.api.forum.ForumManager
 import org.briarproject.briar.api.forum.event.ForumPostReceivedEvent
 import org.briarproject.briar.api.privategroup.PrivateGroupManager
 import org.briarproject.briar.api.privategroup.event.GroupMessageAddedEvent
-import app.tryphonius.desktop.blog.BlogPostsReadEvent
-import app.tryphonius.desktop.conversation.ConversationMessagesReadEvent
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupMessageReadEvent
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.ui.MessageCounterDataType.Blog
-import app.tryphonius.desktop.ui.MessageCounterDataType.Forum
-import app.tryphonius.desktop.ui.MessageCounterDataType.PrivateGroup
-import app.tryphonius.desktop.ui.MessageCounterDataType.PrivateMessage
-import app.tryphonius.desktop.utils.KLoggerUtils.e
 import javax.inject.Inject
 
 class MessageCounterImpl

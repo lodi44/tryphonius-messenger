@@ -18,11 +18,11 @@
 
 package app.tryphonius.desktop.viewmodel
 
+import app.tryphonius.desktop.threading.BriarExecutors
 import org.briarproject.bramble.api.db.DatabaseExecutor
 import org.briarproject.bramble.api.db.Transaction
 import org.briarproject.bramble.api.db.TransactionManager
 import org.briarproject.bramble.api.lifecycle.LifecycleManager
-import app.tryphonius.desktop.threading.BriarExecutors
 
 abstract class DbViewModel(
     private val briarExecutors: BriarExecutors,

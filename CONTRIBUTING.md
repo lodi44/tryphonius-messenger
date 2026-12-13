@@ -1,85 +1,56 @@
-## Contributing to Briar Desktop
+# Contributing
 
-Thank you for looking in this file!
+Thanks for wanting to help. This is a small, opinionated code base; the rules below keep it
+reviewable.
 
-When contributing to the development of Briar Desktop, please first discuss the change you wish to make via issue, email, or any other method with the maintainers before making a change.
+## Before you start
 
-If you have any questions regarding the use or development of Briar Desktop,
-want to discuss design or simply hang out, please join us in [the Matrix network](https://matrix.to/#/#freenode_#briar:matrix.org)
-or [Briar's Mattermost chat](https://chat.briarproject.org/).
+* Open an issue for anything larger than a bug fix, so we do not both build the same thing.
+* Security-relevant findings: **do not** open a public issue, see [docs/SECURITY.md](docs/SECURITY.md).
+* Behaviour questions belong in [docs/FAQ.md](docs/FAQ.md) first — the answer may already be
+  there.
 
-Please note we have a [code of conduct](/code-of-conduct.md), please follow it in all your interactions with the project.
+## Setup
 
-## Source repository
-
-Briar Desktop's main source repository is at [code.briarproject.org/briar/briar-desktop](https://code.briarproject.org/briar/briar-desktop).
-
-Development happens in the _main_ branch.
-
-If you need to publish a branch, feel free to do it at any
-publically-accessible Git hosting service, although code.briarproject.org
-makes things easier for the maintainers.
-
-# Issues, issues and more issues!
-
-There are many ways you can contribute to Briar Desktop, and all of them involve creating issues
-in [Briar Desktop's issue tracker](https://code.briarproject.org/briar/briar-desktop/issues). This is the entry point for your contribution.
-
-To create an effective and high quality ticket, try to put the following information on your
-ticket:
-
- 1. A detailed description of the issue or feature request
-     - For issues, please note your version and add the necessary steps to reproduce the issue.
-     - For feature requests, add a detailed description of your proposal.
- 2. A checklist of Development tasks
- 3. A checklist of Design tasks
- 4. A checklist of QA tasks
-
-Don't mind if you have nothing to say about point 2), 3) or 4).
-
-## Issue template
-```
-[Title of the issue or feature request]
-
-Detailed description of the issue. Put as much information as you can, potentially
-with images showing the issue or mockups of the proposed feature.
-
-If it's an issue, add the version and steps to reproduce like this:
-
-Steps to reproduce:
-
-1. Open Briar Desktop
-2. Do an Action
-3. ...
-
-Briar Desktop version: 0.2.0-beta1
-
-## Design Tasks
-
-* [ ]  design tasks
-
-## Development Tasks
-
-* [ ]  development tasks
-
-## QA Tasks
-
-* [ ]  qa (quality assurance) tasks
+```bash
+git clone --recurse-submodules https://github.com/lodi44/tryphonius-messenger.git
+cd tryphonius-messenger
+./gradlew briar-desktop:check
+./gradlew pinpitRun
 ```
 
-## Merge Request Process
+See [docs/BUILDING.md](docs/BUILDING.md) for toolchain details.
 
-1. Ensure your code compiles.
-2. If you're adding new API, it must be properly documented.
-3. The commit message has to be formatted as follows:
-   ```
-   <summary>
+## What a change has to satisfy
 
-   A paragraph explaining the problem and its context.
+1. **`./gradlew briar-desktop:check` stays green** — ktlint and the unit tests. Run
+   `./gradlew ktlintFormat` before committing.
+2. **New security-relevant code gets a test.** URL handling, HTML processing, file handling,
+   preference keys and threading helpers are covered; keep it that way.
+3. **No new unencrypted settings.** If you truly need one, add it to
+   `UnencryptedSettingsImplTest` and explain in the commit why it cannot identify a person or
+   a conversation.
+4. **No telemetry, no new network endpoints.** If a feature must talk to a server, it is
+   opt-in and documented in [docs/PRIVACY.md](docs/PRIVACY.md).
+5. **Translations** go into `briar-desktop/src/main/resources/strings/Tryphonius.properties`
+   (source) and the `Tryphonius_<lang>.properties` files — see [TRANSLATION.md](TRANSLATION.md).
+6. **Packaging changes**: rebuild the affected package, not just the app
+   (`docs/PACKAGING.md`); runtime-module regressions only appear in packaged builds.
 
-   Another one explaining how you solved that.
+## Style
 
-   Fixes <link to the bug ticket>
-   ```
-4. You may merge the merge request once you have the sign-off of the maintainers, or if you
-   do not have permission to do that, you may request the reviewer to merge it for you.
+* Kotlin, 4 spaces, ktlint defaults (no wildcard imports, ASCII-only hard-coded strings are
+  marked with `// NON-NLS`).
+* One public type per file, named after the file.
+* Comments explain *why*, not *what*; symptoms of past bugs are worth a sentence.
+* Keep user-visible strings in the resource bundle, never inline.
+
+## Commit messages
+
+Short imperative subject, then a body explaining the reason and any user-visible consequence.
+Reference the affected area (`updates:`, `blog:`, `packaging:`) when it helps.
+
+## Code of conduct
+
+Be decent to each other. Harassment or hostility is not welcome here — see
+[code-of-conduct.md](code-of-conduct.md).

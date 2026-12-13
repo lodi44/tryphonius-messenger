@@ -18,11 +18,11 @@
 
 package app.tryphonius.desktop.updates
 
+import app.tryphonius.desktop.settings.UnencryptedSettings
+import app.tryphonius.desktop.utils.KLoggerUtils.w
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import app.tryphonius.desktop.settings.UnencryptedSettings
-import app.tryphonius.desktop.utils.KLoggerUtils.w
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest

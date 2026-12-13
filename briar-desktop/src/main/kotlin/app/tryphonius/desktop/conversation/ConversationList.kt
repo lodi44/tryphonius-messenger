@@ -59,10 +59,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.briarproject.bramble.api.sync.GroupId
-import org.briarproject.bramble.api.sync.MessageId
 import app.tryphonius.desktop.theme.ChevronDown
 import app.tryphonius.desktop.theme.ChevronUp
 import app.tryphonius.desktop.theme.divider
@@ -74,6 +70,10 @@ import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.replaceIfIndexed
 import app.tryphonius.desktop.viewmodel.SingleStateEvent
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.briarproject.bramble.api.sync.GroupId
+import org.briarproject.bramble.api.sync.MessageId
 import java.time.Instant
 
 @Suppress("HardCodedStringLiteral")

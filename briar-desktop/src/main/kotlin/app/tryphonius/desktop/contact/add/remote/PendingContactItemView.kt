@@ -40,8 +40,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.contact.PendingContactId
-import org.briarproject.bramble.api.contact.PendingContactState
 import app.tryphonius.desktop.contact.ProfileCircle
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
@@ -50,6 +48,8 @@ import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.TimeUtils.getFormattedTimestamp
 import app.tryphonius.desktop.utils.appendCommaSeparated
 import app.tryphonius.desktop.utils.buildBlankAnnotatedString
+import org.briarproject.bramble.api.contact.PendingContactId
+import org.briarproject.bramble.api.contact.PendingContactState
 import java.time.Instant
 
 @Suppress("HardCodedStringLiteral")

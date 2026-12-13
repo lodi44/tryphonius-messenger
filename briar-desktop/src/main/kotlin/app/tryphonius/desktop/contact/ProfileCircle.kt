@@ -38,12 +38,12 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.identity.Author
-import org.briarproject.bramble.api.identity.AuthorId
-import org.briarproject.briar.api.identity.AuthorInfo
 import app.tryphonius.desktop.attachment.media.AvatarProducer
 import app.tryphonius.desktop.theme.outline
 import app.tryphonius.desktop.utils.PreviewUtils.preview
+import org.briarproject.bramble.api.identity.Author
+import org.briarproject.bramble.api.identity.AuthorId
+import org.briarproject.briar.api.identity.AuthorInfo
 
 fun main() = preview {
     val bytes = byteArrayOf(

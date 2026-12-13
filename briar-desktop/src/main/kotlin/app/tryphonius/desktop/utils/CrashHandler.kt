@@ -18,13 +18,13 @@
 
 package app.tryphonius.desktop.utils
 
-import io.github.oshai.kotlinlogging.KotlinLogging
 import app.tryphonius.desktop.BuildData
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
 import app.tryphonius.desktop.utils.KLoggerUtils.e
 import app.tryphonius.desktop.utils.KLoggerUtils.i
 import app.tryphonius.desktop.utils.KLoggerUtils.w
+import io.github.oshai.kotlinlogging.KotlinLogging
 import java.awt.BorderLayout
 import java.awt.Dimension
 import java.awt.FlowLayout

@@ -35,13 +35,13 @@ import androidx.compose.ui.Alignment.Companion.TopEnd
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import app.tryphonius.desktop.conversation.firstReallyVisibleItemIndex
 import app.tryphonius.desktop.conversation.lastReallyVisibleItemIndex
 import app.tryphonius.desktop.theme.ChevronDown
 import app.tryphonius.desktop.theme.ChevronUp
 import app.tryphonius.desktop.threading.UiExecutor
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
+import kotlinx.coroutines.launch
 
 interface UnreadFabsInfo {
     @UiExecutor

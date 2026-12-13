@@ -18,9 +18,9 @@
 
 package app.tryphonius.desktop.utils
 
+import app.tryphonius.desktop.utils.KLoggerUtils.w
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.util.OsUtils
-import app.tryphonius.desktop.utils.KLoggerUtils.w
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path

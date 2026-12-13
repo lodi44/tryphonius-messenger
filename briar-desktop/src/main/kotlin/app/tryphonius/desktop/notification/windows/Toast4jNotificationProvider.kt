@@ -17,15 +17,15 @@
  */
 package app.tryphonius.desktop.notification.windows
 
+import app.tryphonius.desktop.BuildData
+import app.tryphonius.desktop.notification.AbstractNotificationProvider
+import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
+import app.tryphonius.desktop.utils.KLoggerUtils.e
 import de.mobanisto.toast4j.ToastBuilder
 import de.mobanisto.toast4j.ToastHandle
 import de.mobanisto.toast4j.Toaster
 import de.mobanisto.wintoast.WinToastTemplate.WinToastTemplateType
 import io.github.oshai.kotlinlogging.KotlinLogging
-import app.tryphonius.desktop.BuildData
-import app.tryphonius.desktop.notification.AbstractNotificationProvider
-import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
-import app.tryphonius.desktop.utils.KLoggerUtils.e
 
 object Toast4jNotificationProvider : AbstractNotificationProvider() {
 

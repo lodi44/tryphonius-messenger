@@ -19,6 +19,13 @@
 package app.tryphonius.desktop.contact
 
 import androidx.compose.runtime.mutableStateListOf
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.utils.KLoggerUtils.i
+import app.tryphonius.desktop.utils.clearAndAddAll
+import app.tryphonius.desktop.utils.removeFirst
+import app.tryphonius.desktop.utils.replaceFirst
+import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.connection.ConnectionRegistry
 import org.briarproject.bramble.api.contact.Contact
@@ -38,13 +45,6 @@ import org.briarproject.briar.api.avatar.event.AvatarUpdatedEvent
 import org.briarproject.briar.api.conversation.ConversationManager
 import org.briarproject.briar.api.identity.AuthorInfo
 import org.briarproject.briar.api.identity.AuthorManager
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.utils.KLoggerUtils.i
-import app.tryphonius.desktop.utils.clearAndAddAll
-import app.tryphonius.desktop.utils.removeFirst
-import app.tryphonius.desktop.utils.replaceFirst
-import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
 
 abstract class ContactsViewModel(
     protected val contactManager: ContactManager,

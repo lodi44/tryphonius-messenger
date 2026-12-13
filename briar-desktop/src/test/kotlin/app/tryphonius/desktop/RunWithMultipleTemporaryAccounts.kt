@@ -22,16 +22,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.application
-import io.github.oshai.kotlinlogging.KotlinLogging
-import org.briarproject.bramble.BrambleCoreEagerSingletons
-import org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_CONTROL_PORT
-import org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_SOCKS_PORT
-import org.briarproject.briar.BriarCoreEagerSingletons
 import app.tryphonius.desktop.TestUtils.getDataDir
 import app.tryphonius.desktop.settings.DesktopSettingsModule
 import app.tryphonius.desktop.utils.KLoggerUtils.i
 import app.tryphonius.desktop.utils.KLoggerUtils.w
 import app.tryphonius.desktop.utils.LogUtils
+import io.github.oshai.kotlinlogging.KotlinLogging
+import org.briarproject.bramble.BrambleCoreEagerSingletons
+import org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_CONTROL_PORT
+import org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_SOCKS_PORT
+import org.briarproject.briar.BriarCoreEagerSingletons
 import org.jetbrains.annotations.NonNls
 import java.util.logging.Level.ALL
 

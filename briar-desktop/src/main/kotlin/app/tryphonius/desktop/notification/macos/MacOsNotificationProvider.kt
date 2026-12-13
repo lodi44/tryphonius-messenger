@@ -17,11 +17,11 @@
  */
 package app.tryphonius.desktop.notification.macos
 
+import app.tryphonius.desktop.Strings.APP_NAME
+import app.tryphonius.desktop.notification.AbstractNotificationProvider
 import de.jangassen.jfa.foundation.Foundation
 import de.jangassen.jfa.foundation.Foundation.invoke
 import de.jangassen.jfa.foundation.Foundation.nsString
-import app.tryphonius.desktop.Strings.APP_NAME
-import app.tryphonius.desktop.notification.AbstractNotificationProvider
 
 object MacOsNotificationProvider : AbstractNotificationProvider() {
 

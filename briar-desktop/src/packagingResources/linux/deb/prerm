@@ -21,9 +21,9 @@ set -e
 
 case "$1" in
     remove|upgrade|deconfigure)
-xdg-desktop-menu uninstall /opt/tryphonius/lib/org.briarproject.Tryphonius.desktop
+xdg-desktop-menu uninstall /opt/tryphonius/lib/app.tryphonius.desktop.desktop
 rm -f /usr/bin/tryphonius
-rm -f /usr/share/metainfo/org.briarproject.Tryphonius.metainfo.xml
+rm -f /usr/share/metainfo/app.tryphonius.desktop.metainfo.xml
     ;;
 
     failed-upgrade)

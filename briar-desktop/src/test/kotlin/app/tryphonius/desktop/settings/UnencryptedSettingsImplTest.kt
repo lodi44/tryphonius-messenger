@@ -18,11 +18,11 @@
 
 package app.tryphonius.desktop.settings
 
+import app.tryphonius.desktop.settings.UnencryptedSettings.Language
 import ch.qos.logback.classic.Level
 import ch.qos.logback.classic.Logger
 import ch.qos.logback.classic.spi.ILoggingEvent
 import ch.qos.logback.core.read.ListAppender
-import app.tryphonius.desktop.settings.UnencryptedSettings.Language
 import org.slf4j.LoggerFactory
 import org.testng.annotations.AfterTest
 import org.testng.annotations.BeforeTest

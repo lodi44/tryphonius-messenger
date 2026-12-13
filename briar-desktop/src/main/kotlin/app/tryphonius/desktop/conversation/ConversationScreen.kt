@@ -27,11 +27,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import org.briarproject.bramble.api.contact.ContactId
 import app.tryphonius.desktop.introduction.IntroductionDrawerContent
 import app.tryphonius.desktop.ui.Loader
 import app.tryphonius.desktop.ui.getInfoDrawerHandler
 import app.tryphonius.desktop.viewmodel.viewModel
+import org.briarproject.bramble.api.contact.ContactId
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable

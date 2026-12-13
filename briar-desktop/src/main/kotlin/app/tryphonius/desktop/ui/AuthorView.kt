@@ -30,12 +30,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.identity.Author
-import org.briarproject.briar.api.identity.AuthorInfo
-import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
 import app.tryphonius.desktop.contact.ProfileCircle
 import app.tryphonius.desktop.utils.TimeUtils
 import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
+import org.briarproject.bramble.api.identity.Author
+import org.briarproject.briar.api.identity.AuthorInfo
+import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
 
 @Composable
 fun AuthorView(

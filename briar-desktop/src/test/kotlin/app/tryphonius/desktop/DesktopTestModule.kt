@@ -18,6 +18,9 @@
 
 package app.tryphonius.desktop
 
+import app.tryphonius.desktop.testdata.DeterministicTestDataCreator
+import app.tryphonius.desktop.testdata.DeterministicTestDataCreatorImpl
+import app.tryphonius.desktop.testdata.TestAvatarCreatorImpl
 import dagger.Module
 import dagger.Provides
 import org.briarproject.bramble.api.FeatureFlags
@@ -34,9 +37,6 @@ import org.briarproject.bramble.util.OsUtils.isLinux
 import org.briarproject.bramble.util.OsUtils.isMac
 import org.briarproject.bramble.util.OsUtils.isWindows
 import org.briarproject.briar.api.test.TestAvatarCreator
-import app.tryphonius.desktop.testdata.DeterministicTestDataCreator
-import app.tryphonius.desktop.testdata.DeterministicTestDataCreatorImpl
-import app.tryphonius.desktop.testdata.TestAvatarCreatorImpl
 import javax.inject.Singleton
 
 @Module(

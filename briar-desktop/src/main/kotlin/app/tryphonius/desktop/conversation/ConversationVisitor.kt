@@ -18,6 +18,12 @@
 
 package app.tryphonius.desktop.conversation
 
+import app.tryphonius.desktop.DesktopFeatureFlags
+import app.tryphonius.desktop.utils.ImageUtils
+import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
+import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
+import app.tryphonius.desktop.utils.KLoggerUtils.w
+import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.db.DatabaseExecutor
 import org.briarproject.bramble.api.db.DbException
@@ -35,12 +41,6 @@ import org.briarproject.briar.api.messaging.MessagingManager
 import org.briarproject.briar.api.messaging.PrivateMessageHeader
 import org.briarproject.briar.api.privategroup.invitation.GroupInvitationRequest
 import org.briarproject.briar.api.privategroup.invitation.GroupInvitationResponse
-import app.tryphonius.desktop.DesktopFeatureFlags
-import app.tryphonius.desktop.utils.ImageUtils
-import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
-import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
-import app.tryphonius.desktop.utils.KLoggerUtils.w
-import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 
 internal class ConversationVisitor(
     private val contactName: String,

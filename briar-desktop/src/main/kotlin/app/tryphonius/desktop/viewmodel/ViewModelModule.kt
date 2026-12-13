@@ -18,10 +18,6 @@
 
 package app.tryphonius.desktop.viewmodel
 
-import dagger.Binds
-import dagger.MapKey
-import dagger.Module
-import dagger.multibindings.IntoMap
 import app.tryphonius.desktop.blog.FeedViewModel
 import app.tryphonius.desktop.contact.ContactListViewModel
 import app.tryphonius.desktop.contact.add.remote.AddContactViewModel
@@ -35,6 +31,10 @@ import app.tryphonius.desktop.navigation.SidebarViewModel
 import app.tryphonius.desktop.privategroup.PrivateGroupListViewModel
 import app.tryphonius.desktop.privategroup.sharing.PrivateGroupSharingViewModel
 import app.tryphonius.desktop.settings.SettingsViewModel
+import dagger.Binds
+import dagger.MapKey
+import dagger.Module
+import dagger.multibindings.IntoMap
 import kotlin.reflect.KClass
 
 @Module

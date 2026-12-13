@@ -37,9 +37,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment.Companion.CenterEnd
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
-import org.briarproject.bramble.api.sync.GroupId
-import org.briarproject.bramble.api.sync.MessageId
 import app.tryphonius.desktop.conversation.reallyVisibleItemsInfo
 import app.tryphonius.desktop.theme.surfaceVariant
 import app.tryphonius.desktop.ui.Constants.HEADER_SIZE
@@ -48,6 +45,9 @@ import app.tryphonius.desktop.ui.UnreadFabsInfo
 import app.tryphonius.desktop.ui.UnreadPostInfo
 import app.tryphonius.desktop.ui.isWindowFocused
 import app.tryphonius.desktop.utils.PreviewUtils.preview
+import kotlinx.coroutines.delay
+import org.briarproject.bramble.api.sync.GroupId
+import org.briarproject.bramble.api.sync.MessageId
 import java.time.Instant
 
 @Suppress("HardCodedStringLiteral")
