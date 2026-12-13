@@ -42,11 +42,17 @@ git tag -a vX.Y.Z -m "Tryphonius X.Y.Z"
 git push origin vX.Y.Z
 ```
 
-Then create the release and upload the assets with the API (work in progress: use
-`utils/publish-release.sh`; it needs a fine-grained token with *Contents: Read and write*
-for this repository, see the header of the script). Alternatively upload the two files in the
-web UI under *Releases → Draft a new release* — the “Attach binaries” box is **below** the
-description field, not on the releases overview.
+Pushing the tag is enough: the `release` job in `.github/workflows/ci.yml` rebuilds both
+packages on a clean checkout, smoke-tests the launcher, and either creates the release with
+`docs/releases/vX.Y.Z.md` as its description or replaces the assets of an existing one. It
+fails early when the tag does not match `versionCode` in `briar-desktop/build.gradle.kts`.
+
+To re-run it without a new tag (for example after editing the notes):
+*Actions → CI → Run workflow → release_tag: vX.Y.Z*.
+
+`utils/publish-release.sh` still exists for publishing from a local machine (it needs a
+fine-grained token with *Contents: Read and write*, see the header of the script) and as a
+fallback if the workflow cannot run.
 
 ## 5. Verify
 
