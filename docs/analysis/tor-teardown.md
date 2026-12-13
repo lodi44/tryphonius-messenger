@@ -21,6 +21,7 @@ This closes the open question behind proposal items **B5** (Tor/config posture) 
 | tor binary | Ghidra 12.3 headless (auto-analysis, 22 267 functions), `readelf`, live run | `tor-linux-0.4.8.22/x86_64/tor` |
 | lyrebird binary | Go buildinfo (`go version -m` layout in `.rodata`), `readelf` | `lyrebird-linux-0.6.2/x86_64/lyrebird` |
 | Real runtime state | a normal app start against a throwaway data directory | `~/.tryphonius/desktop/tor/**` |
+| Control-port behaviour | scripted control session against a local tor started with the app's own torrc | §4.1 |
 
 The Ghidra script used is `utils/re/Teardown.java` (identity, memory map, imports, string
 hits); the reproducer commands are in §7.
@@ -76,7 +77,8 @@ Observations:
   with `ss -tlnp` while the app ran.
 * `GeoIPFile`/`GeoIPv6File` are set empty on purpose: no GeoIP database is shipped, so tor
   does not map relays to countries.
-* `SafeLogging` is not written, so the tor default (`1`, address stripping in logs) applies.
+* `SafeLogging` is not written, so the tor default applies — verified at runtime:
+  `GETCONF SafeLogging` answers `SafeLogging=1`.
 * No `Log`, `RunAsDaemon`, `SocksPolicy`, `HiddenServiceDir` or `ControlPort*Readable`
   directive: tor logs to the inherited stdout, and the control/cookie files stay
   owner-only.
@@ -97,6 +99,27 @@ Observations:
 * Bridges are applied at runtime with `setConf("UseBridges 1", "Bridge …")`, network
   enable/disable with `setConf("DisableNetwork 0|1")`, IPv6 preference with
   `ClientUseIPv4`/`ClientUseIPv6`.
+
+### 4.1 What a control session actually does (verified, not inferred)
+
+A local tor was started with the app's own torrc and driven over the control port:
+
+```
+SETCONF UseBridges=1 Bridge="obfs4 192.0.2.55:443 AAA… cert=SECRETCERTVALUE iat-mode=0"
+  -> 250 OK
+GETCONF UseBridges Bridge
+  -> UseBridges=1, Bridge=obfs4 192.0.2.55:443 … cert=SECRETCERTVALUE …
+tor stdout: [notice] Switching to guard context "bridges" (was using "default")
+```
+
+Two results worth recording:
+
+* The combined `UseBridges`+`Bridge` write is accepted as a single transaction; sending
+  `UseBridges=1` alone is rejected (`you must specify at least one bridge`), which is exactly
+  why the wrapper always sends both together.
+* **Neither the bridge address nor the certificate ever appears in tor's output**, and the
+  only log line about bridges is the guard-context switch. A user sending a log excerpt does
+  not leak their bridges; the `torrc` file is the only place they exist on disk.
 
 ## 5. Circumvention data
 
@@ -168,7 +191,9 @@ analyzeHeadless <projdir> Teardown -import tor \
   -scriptPath utils/re -postScript Teardown.java '0\.4\.8\.[0-9]+' 'briar|Briar|tryphonius'
 ```
 
-Ghidra's decompiler was not available during this pass (the native `decompile`/demangler
-binaries in `/opt/ghidra` lack the execute bit); the analysis above relies on
-disassembly, imports, strings and the source-visible Java layers, which is sufficient for
-provenance and configuration but not for a code-level audit of tor itself.
+Ghidra's decompiler and the GNU demangler are working (the native `decompile` and
+`demangler_gnu_v2_41` binaries needed the execute bit, which the local install was missing —
+`demangler_gnu_v2_24` is still not executable, which only affects symbols from very old
+compilers). Decompilation was used for the control-port and config paths above; the tor
+internals were not audited line by line, and provenance rests on strings, imports and build
+metadata rather than on a bit-for-bit comparison with an official build.
