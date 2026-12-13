@@ -30,7 +30,7 @@ hits); the reproducer commands are in §7.
 
 | Artifact | Size | SHA-256 | Notes |
 |---|---|---|---|
-| `tor` (x86_64) | 9 823 864 B | `19b4592b97f984e10b095e3248786a4df19f413ac1b55afb8b3d996770a71b1b` | `Tor 0.4.8.22 (git-5c000c65a502a61c)`, build id `f898498c…` |
+| `tor` (x86_64) | — | jar `tor-linux-0.4.9.15.jar` sha256 `9d9c3043efa8518e5d3a728eca1a12add59a74f29c71b0bcbd39ddcd1dce0156` (pinned in `gradle/verification-metadata.xml`) | `Tor 0.4.9.15 (git-4d8efff53a86670b)` |
 | `lyrebird` (x86_64) | 16 396 440 B | `3aac028b8861a39dbb23cbe523a8c04d89c06c607a1f44f85ff2c458407ad254` | `lyrebird 0.6.2`, Go module `gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/cmd/lyrebird` |
 | `onionwrapper-core/java` | — | — | 0.1.4, the component that writes the torrc |
 | `jtorctl` | — | — | 0.5 |
@@ -40,8 +40,8 @@ image finds `0.4.8.22` twice (version string, banner) and **zero** hits for `bri
 `Briar`, `tryphonius`. lyrebird still carries its upstream Go module path and version
 `(devel)`; no project-specific transport was added.
 
-Runtime stack of the tor build: Libevent 2.1.12-stable, OpenSSL 3.5.4, Zlib 1.3.1,
-glibc 2.41, GCC 10.2.1 (Debian 10.2.1-6), `Liblzma N/A`, `Libzstd N/A`. It negotiates post-quantum hybrid TLS
+Runtime stack of the tor build: Libevent 2.1.13-stable, OpenSSL 3.5.9, Zlib 1.3.2,
+glibc 2.41, GCC 12.2.0, `Liblzma N/A`, `Libzstd N/A`. It negotiates post-quantum hybrid TLS
 groups (`X25519MLKEM768`, `SecP256r1MLKEM768`, `P-256`) — i.e. it is a current Tor 0.4.8.x,
 not an old one. lyrebird contains `obfs4`, `meek_lite`, `snowflake` (+ `webrtc`/pion,
 `amp`); `conjure` is not present.

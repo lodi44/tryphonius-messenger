@@ -9,21 +9,38 @@ plugin, which runs `jlink` and `jpackage` on a JDK it downloads itself (currentl
 | Artefact | Path |
 |---|---|
 | Distributable app dir | `briar-desktop/build/pinpit/binaries/main-default/linux/x64/distributableApp/Tryphonius/` |
-| `.deb` | `briar-desktop/build/pinpit/binaries/main-default/linux/x64/deb/tryphonius-<distro>-x64-<version>.deb` |
+| `.deb` | `dist/tryphonius-debian-13-x64-<version>.deb` (built from the pinpit bookworm template) |
 | Arch package | `dist/tryphonius-<version>-1-x86_64.pkg.tar.zst` |
 | Uber jar | `briar-desktop/build/pinpit/jars/` |
 
 `dist/` is git-ignored; it is the staging area for release uploads.
 
-## Debian / Ubuntu
+## Debian
+
+The product target is **Debian 13 (trixie)**; Ubuntu 24.04+ installs the same file. Build it
+with the wrapper rather than the pinpit task directly:
 
 ```bash
-./gradlew pinpitPackageDefaultDebUbuntuNobleX64
+./utils/create-deb-package.sh
 ```
 
-Available targets: `DebUbuntuBionicX64`, `DebUbuntuFocalX64`, `DebUbuntuJammyX64`,
-`DebUbuntuNobleX64`, `DebDebianBullseyeX64`, `DebDebianBookwormX64`. The distribution only
-affects the `Depends:` line (glibc/GTK expectations), not the payload.
+The wrapper builds with the pinpit **bookworm** template, checks that every entry of the
+package's `Depends:` line actually resolves on the build system, smoke-tests the packaged
+launcher and copies the result into `dist/` under the name for the release it is meant for.
+
+Bookworm is used for two reasons: pinpit 0.10.0 has no trixie template yet, and it is the
+only template that produces a complete dependency line —
+
+```
+Depends: libc6, libexpat1, libnotify4, xdg-utils, zlib1g
+```
+
+The Ubuntu templates map most ldd hits away and end up with just `libnotify4, xdg-utils`,
+which understates what the app needs. All five bookworm names still exist in trixie, so the
+package installs there unchanged.
+
+`./gradlew pinpitPackageDefaultDebUbuntuNobleX64` and the other `DebUbuntu*`/`DebDebian*`
+targets still exist for one-off checks; they are not used for releases.
 
 The package installs:
 

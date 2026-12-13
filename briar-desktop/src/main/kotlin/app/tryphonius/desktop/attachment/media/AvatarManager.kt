@@ -27,6 +27,7 @@ import app.tryphonius.desktop.threading.BriarExecutors
 import app.tryphonius.desktop.threading.UiExecutor
 import app.tryphonius.desktop.ui.LocalAvatarManager
 import app.tryphonius.desktop.utils.ImageUtils.loadImageBitmap
+import app.tryphonius.desktop.utils.LruCache
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.swing.Swing
 import kotlinx.coroutines.withContext
@@ -41,9 +42,20 @@ class AvatarManager @Inject constructor(
     private val executors: BriarExecutors,
 ) {
 
+    companion object {
+        /**
+         * Enough avatars to avoid re-decoding while scrolling a long contact list, few
+         * enough that the cache stays irrelevant for memory use.
+         */
+        const val MAX_CACHED_AVATARS = 256
+    }
+
+    /**
+     * Decoded avatars, bounded so that scrolling past a thousand contacts cannot grow
+     * this without limit; an evicted avatar is simply decoded again on its next use.
+     */
     @UiExecutor // access only on Dispatchers.Swing
-    // TODO we may want to monitor cache size and evict cache entries again
-    private val cache = HashMap<MessageId, ImageBitmap>()
+    private val cache = LruCache<MessageId, ImageBitmap>(MAX_CACHED_AVATARS)
 
     @UiExecutor
     fun getAvatarFromCache(attachmentHeader: AttachmentHeader): ImageBitmap? {

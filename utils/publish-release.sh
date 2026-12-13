@@ -49,7 +49,7 @@ NOTES="$REPO_DIR/dist/RELEASE_NOTES-$TAG.md"
 DIST="$REPO_DIR/dist"
 
 ASSETS=(
-    "tryphonius-ubuntu-24.04-x64-$VERSION-snapshot.deb"
+    "tryphonius-debian-13-x64-$VERSION-snapshot.deb"
     "tryphonius-$VERSION-1-x86_64.pkg.tar.zst"
 )
 

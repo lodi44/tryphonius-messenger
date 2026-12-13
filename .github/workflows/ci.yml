@@ -85,20 +85,11 @@ jobs:
           key: gradle-package-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-package-${{ runner.os }}-
 
-      - name: Build .deb
-        run: ./gradlew --no-daemon briar-desktop:pinpitPackageDefaultDebUbuntuNobleX64
+      - name: Build .deb (Debian, installs on 13)
+        run: ./utils/create-deb-package.sh
 
       - name: Build Arch package
-        run: |
-          mkdir -p dist
-          cp briar-desktop/build/pinpit/binaries/main-default/linux/x64/deb/*.deb dist/
-          ./utils/create-arch-package.sh
-
-      - name: Smoke test the packaged launcher
-        run: |
-          mkdir -p "$HOME/pkgtest"
-          dpkg-deb -x briar-desktop/build/pinpit/binaries/main-default/linux/x64/deb/*.deb "$HOME/pkgtest"
-          "$HOME/pkgtest/opt/tryphonius/bin/Tryphonius" --version
+        run: ./utils/create-arch-package.sh
 
       - name: Upload packages
         uses: actions/upload-artifact@v7
@@ -151,20 +142,11 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Build .deb
-        run: ./gradlew --no-daemon briar-desktop:pinpitPackageDefaultDebUbuntuNobleX64
+      - name: Build .deb (Debian, installs on 13)
+        run: ./utils/create-deb-package.sh
 
       - name: Build Arch package
-        run: |
-          mkdir -p dist
-          cp briar-desktop/build/pinpit/binaries/main-default/linux/x64/deb/*.deb dist/
-          ./utils/create-arch-package.sh
-
-      - name: Smoke test the packaged launcher
-        run: |
-          mkdir -p "$HOME/pkgtest"
-          dpkg-deb -x dist/*.deb "$HOME/pkgtest"
-          "$HOME/pkgtest/opt/tryphonius/bin/Tryphonius" --version
+        run: ./utils/create-arch-package.sh
 
       - name: Publish release with both packages
         env:
@@ -172,7 +154,7 @@ jobs:
         run: |
           tag="${{ steps.version.outputs.tag }}"
           version="${{ steps.version.outputs.version }}"
-          deb="dist/tryphonius-ubuntu-24.04-x64-$version-snapshot.deb"
+          deb="dist/tryphonius-debian-13-x64-$version-snapshot.deb"
           arch="dist/tryphonius-$version-1-x86_64.pkg.tar.zst"
           notes="docs/releases/$tag.md"
 

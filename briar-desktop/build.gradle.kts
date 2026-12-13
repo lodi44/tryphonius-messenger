@@ -79,7 +79,7 @@ sourceSets {
     }
 }
 
-val versionCode = "0.6.6"
+val versionCode = "0.6.7"
 val buildType = if (project.hasProperty("buildType")) project.properties["buildType"] else "snapshot"
 group = "app.tryphonius"
 version = "$versionCode-$buildType"

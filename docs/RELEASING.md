@@ -20,9 +20,8 @@ git push origin main
 ## 2. Build the packages
 
 ```bash
-./gradlew pinpitPackageDefaultDebUbuntuNobleX64
+./utils/create-deb-package.sh      # Debian 13 (installs on Ubuntu 24.04+ too)
 ./utils/create-arch-package.sh
-cp briar-desktop/build/pinpit/binaries/main-default/linux/x64/deb/tryphonius-*.deb dist/
 sha256sum dist/*
 ```
 
