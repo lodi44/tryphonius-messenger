@@ -194,6 +194,7 @@ pinpit.desktop {
             // be determined automatically, so it's necessary to specify them manually here:
             modules("java.sql")
             modules("java.naming")
+            modules("java.net.http") // used by the optional update check
             modules("jdk.localedata")
             linux {
                 packageName = "tryphonius"

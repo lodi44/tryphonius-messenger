@@ -68,21 +68,23 @@ constructor(
         private const val MAX_BODY_LENGTH = 4 * 1024
     }
 
-    private val client: HttpClient by lazy {
-        HttpClient.newBuilder()
-            .connectTimeout(CONNECT_TIMEOUT)
-            .followRedirects(HttpClient.Redirect.NORMAL)
-            .build()
-    }
-
     /**
      * Returns the newer version that should be advertised to the user, or null if there
      * is nothing to say (check disabled, no newer version, version already skipped, or
      * the request failed).
+     *
+     * Everything that touches `java.net.http` happens inside this function and inside the
+     * try block on purpose: the packaged app runs on a jlink'd runtime image, and if the
+     * `java.net.http` module is missing the resulting [LinkageError] is caught here
+     * instead of failing the whole dependency graph during startup.
      */
     suspend fun findUpdate(currentVersion: String): String? = withContext(Dispatchers.IO) {
         if (!settings.checkForUpdates) return@withContext null
         try {
+            val client = HttpClient.newBuilder()
+                .connectTimeout(CONNECT_TIMEOUT)
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build()
             val request = HttpRequest.newBuilder(URI(LATEST_VERSION_URL))
                 .timeout(REQUEST_TIMEOUT)
                 .header("Accept", "text/plain") // NON-NLS
@@ -102,9 +104,10 @@ constructor(
                 Version.isNewer(latest, currentVersion) -> latest
                 else -> null
             }
-        } catch (e: Exception) {
-            // Offline, blocked, DNS failure, timeout, unparseable URI: all the same to us.
-            LOG.w { "Update check failed: ${e.javaClass.simpleName}" }
+        } catch (t: Throwable) {
+            // Offline, blocked, DNS failure, timeout, unparseable URI or a runtime image
+            // without java.net.http: all the same to us, the feature simply stays quiet.
+            LOG.w { "Update check failed: ${t.javaClass.simpleName}" }
             null
         }
     }
