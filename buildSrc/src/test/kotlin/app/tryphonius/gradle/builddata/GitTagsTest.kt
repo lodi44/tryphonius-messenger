@@ -25,6 +25,7 @@ import org.eclipse.jgit.api.Git
 import org.eclipse.jgit.lib.Ref
 import org.eclipse.jgit.submodule.SubmoduleWalk
 import org.gradle.api.GradleException
+import org.testng.SkipException
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -37,6 +38,7 @@ class GitTagsTest {
     @Test
     fun findReasonableNumberOfTags() {
         val git = desktopGit()
+        requireTags(git, "desktop repository")
         val commitToTags = mapCommitsToTags(git)
 
         // At the time of writing this, August 2025 @0.6.4-beta there have been exactly
@@ -63,6 +65,7 @@ class GitTagsTest {
     @Test
     fun findLatestReleaseBriarCore() {
         val gitBriar = coreGit()
+        requireTags(gitBriar, "briar submodule")
         val coreCommitToTags = mapCommitsToTags(gitBriar)
 
         // Get latest core tag
@@ -78,6 +81,7 @@ class GitTagsTest {
     @Test
     fun findSomeTagsInBriarCore() {
         val gitBriar = coreGit()
+        requireTags(gitBriar, "briar submodule")
         val coreCommitToTags = mapCommitsToTags(gitBriar)
 
         // a typical release commit with all three tags pointing to it
@@ -107,6 +111,24 @@ class GitTagsTest {
             coreCommitToTags,
             "a3f1ce6d8772a840c359da0de56d9ae00f426b21",
         )
+    }
+
+    /**
+     * A shallow clone - what `git clone --depth 1` gives you and what CI used to get -
+     * carries no tags, so the tag assertions below would go red for a reason that has
+     * nothing to do with this repository's history. Skip them there and keep them strict
+     * wherever the tags really are present.
+     */
+    private fun requireTags(git: Git, what: String) {
+        val shallow = File(git.repository.directory, "shallow").exists()
+        val tagCount = git.tagList().call().size
+        if (shallow || tagCount == 0) {
+            throw SkipException(
+                "$what has $tagCount tag(s)" +
+                    (if (shallow) " and is a shallow clone" else "") +
+                    " - check out the full history with tags to run the tag assertions"
+            )
+        }
     }
 
     private fun desktopGit(): Git {
