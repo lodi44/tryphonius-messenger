@@ -25,6 +25,7 @@ import app.tryphonius.desktop.settings.SettingsViewModel.NotificationProviderSta
 import app.tryphonius.desktop.threading.BriarExecutors
 import app.tryphonius.desktop.viewmodel.DbViewModel
 import app.tryphonius.desktop.viewmodel.asState
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.db.TransactionManager
 import org.briarproject.bramble.api.event.Event
 import org.briarproject.bramble.api.event.EventBus
@@ -37,6 +38,8 @@ import org.briarproject.bramble.api.plugin.PluginManager
 import org.briarproject.bramble.api.plugin.TorConstants
 import org.briarproject.bramble.api.plugin.TransportId
 import org.briarproject.bramble.api.plugin.event.TransportStateEvent
+import org.briarproject.bramble.api.settings.Settings
+import org.briarproject.bramble.api.settings.SettingsManager
 import javax.inject.Inject
 
 enum class SettingCategory {
@@ -60,7 +63,13 @@ constructor(
     private val visualNotificationProvider: VisualNotificationProvider,
     private val pluginManager: PluginManager,
     private val eventBus: EventBus,
+    private val settingsManager: SettingsManager,
 ) : DbViewModel(briarExecutors, lifecycleManager, db), EventListener {
+
+    companion object {
+        private val LOG = KotlinLogging.logger {}
+    }
+
     private val _selectedSetting = mutableStateOf(SettingCategory.DISPLAY)
     val selectedSetting = _selectedSetting.asState()
 
@@ -110,10 +119,63 @@ constructor(
     private val _restartingTor = mutableStateOf(false)
     val restartingTor = _restartingTor.asState()
 
+    /**
+     * Mirrors [org.briarproject.bramble.api.plugin.TorConstants]'s network preference, the
+     * same one the Android app exposes: Tor may connect directly, always through bridges, or
+     * let Briar decide by country ("automatic").
+     */
+    enum class TorNetworkMode(val value: Int) {
+        AUTOMATIC(TorConstants.PREF_TOR_NETWORK_AUTOMATIC),
+        DIRECT(TorConstants.PREF_TOR_NETWORK_WITHOUT_BRIDGES),
+        BRIDGES(TorConstants.PREF_TOR_NETWORK_WITH_BRIDGES),
+        ;
+
+        companion object {
+            fun fromValue(value: Int): TorNetworkMode =
+                values().firstOrNull { it.value == value } ?: AUTOMATIC
+        }
+    }
+
+    private val _torNetworkMode = mutableStateOf(TorNetworkMode.AUTOMATIC)
+    val torNetworkMode = _torNetworkMode.asState()
+
     override fun onInit() {
         super.onInit()
         eventBus.addListener(this)
         refreshConnectionStates()
+        briarExecutors.onIoThread {
+            val mode = readTorNetworkMode()
+            briarExecutors.onUiThread { _torNetworkMode.value = mode }
+        }
+    }
+
+    /**
+     * Writes the preference into the settings namespace the Tor plugin reads from and then
+     * restarts Tor, because the plugin only applies it the next time it enables the network.
+     */
+    fun selectTorNetworkMode(mode: TorNetworkMode) {
+        if (_torNetworkMode.value == mode) return
+        _torNetworkMode.value = mode
+        briarExecutors.onIoThread {
+            try {
+                val settings = Settings()
+                settings.putInt(TorConstants.PREF_TOR_NETWORK, mode.value)
+                settingsManager.mergeSettings(settings, TorConstants.ID.string)
+            } catch (e: Exception) {
+                LOG.warn { "Could not store the Tor network preference" }
+                return@onIoThread
+            }
+            briarExecutors.onUiThread { restartTor() }
+        }
+    }
+
+    private fun readTorNetworkMode(): TorNetworkMode = try {
+        val settings = settingsManager.getSettings(TorConstants.ID.string)
+        TorNetworkMode.fromValue(
+            settings.getInt(TorConstants.PREF_TOR_NETWORK, TorConstants.DEFAULT_PREF_TOR_NETWORK),
+        )
+    } catch (e: Exception) {
+        TorNetworkMode.AUTOMATIC
     }
 
     override fun onCleared() {

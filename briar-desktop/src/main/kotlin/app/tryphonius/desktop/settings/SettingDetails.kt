@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.tryphonius.desktop.settings.SettingsViewModel.Connection
 import app.tryphonius.desktop.settings.SettingsViewModel.NotificationProviderState
+import app.tryphonius.desktop.settings.SettingsViewModel.TorNetworkMode
 import app.tryphonius.desktop.theme.warningBackground
 import app.tryphonius.desktop.theme.warningForeground
 import app.tryphonius.desktop.ui.Constants.HEADER_SIZE
@@ -199,6 +200,22 @@ fun SettingDetails(viewModel: SettingsViewModel) {
 
         SettingCategory.CONNECTIONS -> {
             SettingDetail(i18n("settings.connections.title")) {
+                DetailItem(
+                    label = i18n("settings.connections.tor.network.title"),
+                    description = i18n(
+                        "settings.connections.tor.network." +
+                            viewModel.torNetworkMode.value.name.lowercase(),
+                    ),
+                ) {
+                    OutlinedExposedDropDownMenu(
+                        values = TorNetworkMode.values().map {
+                            i18n("settings.connections.tor.network.${it.name.lowercase()}") // NON-NLS
+                        },
+                        selectedIndex = viewModel.torNetworkMode.value.ordinal,
+                        onChange = { viewModel.selectTorNetworkMode(TorNetworkMode.values()[it]) },
+                        modifier = Modifier.widthIn(min = 200.dp),
+                    )
+                }
                 val states = viewModel.connectionStates.value
                 Connection.values().forEach { connection ->
                     val state = states[connection] ?: Plugin.State.STARTING_STOPPING
