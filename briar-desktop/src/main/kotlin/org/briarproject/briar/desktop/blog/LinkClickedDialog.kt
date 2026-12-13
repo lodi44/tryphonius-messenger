@@ -46,11 +46,13 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import org.briarproject.briar.desktop.theme.Red500
 import org.briarproject.briar.desktop.theme.surfaceVariant
 import org.briarproject.briar.desktop.ui.Tooltip
 import org.briarproject.briar.desktop.utils.DesktopUtils.browseLinkIfSupported
 import org.briarproject.briar.desktop.utils.InternationalizationUtils.i18n
 import org.briarproject.briar.desktop.utils.PreviewUtils.preview
+import org.briarproject.briar.desktop.utils.UrlPolicy
 
 @Suppress("HardCodedStringLiteral")
 fun main() = preview("visible" to true) {
@@ -88,6 +90,12 @@ fun LinkClickedDialog(
             Box(modifier = Modifier.defaultMinSize(300.dp))
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(i18n("link.warning.intro"))
+                if (UrlPolicy.hasSuspiciousHost(link)) {
+                    Text(
+                        text = i18n("link.warning.suspicious.host"),
+                        color = Red500,
+                    )
+                }
                 Box(
                     modifier = Modifier.background(MaterialTheme.colors.surfaceVariant, RoundedCornerShape(4.dp))
                         .fillMaxWidth().clickable {

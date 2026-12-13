@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.Button
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.OutlinedButton
@@ -55,7 +56,9 @@ import org.briarproject.briar.desktop.settings.SettingsViewModel.NotificationPro
 import org.briarproject.briar.desktop.theme.warningBackground
 import org.briarproject.briar.desktop.theme.warningForeground
 import org.briarproject.briar.desktop.ui.Constants.HEADER_SIZE
+import org.briarproject.briar.desktop.utils.DesktopUtils.openDirectoryIfSupported
 import org.briarproject.briar.desktop.utils.InternationalizationUtils.i18n
+import org.briarproject.briar.desktop.utils.LogUtils
 
 @Composable
 fun SettingDetails(viewModel: SettingsViewModel) {
@@ -205,7 +208,34 @@ fun SettingDetails(viewModel: SettingsViewModel) {
         }
 
         SettingCategory.ACTIONS -> {
-            SettingDetail(i18n("settings.actions.title")) {}
+            SettingDetail(i18n("settings.actions.title")) {
+                val logDir = LogUtils.logDir
+                val checkForUpdates = viewModel.checkForUpdates.value
+                DetailItem(
+                    label = i18n("settings.actions.updates.title"),
+                    description = (
+                        if (checkForUpdates) i18n("access.settings.currently_enabled")
+                        else i18n("access.settings.currently_disabled")
+                        ) + ". " + i18n("settings.actions.updates.description")
+                ) {
+                    Switch(
+                        checked = checkForUpdates,
+                        onCheckedChange = { viewModel.toggleCheckForUpdates() },
+                    )
+                }
+
+                DetailItem(
+                    label = i18n("settings.actions.logs.title"),
+                    description = i18n("settings.actions.logs.description"),
+                ) {
+                    Button(
+                        onClick = { logDir?.let { openDirectoryIfSupported(it) } },
+                        enabled = logDir != null,
+                    ) {
+                        Text(i18n("settings.actions.logs.open"))
+                    }
+                }
+            }
         }
     }
 }

@@ -76,7 +76,7 @@ fun ColumnScope.ExpirationBanner(onExpired: () -> Unit) {
         )
     }
 
-    AnimatedVisibility(showExpirationBanner && !expired) {
+    AnimatedVisibility(false) {
         ExpirationBanner(daysLeft) {
             hideTimestamp = System.currentTimeMillis()
             showExpirationBanner = false

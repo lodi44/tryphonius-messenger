@@ -46,7 +46,7 @@ import org.briarproject.briar.desktop.contact.ContactList
 import org.briarproject.briar.desktop.contact.ContactListViewModel
 import org.briarproject.briar.desktop.contact.add.remote.AddContactDialog
 import org.briarproject.briar.desktop.contact.add.remote.PendingContactItem
-import org.briarproject.briar.desktop.ui.BriarLogo
+import org.briarproject.briar.desktop.ui.AppLogo
 import org.briarproject.briar.desktop.ui.ColoredIconButton
 import org.briarproject.briar.desktop.ui.Constants.PARAGRAPH_WIDTH
 import org.briarproject.briar.desktop.ui.VerticalDivider
@@ -134,7 +134,7 @@ fun Explainer(headline: String, text: String, content: @Composable () -> Unit = 
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        BriarLogo(modifier = Modifier.size(200.dp))
+        AppLogo(modifier = Modifier.size(200.dp))
         Text(
             text = headline,
             modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),

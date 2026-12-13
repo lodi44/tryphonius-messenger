@@ -26,6 +26,7 @@ import androidx.compose.foundation.text.LocalTextContextMenu
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,13 +38,19 @@ import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.WindowState
+import androidx.compose.ui.window.rememberWindowState
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.event.EventBus
 import org.briarproject.bramble.api.event.EventListener
 import org.briarproject.bramble.api.lifecycle.LifecycleManager
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.LifecycleState.RUNNING
 import org.briarproject.bramble.api.lifecycle.event.LifecycleEvent
+import org.briarproject.briar.desktop.BuildData
 import org.briarproject.briar.desktop.Strings
 import org.briarproject.briar.desktop.attachment.media.AvatarManager
 import org.briarproject.briar.desktop.expiration.ExpirationBanner
@@ -53,6 +60,7 @@ import org.briarproject.briar.desktop.notification.NotificationProvider
 import org.briarproject.briar.desktop.notification.SoundNotificationProvider
 import org.briarproject.briar.desktop.notification.VisualNotificationProvider
 import org.briarproject.briar.desktop.settings.Configuration
+import org.briarproject.briar.desktop.settings.UnencryptedSettings
 import org.briarproject.briar.desktop.settings.UnencryptedSettings.Theme.AUTO
 import org.briarproject.briar.desktop.settings.UnencryptedSettings.Theme.DARK
 import org.briarproject.briar.desktop.theme.BriarTheme
@@ -63,7 +71,10 @@ import org.briarproject.briar.desktop.ui.MessageCounterDataType.PrivateMessage
 import org.briarproject.briar.desktop.ui.Screen.EXPIRED
 import org.briarproject.briar.desktop.ui.Screen.MAIN
 import org.briarproject.briar.desktop.ui.Screen.STARTUP
+import org.briarproject.briar.desktop.updates.UpdateChecker
+import org.briarproject.briar.desktop.utils.DesktopUtils.browseLinkIfSupported
 import org.briarproject.briar.desktop.utils.InternationalizationUtils.i18n
+import org.briarproject.briar.desktop.utils.KLoggerUtils.w
 import org.briarproject.briar.desktop.utils.UiUtils.DensityDimension
 import org.briarproject.briar.desktop.viewmodel.ViewModelProvider
 import java.awt.event.WindowEvent
@@ -71,6 +82,7 @@ import java.awt.event.WindowFocusListener
 import javax.annotation.concurrent.Immutable
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.seconds
 
 enum class Screen {
@@ -102,6 +114,8 @@ constructor(
     private val viewModelProvider: ViewModelProvider,
     private val avatarManager: AvatarManager,
     private val configuration: Configuration,
+    private val unencryptedSettings: UnencryptedSettings,
+    private val updateChecker: UpdateChecker,
     private val visualNotificationProvider: VisualNotificationProvider,
     private val soundNotificationProvider: SoundNotificationProvider,
     private val messageCounter: MessageCounter,
@@ -124,16 +138,29 @@ constructor(
     override fun start(onClose: () -> Unit) {
         val focusState = remember { WindowFocusState() }
 
+        // Restore the window geometry of the last session. Sizes are stored in dp so
+        // that a change of the UI scale (or of the display density) keeps them sane.
+        val windowState = rememberWindowState(
+            width = (configuration.windowWidth ?: DEFAULT_WINDOW_WIDTH).coerceAtLeast(DEFAULT_WINDOW_WIDTH).dp,
+            height = (configuration.windowHeight ?: DEFAULT_WINDOW_HEIGHT).coerceAtLeast(DEFAULT_WINDOW_HEIGHT).dp,
+            placement = if (configuration.windowMaximized) WindowPlacement.Maximized
+            else WindowPlacement.Floating,
+        )
+
         Window(
             title = Strings.APP_NAME,
-            onCloseRequest = onClose,
+            onCloseRequest = {
+                saveWindowGeometry(windowState)
+                onClose()
+            },
+            state = windowState,
         ) {
             // changing the icon in the Composable itself automatically brings the window to front
             // see https://github.com/JetBrains/compose-jb/issues/1861
             // therefore the icon is set here on the AWT Window
-            val iconNormal = painterResource("images/logo_circle.svg") // NON-NLS
+            val iconNormal = painterResource("images/tryphonius_icon.png") // NON-NLS
                 .toAwtImage(LocalDensity.current, LocalLayoutDirection.current, Size(32f, 32f))
-            val iconBadge = painterResource("images/logo_circle_badge.svg") // NON-NLS
+            val iconBadge = painterResource("images/tryphonius_icon_badge.png") // NON-NLS
                 .toAwtImage(LocalDensity.current, LocalLayoutDirection.current, Size(32f, 32f))
 
             DisposableEffect(Unit) {
@@ -241,13 +268,27 @@ constructor(
                     return@CompositionLocalProvider
                 }
 
-                window.minimumSize = DensityDimension(800, 600, configuration)
-                window.preferredSize = DensityDimension(800, 600, configuration)
+                window.minimumSize = DensityDimension(DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT, configuration)
 
                 val isDarkTheme = configuration.theme == DARK ||
                     (configuration.theme == AUTO && isSystemInDarkTheme())
                 BriarTheme(isDarkTheme, configuration.uiScale) {
                     Column(Modifier.fillMaxSize()) {
+                        // Only set when the user opted in and a newer release exists.
+                        var availableUpdate by remember { mutableStateOf<String?>(null) }
+                        LaunchedEffect(Unit) {
+                            availableUpdate = updateChecker.findUpdate(BuildData.VERSION)
+                        }
+                        availableUpdate?.let { version ->
+                            UpdateBanner(
+                                version = version,
+                                onDownload = { browseLinkIfSupported(UpdateChecker.DOWNLOAD_URL) },
+                                onDismiss = {
+                                    unencryptedSettings.skippedUpdateVersion = version
+                                    availableUpdate = null
+                                },
+                            )
+                        }
                         ExpirationBanner { screenState = EXPIRED; stop() }
                         when (screenState) {
                             STARTUP -> StartupScreen()
@@ -258,5 +299,32 @@ constructor(
                 }
             }
         }
+    }
+
+    /**
+     * Remembers the current window geometry, so that the next start feels like a
+     * continuation rather than a reset. Called when the window is closed; the values are
+     * non-sensitive and therefore stored in the unencrypted settings.
+     */
+    private fun saveWindowGeometry(state: WindowState) {
+        try {
+            val maximized = state.placement == WindowPlacement.Maximized
+            if (!maximized) {
+                // While maximized the size is the size of the screen, which is not what
+                // the user would expect after un-maximizing the window next time.
+                unencryptedSettings.windowWidth = state.size.width.value.roundToInt()
+                unencryptedSettings.windowHeight = state.size.height.value.roundToInt()
+            }
+            unencryptedSettings.windowMaximized = maximized
+        } catch (e: Exception) {
+            // Never let a settings write prevent the app from closing.
+            LOG.w(e) { "Could not save window geometry" }
+        }
+    }
+
+    private companion object {
+        private val LOG = KotlinLogging.logger {}
+        const val DEFAULT_WINDOW_WIDTH = 800
+        const val DEFAULT_WINDOW_HEIGHT = 600
     }
 }

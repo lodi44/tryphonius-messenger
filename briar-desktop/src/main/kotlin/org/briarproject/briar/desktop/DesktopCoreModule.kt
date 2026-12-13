@@ -54,6 +54,7 @@ import org.briarproject.bramble.util.OsUtils.isWindows
 import org.briarproject.briar.attachment.AttachmentModule
 import org.briarproject.briar.desktop.attachment.media.ImageCompressor
 import org.briarproject.briar.desktop.attachment.media.ImageCompressorImpl
+import org.briarproject.briar.desktop.notification.FailsafeVisualNotificationProvider
 import org.briarproject.briar.desktop.notification.SoundNotificationProvider
 import org.briarproject.briar.desktop.notification.StubNotificationProvider
 import org.briarproject.briar.desktop.notification.VisualNotificationProvider
@@ -183,12 +184,14 @@ internal class DesktopCoreModule(
     @Provides
     @Singleton
     internal fun provideVisualNotificationProvider(): VisualNotificationProvider =
-        when {
-            isLinux() -> LibnotifyNotificationProvider
-            isWindows() -> Toast4jNotificationProvider
-            isMac() -> MacOsNotificationProvider
-            else -> StubNotificationProvider
-        }
+        FailsafeVisualNotificationProvider(
+            when {
+                isLinux() -> LibnotifyNotificationProvider
+                isWindows() -> Toast4jNotificationProvider
+                isMac() -> MacOsNotificationProvider
+                else -> StubNotificationProvider
+            }
+        )
 
     @Provides
     @Singleton

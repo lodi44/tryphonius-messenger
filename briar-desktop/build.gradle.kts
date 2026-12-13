@@ -83,8 +83,8 @@ val versionCode = "0.6.5"
 val buildType = if (project.hasProperty("buildType")) project.properties["buildType"] else "snapshot"
 group = "app.briar.desktop"
 version = "$versionCode-$buildType"
-val appVendor = "The Briar Project"
-val appName = "Briar"
+val appVendor = "Sus Anntigoon"
+val appName = "Tryphonius"
 val appDescription = "Secure messaging, anywhere"
 
 buildData {
@@ -196,20 +196,20 @@ pinpit.desktop {
             modules("java.naming")
             modules("jdk.localedata")
             linux {
-                packageName = "briar-desktop"
+                packageName = "tryphonius"
                 // Explicitly specifying the debian revision '-1' doesn't seem to work, it gets always appended.
                 // I think we're fine having revision '-1' as it will only be used to break ties when the upstream
                 // version is the same for two packages.
                 debPackageVersion = "$versionCode-$buildType"
                 // rpm versions may not contain hyphens, so use underscore
                 rpmPackageVersion = "${versionCode}_$buildType"
-                iconFile.set(project.file("src/main/resources/images/logo_circle.png"))
+                iconFile.set(project.file("src/main/resources/images/tryphonius_logo.png"))
                 debPreInst.set(project.file("src/packagingResources/linux/deb/preinst"))
                 debPostInst.set(project.file("src/packagingResources/linux/deb/postinst"))
                 debPreRm.set(project.file("src/packagingResources/linux/deb/prerm"))
                 debCopyright.set(project.file("src/packagingResources/linux/deb/copyright"))
                 debLauncher.set(project.file("src/packagingResources/linux/launcher.desktop"))
-                debMaintainer = "contact@briarproject.org"
+                debMaintainer = "noone@nowhere.com"
                 appCategory = "comm"
                 // The packages mentioned in the depends() call can be found by running
                 // `./gradlew pinpitSuggestDebDependencies` on the respective target system.
@@ -293,7 +293,7 @@ pinpit.desktop {
             windows {
                 dirChooser = true
                 shortcut = true
-                iconFile.set(project.file("src/main/resources/images/logo_circle.ico"))
+                iconFile.set(project.file("src/main/resources/images/tryphonius.ico"))
                 aumid = appName
                 upgradeUuid = "cc8b40f7-f190-4cea-bfec-ceb9ef85df09"
                 // Windows doesn't support things like 'nightly' or 'release'. Only numeric versions are acceptable
@@ -309,7 +309,7 @@ pinpit.desktop {
                 packageName = appName
                 // MacOS doesn't support things like 'nightly' or 'release'. Only numeric versions are acceptable
                 packageVersion = versionCode
-                iconFile.set(project.file("../assets/briar.icns"))
+                iconFile.set(project.file("../assets/tryphonius.icns"))
                 appCategory = "public.app-category.social-networking"
                 bundleID = "org.briarproject.briar.desktop"
                 distributableArchive {

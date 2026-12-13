@@ -1,5 +1,5 @@
 #!/bin/sh
-# postinst script for briar-desktop
+# postinst script for tryphonius
 #
 # see: dh_installdeb(1)
 
@@ -19,10 +19,10 @@ set -e
 
 case "$1" in
     configure)
-ln -nsf /opt/briar-desktop/lib/briar-desktop-Briar.desktop /opt/briar-desktop/lib/org.briarproject.Briar.desktop
-xdg-desktop-menu install --novendor /opt/briar-desktop/lib/org.briarproject.Briar.desktop
-ln -nsf /opt/briar-desktop/bin/Briar /usr/bin/briar-desktop
-ln -nsf /opt/briar-desktop/lib/app/resources/org.briarproject.Briar.metainfo.xml /usr/share/metainfo/org.briarproject.Briar.metainfo.xml
+ln -nsf /opt/tryphonius/lib/tryphonius-Tryphonius.desktop /opt/tryphonius/lib/org.briarproject.Tryphonius.desktop
+xdg-desktop-menu install --novendor /opt/tryphonius/lib/org.briarproject.Tryphonius.desktop
+ln -nsf /opt/tryphonius/bin/Tryphonius /usr/bin/tryphonius
+ln -nsf /opt/tryphonius/lib/app/resources/org.briarproject.Tryphonius.metainfo.xml /usr/share/metainfo/org.briarproject.Tryphonius.metainfo.xml
     ;;
 
     abort-upgrade|abort-remove|abort-deconfigure)

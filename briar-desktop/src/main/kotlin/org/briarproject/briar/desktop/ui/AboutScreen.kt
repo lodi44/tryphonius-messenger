@@ -84,7 +84,7 @@ fun AboutScreen(modifier: Modifier = Modifier.padding(16.dp)) {
             verticalAlignment = CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            BriarLogo(modifier = Modifier.height(48.dp))
+            AppLogo(modifier = Modifier.height(48.dp))
             Text(
                 Strings.APP_NAME,
                 style = MaterialTheme.typography.h4,

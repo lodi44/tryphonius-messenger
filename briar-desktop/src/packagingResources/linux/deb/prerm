@@ -1,5 +1,5 @@
 #!/bin/sh
-# prerm script for briar-desktop
+# prerm script for tryphonius
 #
 # see: dh_installdeb(1)
 
@@ -21,9 +21,9 @@ set -e
 
 case "$1" in
     remove|upgrade|deconfigure)
-xdg-desktop-menu uninstall /opt/briar-desktop/lib/org.briarproject.Briar.desktop
-rm /usr/bin/briar-desktop
-rm /usr/share/metainfo/org.briarproject.Briar.metainfo.xml
+xdg-desktop-menu uninstall /opt/tryphonius/lib/org.briarproject.Tryphonius.desktop
+rm -f /usr/bin/tryphonius
+rm -f /usr/share/metainfo/org.briarproject.Tryphonius.metainfo.xml
     ;;
 
     failed-upgrade)

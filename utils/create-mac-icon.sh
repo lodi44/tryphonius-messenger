@@ -6,8 +6,8 @@ set -e
 
 DIR=$(dirname $0)
 REPO="$DIR/.."
-INPUT="$REPO/assets/logo_mac.png"
-OUTPUT="$REPO/assets/briar.iconset"
+INPUT="$REPO/assets/tryphonius_square.png"
+OUTPUT="$REPO/assets/tryphonius.iconset"
 
 echo "Creating OUTPUT directory"
 mkdir -p "$OUTPUT"

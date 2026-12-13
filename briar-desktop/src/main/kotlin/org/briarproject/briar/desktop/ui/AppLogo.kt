@@ -26,8 +26,8 @@ import androidx.compose.ui.res.painterResource
 import org.briarproject.briar.desktop.utils.InternationalizationUtils.i18n
 
 @Composable
-fun BriarLogo(modifier: Modifier = Modifier.fillMaxWidth()) =
+fun AppLogo(modifier: Modifier = Modifier.fillMaxWidth()) =
     Image(
-        painterResource("images/logo_circle.svg"), // NON-NLS
+        painterResource("images/tryphonius_logo.png"), // NON-NLS
         i18n("access.logo"), modifier
     )

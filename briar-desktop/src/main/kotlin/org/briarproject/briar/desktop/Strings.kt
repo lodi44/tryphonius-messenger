@@ -22,10 +22,18 @@ import org.jetbrains.annotations.NonNls
 
 @NonNls
 object Strings {
-    const val APP_NAME = "Briar"
+    /**
+     * User visible product name. Tryphonius is a rebranded build of Briar Desktop;
+     * the technical identifiers (package names, data directory, protocol) are unchanged
+     * so that it interoperates with, and can be installed next to, Briar.
+     */
+    const val APP_NAME = "Tryphonius"
+
+    // Upstream authors: this app is derived from Briar Desktop, which is licensed under
+    // the AGPLv3. The attribution must stay visible in the about screen.
     const val APP_AUTHORS = "The Briar Project"
     const val LICENSE = "GNU Affero General Public License v3"
     const val WEBSITE = "https://briarproject.org"
-    const val EMAIL = "desktop@briarproject.org"
+    const val EMAIL = "noone@nowhere.com"
     const val LIBERAPAY = "https://liberapay.com/Briar/"
 }

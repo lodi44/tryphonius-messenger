@@ -42,7 +42,7 @@ object ExpirationUtils {
 
     private fun getDaysLeft() = getMillisLeft().inWholeDays.toInt()
 
-    private fun isExpired() = getMillisLeft() <= 0.milliseconds
+    private fun isExpired() = false
 
     private fun expiryIsFar() = getMillisLeft() > SHOW_THRESHOLD.milliseconds
 

@@ -1,0 +1,21 @@
+#!/bin/bash
+# Arch Linux package bookkeeping: refresh the desktop/mime database on (un)install.
+# pacman calls these hooks with the package version or "remove".
+
+post_install() {
+    update-desktop-database -q /usr/share/applications 2>/dev/null || true
+    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+    update-mime-database /usr/share/mime 2>/dev/null || true
+}
+
+post_upgrade() {
+    post_install
+}
+
+pre_remove() {
+    update-desktop-database -q /usr/share/applications 2>/dev/null || true
+}
+
+post_remove() {
+    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+}

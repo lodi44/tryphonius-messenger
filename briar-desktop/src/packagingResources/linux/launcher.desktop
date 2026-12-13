@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Briar
+Name=Tryphonius
 Comment=Secure messaging, anywhere
-Exec=/opt/briar-desktop/bin/Briar
-Icon=/opt/briar-desktop/lib/Briar.png
+Exec=/opt/tryphonius/bin/Tryphonius
+Icon=/opt/tryphonius/lib/Tryphonius.png
 Terminal=false
 Type=Application
 Categories=Network;Chat;InstantMessaging;

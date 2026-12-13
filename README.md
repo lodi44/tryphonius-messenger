@@ -1,3 +1,14 @@
+# Tryphonius
+
+**Tryphonius** is a rebranded build of [Briar Desktop](https://briarproject.org).
+The product name and artwork were replaced; the code, protocol and data format are
+still Briar's, so this build interoperates with Briar and keeps using
+`~/.briar/desktop` as its data directory. Briar Desktop is licensed under the AGPLv3
+and remains copyright of The Briar Project — see `LICENSE.md` and the headers in the
+source files.
+
+---
+
 # Briar Desktop
 
 [![pipeline status](https://code.briarproject.org/briar/briar-desktop/badges/main/pipeline.svg)](https://code.briarproject.org/briar/briar-desktop/commits/main)

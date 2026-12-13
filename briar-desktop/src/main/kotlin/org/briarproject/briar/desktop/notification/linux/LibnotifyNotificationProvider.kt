@@ -105,7 +105,7 @@ object LibnotifyNotificationProvider : AbstractNotificationProvider() {
          * This can be used by the daemon to retrieve the correct icon for the application, for logging purposes, etc.
          */
         // todo: desktop file usually not present for jar file, provide app_icon/image instead?
-        libNotify.notify_notification_set_desktop_entry(notification, "org.briarproject.Briar")
+        libNotify.notify_notification_set_desktop_entry(notification, "org.briarproject.Tryphonius")
 
         /**
          * suppress-sound

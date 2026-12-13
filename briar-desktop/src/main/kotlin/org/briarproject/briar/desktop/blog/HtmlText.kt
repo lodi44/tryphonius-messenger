@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import org.briarproject.briar.desktop.blog.ListType.ORDERED
 import org.briarproject.briar.desktop.blog.ListType.UNORDERED
+import org.briarproject.briar.desktop.utils.UrlPolicy
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import org.jsoup.nodes.Node
@@ -228,8 +229,16 @@ fun HtmlText(
                     start = { node ->
                         val href = node.attr("href")
 
-                        pushStringAnnotation("link", href)
-                        pushStyle(link)
+                        if (UrlPolicy.isSafeToOpen(href)) {
+                            pushStringAnnotation("link", href)
+                            pushStyle(link)
+                        } else {
+                            // Render the link text without a clickable annotation and
+                            // without link styling, but keep the style stack balanced so
+                            // that end() can pop unconditionally.
+                            pushStringAnnotation("unsafe-link", "")
+                            pushStyle(SpanStyle())
+                        }
                     },
                     end = {
                         pop()
@@ -308,7 +317,9 @@ fun HtmlText(
                 ),
             )
 
-            val doc = Jsoup.parse(html)
+            // The HTML comes from a remote party, so it is sanitised before it is
+            // walked here (and truncated if it is unreasonably large).
+            val doc = Jsoup.parse(BlogHtml.sanitize(html))
 
             doc.traverse(object : NodeVisitor {
                 override fun head(node: Node, depth: Int) {

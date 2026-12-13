@@ -58,7 +58,7 @@ import org.briarproject.briar.desktop.utils.ResourceUtils.getResourceAsStream
 
 @Suppress("HardCodedStringLiteral")
 fun main() = preview {
-    val bitmap = getResourceAsStream("/images/logo_circle.png")?.use {
+    val bitmap = getResourceAsStream("/images/tryphonius_icon.png")?.use {
         loadImageBitmap(it)
     }
     val (text, updateText) = remember { mutableStateOf("Lorem ipsum.") }

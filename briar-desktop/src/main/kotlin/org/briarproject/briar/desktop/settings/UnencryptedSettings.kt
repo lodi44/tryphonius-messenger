@@ -27,6 +27,20 @@ interface UnencryptedSettingsReadOnly {
     val language: UnencryptedSettings.Language
     val uiScale: Float?
 
+    /** Width of the main window in dp, or null if it has never been saved. */
+    val windowWidth: Int?
+
+    /** Height of the main window in dp, or null if it has never been saved. */
+    val windowHeight: Int?
+
+    val windowMaximized: Boolean
+
+    /** Whether the user allowed Briar to check for new releases on start. */
+    val checkForUpdates: Boolean
+
+    /** Version the user dismissed the update banner for, or null. */
+    val skippedUpdateVersion: String?
+
     val invalidateScreen: SingleStateEvent<Unit>
 }
 
@@ -59,6 +73,11 @@ interface UnencryptedSettings : UnencryptedSettingsReadOnly {
     override var theme: Theme
     override var language: Language
     override var uiScale: Float?
+    override var windowWidth: Int?
+    override var windowHeight: Int?
+    override var windowMaximized: Boolean
+    override var checkForUpdates: Boolean
+    override var skippedUpdateVersion: String?
 
     override val invalidateScreen: SingleStateEvent<Unit>
 }

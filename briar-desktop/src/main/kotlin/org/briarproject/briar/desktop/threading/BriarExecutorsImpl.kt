@@ -19,6 +19,7 @@
 package org.briarproject.briar.desktop.threading
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlinx.coroutines.suspendCancellableCoroutine
 import org.briarproject.bramble.api.db.DatabaseExecutor
 import org.briarproject.bramble.api.db.DbCallable
 import org.briarproject.bramble.api.db.Transaction
@@ -29,7 +30,7 @@ import org.briarproject.briar.desktop.utils.KLoggerUtils.w
 import java.util.concurrent.Executor
 import javax.inject.Inject
 import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
+import kotlin.coroutines.resumeWithException
 
 class BriarExecutorsImpl
 @Inject
@@ -57,13 +58,26 @@ constructor(
         }
     }
 
-    override suspend fun <T> runOnDbThread(@DatabaseExecutor task: () -> T) =
-        suspendCoroutine { cont ->
-            // The coroutine suspends until the DatabaseExecutor has finished the task
-            // and ended the transaction. It then resumes with the returned value.
-            onDbThread {
-                val t = task()
-                cont.resume(t)
+    override suspend fun <T> runOnDbThread(@DatabaseExecutor task: () -> T): T =
+        suspendCancellableCoroutine { cont ->
+            // The coroutine suspends until the DatabaseExecutor has finished the task.
+            // It then resumes with the returned value or with the exception that made
+            // the task fail. Resuming on *every* path matters: a continuation that is
+            // never resumed leaves the caller suspended forever, which used to turn a
+            // single failing database task into a silently frozen part of the UI.
+            dbExecutor.execute {
+                try {
+                    lifecycleManager.waitForDatabase()
+                    val result = task()
+                    if (cont.isActive) cont.resume(result)
+                } catch (e: InterruptedException) {
+                    LOG.w { "Interrupted while waiting for database" }
+                    Thread.currentThread().interrupt()
+                    if (cont.isActive) cont.resumeWithException(e)
+                } catch (e: Throwable) {
+                    LOG.w(e) { "Unhandled exception in database executor" }
+                    if (cont.isActive) cont.resumeWithException(e)
+                }
             }
         }
 
@@ -91,12 +105,23 @@ constructor(
     override suspend fun <T> runOnDbThreadWithTransaction(
         readOnly: Boolean,
         @DatabaseExecutor task: (Transaction) -> T,
-    ) = suspendCoroutine<T> { cont ->
+    ): T = suspendCancellableCoroutine { cont ->
         // The coroutine suspends until the DatabaseExecutor has finished the task
-        // and ended the transaction. It then resumes with the returned value.
-        onDbThread {
-            val t = db.transactionWithResult(readOnly, DbCallable { txn -> task(txn) })
-            cont.resume(t)
+        // and ended the transaction. It then resumes with the returned value or with
+        // the exception that made the transaction fail (see runOnDbThread above).
+        dbExecutor.execute {
+            try {
+                lifecycleManager.waitForDatabase()
+                val result = db.transactionWithResult(readOnly, DbCallable { txn -> task(txn) })
+                if (cont.isActive) cont.resume(result)
+            } catch (e: InterruptedException) {
+                LOG.w { "Interrupted while waiting for database" }
+                Thread.currentThread().interrupt()
+                if (cont.isActive) cont.resumeWithException(e)
+            } catch (e: Throwable) {
+                LOG.w(e) { "Unhandled exception in database executor" }
+                if (cont.isActive) cont.resumeWithException(e)
+            }
         }
     }
 

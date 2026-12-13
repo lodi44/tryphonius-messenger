@@ -32,11 +32,11 @@ import org.briarproject.bramble.BrambleCoreEagerSingletons
 import org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_CONTROL_PORT
 import org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_SOCKS_PORT
 import org.briarproject.briar.BriarCoreEagerSingletons
+import org.briarproject.briar.desktop.utils.CrashHandler
 import org.briarproject.briar.desktop.utils.FileUtils
 import org.briarproject.briar.desktop.utils.InternationalizationUtils.i18n
 import org.briarproject.briar.desktop.utils.InternationalizationUtils.i18nF
 import org.briarproject.briar.desktop.utils.KLoggerUtils.i
-import org.briarproject.briar.desktop.utils.KLoggerUtils.w
 import org.briarproject.briar.desktop.utils.LogUtils
 import org.jetbrains.annotations.NonNls
 import java.io.File.separator
@@ -57,7 +57,7 @@ import kotlin.system.exitProcess
 private val DEFAULT_DATA_DIR = getProperty("user.home") + separator + ".briar" + separator + "desktop"
 
 private class Main : CliktCommand(
-    name = "briar-desktop", // NON-NLS
+    name = "tryphonius", // NON-NLS
 ) {
 
     companion object {
@@ -101,11 +101,14 @@ private class Main : CliktCommand(
             else -> ALL
         }
 
-        LogUtils.setupLogging(level)
+        // Resolve the data directory first, so that file logging can be set up before
+        // anything else logs (and so that a broken directory is reported early).
+        val dataDir = getDataDir()
+        LogUtils.setupLogging(level, dataDir)
 
         val buildTime = Instant.ofEpochMilli(BuildData.GIT_TIME).atZone(ZoneId.systemDefault()).toLocalDateTime()
         val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss") // NON-NLS
-        LOG.i { "This is briar-desktop version ${BuildData.VERSION}" }
+        LOG.i { "This is ${Strings.APP_NAME} version ${BuildData.VERSION}" }
         LOG.i { "Build info:" }
         LOG.i { "  Git hash ${BuildData.GIT_HASH}" }
         LOG.i { "  Commit time ${formatter.format(buildTime)}" }
@@ -118,7 +121,6 @@ private class Main : CliktCommand(
 
         if (version) exitProcess(0)
 
-        val dataDir = getDataDir()
         val app =
             DaggerBriarDesktopApp.builder().desktopCoreModule(
                 DesktopCoreModule(dataDir, socksPort, controlPort)
@@ -129,9 +131,9 @@ private class Main : CliktCommand(
         BrambleCoreEagerSingletons.Helper.injectEagerSingletons(app)
         BriarCoreEagerSingletons.Helper.injectEagerSingletons(app)
 
-        Thread.setDefaultUncaughtExceptionHandler { t, e ->
-            LOG.w(e) { "Uncaught exception in thread ${t.name}" }
-        }
+        // Logs, writes a crash report into the data directory and (if possible) shows a
+        // dialog, instead of only writing to a console nobody sees.
+        CrashHandler.install(dataDir.resolve(LogUtils.LOG_DIR_NAME))
 
         application {
             app.getBriarUi().start {

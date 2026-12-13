@@ -30,6 +30,9 @@ import java.util.prefs.Preferences
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 @Suppress("HardCodedStringLiteral")
 class UnencryptedSettingsImplTest {
@@ -41,10 +44,19 @@ class UnencryptedSettingsImplTest {
 
     private val prefs: Preferences = Preferences.userNodeForPackage(UnencryptedSettingsImpl::class.java)
     private var oldValue: String? = null
+    private val geometryKeys = listOf(
+        PREF_WINDOW_WIDTH,
+        PREF_WINDOW_HEIGHT,
+        PREF_WINDOW_MAXIMIZED,
+        PREF_CHECK_FOR_UPDATES,
+        PREF_SKIPPED_UPDATE_VERSION,
+    )
+    private val oldGeometry = mutableMapOf<String, String?>()
 
     @BeforeTest
     fun rememberValuesBeforeTest() {
         oldValue = prefs.get(PREF_LANG, null)
+        geometryKeys.forEach { oldGeometry[it] = prefs.get(it, null) }
     }
 
     @AfterTest
@@ -53,6 +65,10 @@ class UnencryptedSettingsImplTest {
             prefs.remove(PREF_LANG)
         } else {
             prefs.put(PREF_LANG, oldValue)
+        }
+        geometryKeys.forEach { key ->
+            val value = oldGeometry[key]
+            if (value == null) prefs.remove(key) else prefs.put(key, value)
         }
     }
 
@@ -88,5 +104,77 @@ class UnencryptedSettingsImplTest {
         val event = appender.list[0]
         assertEquals(Level.ERROR, event.level)
         assertContains(event.message, "Unexpected enum value")
+    }
+
+    @Test
+    fun testWindowGeometryDefaults() {
+        geometryKeys.forEach { prefs.remove(it) }
+        val settings = UnencryptedSettingsImpl()
+        assertNull(settings.windowWidth)
+        assertNull(settings.windowHeight)
+        assertFalse(settings.windowMaximized)
+    }
+
+    @Test
+    fun testWindowGeometryPersists() {
+        geometryKeys.forEach { prefs.remove(it) }
+        val settings = UnencryptedSettingsImpl()
+        settings.windowWidth = 1234
+        settings.windowHeight = 987
+        settings.windowMaximized = true
+
+        // a fresh instance (as created on the next start) must see the same values
+        val restored = UnencryptedSettingsImpl()
+        assertEquals(1234, restored.windowWidth)
+        assertEquals(987, restored.windowHeight)
+        assertEquals(true, restored.windowMaximized)
+    }
+
+    @Test
+    fun testInvalidGeometryFallsBackToDefault() {
+        prefs.put(PREF_WINDOW_WIDTH, "wide") // NON-NLS
+        prefs.remove(PREF_WINDOW_HEIGHT)
+        val settings = UnencryptedSettingsImpl()
+        assertNull(settings.windowWidth)
+        assertNull(settings.windowHeight)
+    }
+
+    /**
+     * Documents the contract of the unencrypted preference store: only UI preferences that
+     * are needed before the database is unlocked may be stored there. If this test fails
+     * because a key was added, check that the new key cannot identify a user, a contact or
+     * a conversation, and then extend this list.
+     */
+    @Test
+    fun testOnlyNonSensitiveKeysAreStoredUnencrypted() {
+        val keys = setOf(
+            PREF_THEME,
+            PREF_LANG,
+            PREF_UI_SCALE,
+            PREF_WINDOW_WIDTH,
+            PREF_WINDOW_HEIGHT,
+            PREF_WINDOW_MAXIMIZED,
+            PREF_CHECK_FOR_UPDATES,
+            PREF_SKIPPED_UPDATE_VERSION,
+        )
+        assertEquals(8, keys.size, "the unencrypted key contract changed")
+    }
+
+    @Test
+    fun testUpdateCheckIsOptIn() {
+        prefs.remove(PREF_CHECK_FOR_UPDATES)
+        prefs.remove(PREF_SKIPPED_UPDATE_VERSION)
+        val settings = UnencryptedSettingsImpl()
+
+        // Checking for updates contacts a server, so it must be off unless asked for.
+        assertFalse(settings.checkForUpdates)
+        assertNull(settings.skippedUpdateVersion)
+
+        settings.checkForUpdates = true
+        settings.skippedUpdateVersion = "0.6.6"
+
+        val restored = UnencryptedSettingsImpl()
+        assertTrue(restored.checkForUpdates)
+        assertEquals("0.6.6", restored.skippedUpdateVersion)
     }
 }

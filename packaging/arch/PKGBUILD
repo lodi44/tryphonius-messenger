@@ -1,0 +1,57 @@
+# Maintainer: Sus Anntigoon <noone@nowhere.com>
+#
+# Tryphonius is a rebranded build of Briar Desktop (AGPL-3.0-or-later).
+#
+# This PKGBUILD builds from a local checkout that contains this file, i.e. it is meant
+# for `makepkg` runs inside the repository (see `packaging/arch/README.md`). Once the
+# fork has a public git repository, replace `_src` with a real `source=()` entry:
+#
+#   source=("git+https://example.org/tryphonius.git#tag=v$pkgver")
+#
+# The application bundles its own Java runtime (jlink image created by pinpit), so it
+# does not depend on a system JRE at run time.
+
+pkgname=tryphonius
+pkgver=0.6.5
+pkgrel=1
+pkgdesc='Secure messaging, anywhere (rebranded build of Briar Desktop)'
+arch=('x86_64')
+url='https://briarproject.org'
+license=('AGPL3')
+depends=('gtk3' 'libnotify' 'xdg-utils')
+makedepends=('jdk17-openjdk' 'git' 'unzip')
+optdepends=('xdg-desktop-portal: native file chooser dialogs on some desktops')
+options=('!strip' '!debug')
+install=tryphonius.install
+
+_src="$startdir/../.."
+_dist="$src/briar-desktop/build/pinpit/binaries/main-default/linux/x64/distributableApp/Tryphonius"
+
+build() {
+  cd "$_src"
+  ./gradlew --no-daemon briar-desktop:pinpitCreateDefaultDistributableLinuxX64
+}
+
+package() {
+  install -dm755 "$pkgdir/opt/$pkgname"
+  for dir in bin lib share; do
+    [ -e "$_dist/$dir" ] && cp -a "$_dist/$dir" "$pkgdir/opt/$pkgname/"
+  done
+
+  # command line entry point
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s "/opt/$pkgname/bin/Tryphonius" "$pkgdir/usr/bin/$pkgname"
+
+  # desktop integration
+  install -Dm644 "$_src/briar-desktop/src/packagingResources/linux/launcher.desktop" \
+    "$pkgdir/usr/share/applications/$pkgname.desktop"
+  install -Dm644 "$_src/briar-desktop/src/main/resources/images/tryphonius_logo.png" \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/$pkgname.png"
+  install -Dm644 "$_src/briar-desktop/src/appResources/linux/org.briarproject.Tryphonius.metainfo.xml" \
+    "$pkgdir/usr/share/metainfo/org.briarproject.Tryphonius.metainfo.xml"
+
+  # licence (AGPL requires the licence text to be shipped)
+  install -Dm644 "$_src/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$_src/briar-desktop/src/packagingResources/linux/deb/copyright" \
+    "$pkgdir/usr/share/licenses/$pkgname/copyright"
+}

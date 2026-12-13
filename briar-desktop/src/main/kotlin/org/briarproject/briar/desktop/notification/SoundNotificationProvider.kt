@@ -39,20 +39,36 @@ object SoundNotificationProvider : NotificationProvider {
         try {
             sound = loadAudioFromResource("/audio/notification.wav") ?: throw Exception() // NON-NLS
             available = true
-        } catch (ex: Exception) {
+        } catch (ex: Throwable) {
+            // Audio backends are frequently unavailable on servers, in containers and on
+            // systems without a sound card. A missing notification sound must never be
+            // fatal, so this catches Throwable (e.g. UnsatisfiedLinkError) as well.
+            available = false
             LOG.e(ex) { "Error while loading notification sound" }
         }
     }
 
     override fun uninit() {
         if (available) {
-            sound.close()
-            available = false
+            try {
+                sound.close()
+            } catch (ex: Throwable) {
+                LOG.e(ex) { "Error while closing notification sound" }
+            } finally {
+                available = false
+            }
         }
     }
 
     private fun playSound() {
-        if (available) sound.play()
+        if (!available) return
+        try {
+            sound.play()
+        } catch (ex: Throwable) {
+            // Don't retry a broken clip on every message, just switch sound off.
+            available = false
+            LOG.e(ex) { "Error while playing notification sound" }
+        }
     }
 
     override fun notifyPrivateMessages(num: Int, contacts: Int) = playSound()

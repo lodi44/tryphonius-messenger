@@ -64,6 +64,9 @@ constructor(
     private val _selectedUiScale = mutableStateOf(unencryptedSettings.uiScale)
     val selectedUiScale = _selectedUiScale.asState()
 
+    private val _checkForUpdates = mutableStateOf(unencryptedSettings.checkForUpdates)
+    val checkForUpdates = _checkForUpdates.asState()
+
     private val _changePasswordDialogVisible = mutableStateOf(false)
     val changePasswordDialogVisible = _changePasswordDialogVisible.asState()
 
@@ -98,6 +101,12 @@ constructor(
     fun selectUiScale(uiScale: Float) {
         _selectedUiScale.value = uiScale
         briarExecutors.onIoThread { unencryptedSettings.uiScale = uiScale }
+    }
+
+    fun toggleCheckForUpdates() {
+        val newValue = !_checkForUpdates.value
+        _checkForUpdates.value = newValue
+        briarExecutors.onIoThread { unencryptedSettings.checkForUpdates = newValue }
     }
 
     fun showChangePasswordDialog() {
