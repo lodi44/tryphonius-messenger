@@ -18,6 +18,7 @@
 
 package app.tryphonius.desktop.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.DrawerValue
 import androidx.compose.runtime.Composable
@@ -27,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
 import app.tryphonius.desktop.blog.BlogScreen
 import app.tryphonius.desktop.conversation.PrivateMessageScreen
 import app.tryphonius.desktop.forum.ForumScreen
@@ -62,15 +64,18 @@ fun MainScreen(viewModel: SidebarViewModel = viewModel()) {
                     hasMailboxProblem = viewModel.mailboxProblem.value,
                 )
                 VerticalDivider()
-                when (viewModel.uiMode.value) {
-                    UiMode.CONTACTS -> PrivateMessageScreen()
-                    UiMode.GROUPS -> PrivateGroupScreen()
-                    UiMode.FORUMS -> ForumScreen()
-                    UiMode.BLOGS -> BlogScreen()
-                    UiMode.MAILBOX -> MailboxScreen()
-                    UiMode.SETTINGS -> SettingsScreen()
-                    UiMode.ABOUT -> AboutScreen()
-                    else -> UiPlaceholder()
+                Column(Modifier.weight(1f)) {
+                    TransportStatusBanner(viewModel.torPluginState.value)
+                    when (viewModel.uiMode.value) {
+                        UiMode.CONTACTS -> PrivateMessageScreen()
+                        UiMode.GROUPS -> PrivateGroupScreen()
+                        UiMode.FORUMS -> ForumScreen()
+                        UiMode.BLOGS -> BlogScreen()
+                        UiMode.MAILBOX -> MailboxScreen()
+                        UiMode.SETTINGS -> SettingsScreen()
+                        UiMode.ABOUT -> AboutScreen()
+                        else -> UiPlaceholder()
+                    }
                 }
             }
         }

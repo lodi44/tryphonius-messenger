@@ -28,12 +28,12 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.mailbox.MailboxPairingState
 import app.tryphonius.desktop.mailbox.MailboxPairingUiState.OfflineWhenPairing
 import app.tryphonius.desktop.mailbox.MailboxPairingUiState.Pairing
 import app.tryphonius.desktop.mailbox.MailboxPairingUiState.WasUnpaired
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.PreviewUtils.preview
+import org.briarproject.bramble.api.mailbox.MailboxPairingState
 
 @Suppress("HardCodedStringLiteral")
 fun main() = preview("visible" to true) {

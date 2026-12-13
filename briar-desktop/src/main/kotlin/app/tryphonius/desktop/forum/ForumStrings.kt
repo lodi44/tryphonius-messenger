@@ -18,12 +18,12 @@
 
 package app.tryphonius.desktop.forum
 
-import org.briarproject.briar.api.forum.ForumConstants.MAX_FORUM_NAME_LENGTH
-import org.briarproject.briar.api.forum.ForumConstants.MAX_FORUM_POST_TEXT_LENGTH
 import app.tryphonius.desktop.threadedgroup.ThreadedGroupStrings
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nP
+import org.briarproject.briar.api.forum.ForumConstants.MAX_FORUM_NAME_LENGTH
+import org.briarproject.briar.api.forum.ForumConstants.MAX_FORUM_POST_TEXT_LENGTH
 
 object ForumStrings : ThreadedGroupStrings(
     listTitle = i18n("forum.search.title"),

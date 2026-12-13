@@ -23,6 +23,10 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.ImageBitmap
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.ui.LocalAvatarManager
+import app.tryphonius.desktop.utils.ImageUtils.loadImageBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.swing.Swing
 import kotlinx.coroutines.withContext
@@ -30,10 +34,6 @@ import org.briarproject.bramble.api.sync.MessageId
 import org.briarproject.briar.api.attachment.AttachmentHeader
 import org.briarproject.briar.api.attachment.AttachmentReader
 import org.briarproject.briar.api.identity.AuthorInfo
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.ui.LocalAvatarManager
-import app.tryphonius.desktop.utils.ImageUtils.loadImageBitmap
 import javax.inject.Inject
 
 class AvatarManager @Inject constructor(

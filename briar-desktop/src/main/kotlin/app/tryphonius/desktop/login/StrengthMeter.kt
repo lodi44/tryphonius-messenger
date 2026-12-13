@@ -34,13 +34,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator.QUITE_STRONG
-import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator.QUITE_WEAK
 import app.tryphonius.desktop.theme.passwordStrengthMiddle
 import app.tryphonius.desktop.theme.passwordStrengthStrong
 import app.tryphonius.desktop.theme.passwordStrengthWeak
 import app.tryphonius.desktop.utils.PreviewUtils
 import app.tryphonius.desktop.utils.PreviewUtils.preview
+import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator.QUITE_STRONG
+import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator.QUITE_WEAK
 
 @Suppress("HardCodedStringLiteral")
 fun main() = preview(

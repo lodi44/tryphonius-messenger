@@ -44,6 +44,11 @@ import androidx.compose.ui.Alignment.Companion.BottomStart
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.tryphonius.desktop.theme.Red500
+import app.tryphonius.desktop.ui.AboutScreen
+import app.tryphonius.desktop.ui.Constants.STARTUP_FIELDS_WIDTH
+import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
+import app.tryphonius.desktop.utils.PreviewUtils.preview
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult.ALREADY_RUNNING
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult.CLOCK_ERROR
@@ -52,11 +57,6 @@ import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult.DATA_
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult.DB_ERROR
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult.SERVICE_ERROR
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult.SUCCESS
-import app.tryphonius.desktop.theme.Red500
-import app.tryphonius.desktop.ui.AboutScreen
-import app.tryphonius.desktop.ui.Constants.STARTUP_FIELDS_WIDTH
-import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
-import app.tryphonius.desktop.utils.PreviewUtils.preview
 
 @Suppress("HardCodedStringLiteral")
 fun main() = preview {

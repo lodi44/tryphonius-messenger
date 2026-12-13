@@ -34,9 +34,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.briarproject.bramble.api.sync.GroupId
 import app.tryphonius.desktop.theme.outline
 import app.tryphonius.desktop.utils.InternationalizationUtils.locale
+import org.briarproject.bramble.api.sync.GroupId
 
 @Composable
 fun ThreadedGroupCircle(item: ThreadedGroupItem, modifier: Modifier = Modifier) {

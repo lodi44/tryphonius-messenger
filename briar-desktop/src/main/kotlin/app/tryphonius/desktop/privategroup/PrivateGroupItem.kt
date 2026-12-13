@@ -18,13 +18,13 @@
 
 package app.tryphonius.desktop.privategroup
 
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupItem
+import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 import org.briarproject.bramble.api.sync.GroupId
 import org.briarproject.briar.api.client.MessageTracker
 import org.briarproject.briar.api.identity.AuthorInfo
 import org.briarproject.briar.api.privategroup.GroupMessageHeader
 import org.briarproject.briar.api.privategroup.PrivateGroup
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupItem
-import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 import kotlin.math.max
 
 data class PrivateGroupItem(

@@ -18,11 +18,11 @@
 
 package app.tryphonius.desktop.threadedgroup.conversation
 
+import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 import org.briarproject.bramble.api.identity.Author
 import org.briarproject.bramble.api.sync.MessageId
 import org.briarproject.briar.api.client.MessageTree
 import org.briarproject.briar.api.identity.AuthorInfo
-import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 import javax.annotation.concurrent.NotThreadSafe
 
 // TODO the mutable state here might need to be made immutable later

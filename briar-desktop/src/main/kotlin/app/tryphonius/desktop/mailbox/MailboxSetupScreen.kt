@@ -51,13 +51,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.FormatException
-import org.briarproject.bramble.api.mailbox.MailboxPairingState
 import app.tryphonius.desktop.mailbox.MailboxPairingUiState.NotSetup
 import app.tryphonius.desktop.ui.Constants.DIALOG_WIDTH
 import app.tryphonius.desktop.utils.AccessibilityUtils.description
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.PreviewUtils
+import org.briarproject.bramble.api.FormatException
+import org.briarproject.bramble.api.mailbox.MailboxPairingState
 
 fun main() = PreviewUtils.preview(
     "showError" to false,

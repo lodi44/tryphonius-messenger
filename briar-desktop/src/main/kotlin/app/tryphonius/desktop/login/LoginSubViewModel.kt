@@ -20,11 +20,6 @@ package app.tryphonius.desktop.login
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
-import org.briarproject.bramble.api.account.AccountManager
-import org.briarproject.bramble.api.crypto.DecryptionException
-import org.briarproject.bramble.api.crypto.DecryptionResult.INVALID_PASSWORD
-import org.briarproject.bramble.api.crypto.DecryptionResult.KEY_STRENGTHENER_ERROR
-import org.briarproject.bramble.api.lifecycle.LifecycleManager.LifecycleState
 import app.tryphonius.desktop.login.LoginSubViewModel.State.COMPACTING
 import app.tryphonius.desktop.login.LoginSubViewModel.State.MIGRATING
 import app.tryphonius.desktop.login.LoginSubViewModel.State.SIGNED_OUT
@@ -32,6 +27,11 @@ import app.tryphonius.desktop.login.LoginSubViewModel.State.STARTED
 import app.tryphonius.desktop.login.LoginSubViewModel.State.STARTING
 import app.tryphonius.desktop.threading.BriarExecutors
 import app.tryphonius.desktop.viewmodel.asState
+import org.briarproject.bramble.api.account.AccountManager
+import org.briarproject.bramble.api.crypto.DecryptionException
+import org.briarproject.bramble.api.crypto.DecryptionResult.INVALID_PASSWORD
+import org.briarproject.bramble.api.crypto.DecryptionResult.KEY_STRENGTHENER_ERROR
+import org.briarproject.bramble.api.lifecycle.LifecycleManager.LifecycleState
 
 class LoginSubViewModel(
     private val viewModel: StartupViewModel,
@@ -75,7 +75,12 @@ class LoginSubViewModel(
         _state.value =
             if (accountManager.hasDatabaseKey()) {
                 when {
-                    s.isAfter(LifecycleState.STARTING_SERVICES) -> STARTED
+                    s.isAfter(LifecycleState.STARTING_SERVICES) -> {
+                        // The password is not needed once the database is unlocked; drop
+                        // it so it does not linger in the UI state for the whole session.
+                        if (_state.value != STARTED) _password.value = ""
+                        STARTED
+                    }
                     s == LifecycleState.MIGRATING_DATABASE -> MIGRATING
                     s == LifecycleState.COMPACTING_DATABASE -> COMPACTING
                     else -> _state.value

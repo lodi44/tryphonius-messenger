@@ -19,6 +19,13 @@
 package app.tryphonius.desktop
 
 import androidx.compose.ui.window.application
+import app.tryphonius.desktop.utils.CrashHandler
+import app.tryphonius.desktop.utils.FileUtils
+import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
+import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
+import app.tryphonius.desktop.utils.KLoggerUtils.i
+import app.tryphonius.desktop.utils.KLoggerUtils.w
+import app.tryphonius.desktop.utils.LogUtils
 import com.github.ajalt.clikt.core.CliktCommand
 import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.core.main
@@ -32,13 +39,6 @@ import org.briarproject.bramble.BrambleCoreEagerSingletons
 import org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_CONTROL_PORT
 import org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_SOCKS_PORT
 import org.briarproject.briar.BriarCoreEagerSingletons
-import app.tryphonius.desktop.utils.CrashHandler
-import app.tryphonius.desktop.utils.FileUtils
-import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
-import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
-import app.tryphonius.desktop.utils.KLoggerUtils.i
-import app.tryphonius.desktop.utils.KLoggerUtils.w
-import app.tryphonius.desktop.utils.LogUtils
 import org.jetbrains.annotations.NonNls
 import java.io.File.separator
 import java.io.IOException
@@ -46,8 +46,8 @@ import java.lang.System.getProperty
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.Path
-import java.nio.file.StandardCopyOption
 import java.nio.file.Paths
+import java.nio.file.StandardCopyOption
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter

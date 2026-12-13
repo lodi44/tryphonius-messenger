@@ -18,11 +18,11 @@
 
 package app.tryphonius.desktop.threadedgroup.conversation
 
-import org.briarproject.bramble.api.sync.MessageId
-import org.briarproject.briar.client.MessageTreeImpl
 import app.tryphonius.desktop.threading.UiExecutor
 import app.tryphonius.desktop.ui.UnreadFabsInfo
 import app.tryphonius.desktop.ui.UnreadPostInfo
+import org.briarproject.bramble.api.sync.MessageId
+import org.briarproject.briar.client.MessageTreeImpl
 
 sealed class ThreadedGroupConversationScreenState
 object Loading : ThreadedGroupConversationScreenState()

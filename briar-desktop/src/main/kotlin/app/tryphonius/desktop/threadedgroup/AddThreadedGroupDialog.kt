@@ -49,13 +49,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberDialogState
-import org.briarproject.bramble.util.StringUtils.utf8IsTooLong
 import app.tryphonius.desktop.forum.ForumStrings
 import app.tryphonius.desktop.privategroup.PrivateGroupStrings
 import app.tryphonius.desktop.utils.AccessibilityUtils.description
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.UiUtils.DensityDimension
+import org.briarproject.bramble.util.StringUtils.utf8IsTooLong
 
 fun main() = preview(
     "visible" to true,

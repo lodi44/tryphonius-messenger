@@ -40,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.sync.GroupId
 import app.tryphonius.desktop.forum.ForumStrings
 import app.tryphonius.desktop.theme.surfaceVariant
 import app.tryphonius.desktop.ui.Constants.COLUMN_WIDTH
@@ -49,6 +48,7 @@ import app.tryphonius.desktop.ui.ListItemView
 import app.tryphonius.desktop.ui.SearchTextField
 import app.tryphonius.desktop.ui.VerticallyScrollableArea
 import app.tryphonius.desktop.utils.PreviewUtils.preview
+import org.briarproject.bramble.api.sync.GroupId
 import java.time.Instant
 
 @Suppress("HardCodedStringLiteral")

@@ -20,11 +20,6 @@ package app.tryphonius.desktop.login
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
-import io.github.oshai.kotlinlogging.KotlinLogging
-import org.briarproject.bramble.api.account.AccountManager
-import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator
-import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator.QUITE_WEAK
-import org.briarproject.bramble.api.identity.AuthorConstants.MAX_AUTHOR_NAME_LENGTH
 import app.tryphonius.desktop.login.RegistrationSubViewModel.State.CREATING
 import app.tryphonius.desktop.login.RegistrationSubViewModel.State.INSERT_NICKNAME
 import app.tryphonius.desktop.login.RegistrationSubViewModel.State.INSERT_PASSWORD
@@ -32,6 +27,11 @@ import app.tryphonius.desktop.threading.BriarExecutors
 import app.tryphonius.desktop.utils.KLoggerUtils.i
 import app.tryphonius.desktop.utils.KLoggerUtils.w
 import app.tryphonius.desktop.viewmodel.asState
+import io.github.oshai.kotlinlogging.KotlinLogging
+import org.briarproject.bramble.api.account.AccountManager
+import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator
+import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator.QUITE_WEAK
+import org.briarproject.bramble.api.identity.AuthorConstants.MAX_AUTHOR_NAME_LENGTH
 
 class RegistrationSubViewModel(
     private val viewModel: StartupViewModel,

@@ -19,6 +19,12 @@
 package app.tryphonius.desktop.forum
 
 import androidx.compose.runtime.mutableStateListOf
+import app.tryphonius.desktop.forum.conversation.ForumConversationViewModel
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupListViewModel
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupMessageReadEvent
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.utils.removeFirst
+import app.tryphonius.desktop.utils.replaceFirst
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.db.Transaction
 import org.briarproject.bramble.api.db.TransactionManager
@@ -30,12 +36,6 @@ import org.briarproject.bramble.api.sync.GroupId
 import org.briarproject.briar.api.client.PostHeader
 import org.briarproject.briar.api.forum.ForumManager
 import org.briarproject.briar.api.forum.event.ForumPostReceivedEvent
-import app.tryphonius.desktop.forum.conversation.ForumConversationViewModel
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupListViewModel
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupMessageReadEvent
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.utils.removeFirst
-import app.tryphonius.desktop.utils.replaceFirst
 import javax.inject.Inject
 
 class ForumListViewModel

@@ -19,12 +19,6 @@
 package app.tryphonius.desktop.mailbox
 
 import androidx.compose.runtime.Composable
-import org.briarproject.bramble.api.mailbox.MailboxPairingState.ConnectionError
-import org.briarproject.bramble.api.mailbox.MailboxPairingState.InvalidQrCode
-import org.briarproject.bramble.api.mailbox.MailboxPairingState.MailboxAlreadyPaired
-import org.briarproject.bramble.api.mailbox.MailboxPairingState.Paired
-import org.briarproject.bramble.api.mailbox.MailboxPairingState.Pending
-import org.briarproject.bramble.api.mailbox.MailboxPairingState.UnexpectedError
 import app.tryphonius.desktop.mailbox.MailboxPairingUiState.IsPaired
 import app.tryphonius.desktop.mailbox.MailboxPairingUiState.NotSetup
 import app.tryphonius.desktop.mailbox.MailboxPairingUiState.OfflineWhenPairing
@@ -33,6 +27,12 @@ import app.tryphonius.desktop.mailbox.MailboxPairingUiState.Unknown
 import app.tryphonius.desktop.mailbox.MailboxPairingUiState.WasUnpaired
 import app.tryphonius.desktop.ui.Loader
 import app.tryphonius.desktop.viewmodel.viewModel
+import org.briarproject.bramble.api.mailbox.MailboxPairingState.ConnectionError
+import org.briarproject.bramble.api.mailbox.MailboxPairingState.InvalidQrCode
+import org.briarproject.bramble.api.mailbox.MailboxPairingState.MailboxAlreadyPaired
+import org.briarproject.bramble.api.mailbox.MailboxPairingState.Paired
+import org.briarproject.bramble.api.mailbox.MailboxPairingState.Pending
+import org.briarproject.bramble.api.mailbox.MailboxPairingState.UnexpectedError
 
 @Composable
 fun MailboxScreen(viewModel: MailboxViewModel = viewModel()) {

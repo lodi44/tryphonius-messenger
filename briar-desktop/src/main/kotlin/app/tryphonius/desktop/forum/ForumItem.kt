@@ -18,11 +18,11 @@
 
 package app.tryphonius.desktop.forum
 
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupItem
 import org.briarproject.bramble.api.sync.GroupId
 import org.briarproject.briar.api.client.MessageTracker
 import org.briarproject.briar.api.client.PostHeader
 import org.briarproject.briar.api.forum.Forum
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupItem
 import kotlin.math.max
 
 data class ForumItem(

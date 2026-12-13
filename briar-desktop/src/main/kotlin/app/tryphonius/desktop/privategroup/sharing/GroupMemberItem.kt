@@ -18,12 +18,12 @@
 
 package app.tryphonius.desktop.privategroup.sharing
 
+import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 import org.briarproject.bramble.api.connection.ConnectionRegistry
 import org.briarproject.bramble.api.contact.ContactId
 import org.briarproject.bramble.api.identity.AuthorId
 import org.briarproject.briar.api.identity.AuthorInfo
 import org.briarproject.briar.api.privategroup.GroupMember
-import app.tryphonius.desktop.utils.UiUtils.getContactDisplayName
 
 data class GroupMemberItem(
     val authorId: AuthorId,

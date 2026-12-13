@@ -19,6 +19,18 @@
 package app.tryphonius.desktop.mailbox
 
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.mailbox.MailboxPairingUiState.IsPaired
+import app.tryphonius.desktop.mailbox.MailboxPairingUiState.NotSetup
+import app.tryphonius.desktop.mailbox.MailboxPairingUiState.OfflineWhenPairing
+import app.tryphonius.desktop.mailbox.MailboxPairingUiState.Pairing
+import app.tryphonius.desktop.mailbox.MailboxPairingUiState.Unknown
+import app.tryphonius.desktop.mailbox.MailboxPairingUiState.WasUnpaired
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.utils.KLoggerUtils.i
+import app.tryphonius.desktop.utils.KLoggerUtils.w
+import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
+import app.tryphonius.desktop.viewmodel.asState
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.Consumer
 import org.briarproject.bramble.api.db.TransactionManager
@@ -35,18 +47,6 @@ import org.briarproject.bramble.api.plugin.Plugin
 import org.briarproject.bramble.api.plugin.PluginManager
 import org.briarproject.bramble.api.plugin.TorConstants
 import org.briarproject.bramble.api.plugin.event.TransportInactiveEvent
-import app.tryphonius.desktop.mailbox.MailboxPairingUiState.IsPaired
-import app.tryphonius.desktop.mailbox.MailboxPairingUiState.NotSetup
-import app.tryphonius.desktop.mailbox.MailboxPairingUiState.OfflineWhenPairing
-import app.tryphonius.desktop.mailbox.MailboxPairingUiState.Pairing
-import app.tryphonius.desktop.mailbox.MailboxPairingUiState.Unknown
-import app.tryphonius.desktop.mailbox.MailboxPairingUiState.WasUnpaired
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.utils.KLoggerUtils.i
-import app.tryphonius.desktop.utils.KLoggerUtils.w
-import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
-import app.tryphonius.desktop.viewmodel.asState
 import javax.inject.Inject
 
 sealed class MailboxPairingUiState {

@@ -26,7 +26,17 @@ import app.tryphonius.desktop.threading.BriarExecutors
 import app.tryphonius.desktop.viewmodel.DbViewModel
 import app.tryphonius.desktop.viewmodel.asState
 import org.briarproject.bramble.api.db.TransactionManager
+import org.briarproject.bramble.api.event.Event
+import org.briarproject.bramble.api.event.EventBus
+import org.briarproject.bramble.api.event.EventListener
 import org.briarproject.bramble.api.lifecycle.LifecycleManager
+import org.briarproject.bramble.api.mailbox.MailboxConstants
+import org.briarproject.bramble.api.plugin.LanTcpConstants
+import org.briarproject.bramble.api.plugin.Plugin
+import org.briarproject.bramble.api.plugin.PluginManager
+import org.briarproject.bramble.api.plugin.TorConstants
+import org.briarproject.bramble.api.plugin.TransportId
+import org.briarproject.bramble.api.plugin.event.TransportStateEvent
 import javax.inject.Inject
 
 enum class SettingCategory {
@@ -48,7 +58,9 @@ constructor(
     private val unencryptedSettings: UnencryptedSettings,
     private val encryptedSettings: EncryptedSettings,
     private val visualNotificationProvider: VisualNotificationProvider,
-) : DbViewModel(briarExecutors, lifecycleManager, db) {
+    private val pluginManager: PluginManager,
+    private val eventBus: EventBus,
+) : DbViewModel(briarExecutors, lifecycleManager, db), EventListener {
     private val _selectedSetting = mutableStateOf(SettingCategory.DISPLAY)
     val selectedSetting = _selectedSetting.asState()
 
@@ -83,6 +95,64 @@ constructor(
 
     val visualNotificationProviderState =
         if (visualNotificationProvider.available) READY else ERROR(visualNotificationProvider.errorMessage)
+
+    /** The transports whose state is worth showing to the user. */
+    enum class Connection(val transportId: TransportId) {
+        TOR(TorConstants.ID),
+        LAN(LanTcpConstants.ID),
+        MAILBOX(MailboxConstants.ID),
+    }
+
+    private val _connectionStates =
+        mutableStateOf(Connection.values().associateWith { getTransportState(it.transportId) })
+    val connectionStates = _connectionStates.asState()
+
+    private val _restartingTor = mutableStateOf(false)
+    val restartingTor = _restartingTor.asState()
+
+    override fun onInit() {
+        super.onInit()
+        eventBus.addListener(this)
+        refreshConnectionStates()
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        eventBus.removeListener(this)
+    }
+
+    override fun eventOccurred(e: Event) {
+        if (e is TransportStateEvent) refreshConnectionStates()
+    }
+
+    fun refreshConnectionStates() {
+        briarExecutors.onUiThread {
+            _connectionStates.value =
+                Connection.values().associateWith { getTransportState(it.transportId) }
+        }
+    }
+
+    /**
+     * Turns the Tor plugin off and on again. There is no "reconnect" call in the plugin
+     * API, so a disable/enable cycle is the closest equivalent; it is safe because the
+     * plugin stops its network threads before it is started again.
+     */
+    fun restartTor() {
+        if (_restartingTor.value) return
+        _restartingTor.value = true
+        briarExecutors.onIoThread {
+            try {
+                pluginManager.setPluginEnabled(TorConstants.ID, false)
+                Thread.sleep(1_000)
+                pluginManager.setPluginEnabled(TorConstants.ID, true)
+            } finally {
+                briarExecutors.onUiThread { _restartingTor.value = false }
+            }
+        }
+    }
+
+    private fun getTransportState(id: TransportId): Plugin.State =
+        pluginManager.getPlugin(id)?.state ?: Plugin.State.STARTING_STOPPING
 
     fun selectSetting(selectedOption: SettingCategory) {
         _selectedSetting.value = selectedOption

@@ -19,6 +19,11 @@
 package app.tryphonius.desktop.forum.sharing
 
 import androidx.compose.runtime.derivedStateOf
+import app.tryphonius.desktop.threadedgroup.sharing.InvitationSentEvent
+import app.tryphonius.desktop.threadedgroup.sharing.ThreadedGroupSharingViewModel
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.viewmodel.update
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.connection.ConnectionRegistry
 import org.briarproject.bramble.api.contact.Contact
@@ -40,11 +45,6 @@ import org.briarproject.briar.api.sharing.SharingManager
 import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHAREABLE
 import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHARING
 import org.briarproject.briar.api.sharing.event.ContactLeftShareableEvent
-import app.tryphonius.desktop.threadedgroup.sharing.InvitationSentEvent
-import app.tryphonius.desktop.threadedgroup.sharing.ThreadedGroupSharingViewModel
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.viewmodel.update
 import javax.inject.Inject
 
 class ForumSharingViewModel @Inject constructor(

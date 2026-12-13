@@ -19,6 +19,13 @@
 package app.tryphonius.desktop.threadedgroup.conversation
 
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupItem
+import app.tryphonius.desktop.threadedgroup.ThreadedGroupMessageReadEvent
+import app.tryphonius.desktop.threadedgroup.sharing.ThreadedGroupSharingViewModel
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
+import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
+import app.tryphonius.desktop.viewmodel.asState
 import kotlinx.coroutines.Job
 import org.briarproject.bramble.api.db.DatabaseExecutor
 import org.briarproject.bramble.api.db.Transaction
@@ -30,13 +37,6 @@ import org.briarproject.bramble.api.sync.GroupId
 import org.briarproject.bramble.api.sync.MessageId
 import org.briarproject.briar.api.client.PostHeader
 import org.briarproject.briar.client.MessageTreeImpl
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupItem
-import app.tryphonius.desktop.threadedgroup.ThreadedGroupMessageReadEvent
-import app.tryphonius.desktop.threadedgroup.sharing.ThreadedGroupSharingViewModel
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
-import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
-import app.tryphonius.desktop.viewmodel.asState
 
 abstract class ThreadedConversationViewModel(
     val sharingViewModel: ThreadedGroupSharingViewModel,

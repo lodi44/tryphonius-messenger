@@ -33,13 +33,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment.Companion.CenterEnd
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
-import org.briarproject.bramble.api.sync.MessageId
 import app.tryphonius.desktop.conversation.reallyVisibleItemsInfo
 import app.tryphonius.desktop.threadedgroup.ThreadedGroupStrings
 import app.tryphonius.desktop.ui.Loader
 import app.tryphonius.desktop.ui.UnreadFabs
 import app.tryphonius.desktop.ui.isWindowFocused
+import kotlinx.coroutines.delay
+import org.briarproject.bramble.api.sync.MessageId
 
 @Composable
 fun ThreadedGroupConversationContent(

@@ -107,6 +107,7 @@ import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.UiUtils.DensityDimension
 import app.tryphonius.desktop.viewmodel.viewModel
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Suppress("HardCodedStringLiteral")
@@ -305,6 +306,9 @@ private fun AddContactErrorDialog(error: AddContactError, onErrorDialogDismissed
     )
 }
 
+/** How long a copied handshake link stays in the clipboard. */
+private const val CLIPBOARD_CLEAR_DELAY_MS = 60_000L
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun OwnLink(
@@ -331,6 +335,14 @@ private fun OwnLink(
                         message = i18n("contact.add.remote.link_copied_snackbar"),
                         duration = SnackbarDuration.Short,
                     )
+                }
+                // A handshake link is a one-time secret: clear it again after a minute,
+                // unless something else was copied in the meantime.
+                coroutineScope.launch {
+                    delay(CLIPBOARD_CLEAR_DELAY_MS)
+                    if (clipboardManager.getText()?.text == handshakeLink) {
+                        clipboardManager.setText(AnnotatedString(""))
+                    }
                 }
             }.clearAndSetSemantics {
                 contentDescription = i18n("access.contact.add.remote.your_link")

@@ -39,13 +39,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
 import app.tryphonius.desktop.contact.ContactItemViewSmall
 import app.tryphonius.desktop.ui.Constants.HEADER_SIZE
 import app.tryphonius.desktop.ui.HorizontalDivider
 import app.tryphonius.desktop.ui.ListItemView
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
+import org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES
 
 @Composable
 fun PrivateGroupMemberDrawerContent(

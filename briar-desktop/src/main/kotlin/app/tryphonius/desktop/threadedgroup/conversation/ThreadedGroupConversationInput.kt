@@ -43,13 +43,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.util.StringUtils.utf8IsTooLong
 import app.tryphonius.desktop.theme.divider
 import app.tryphonius.desktop.theme.sendButton
 import app.tryphonius.desktop.threadedgroup.ThreadedGroupStrings
 import app.tryphonius.desktop.ui.HorizontalDivider
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.StringUtils.takeUtf8
+import org.briarproject.bramble.util.StringUtils.utf8IsTooLong
 
 @Composable
 fun ThreadedGroupConversationInput(

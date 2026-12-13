@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.Button
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
@@ -46,6 +47,8 @@ import androidx.compose.ui.unit.dp
 import app.tryphonius.desktop.expiration.ExpirationUtils.periodicallyCheckIfExpired
 import app.tryphonius.desktop.theme.warningBackground
 import app.tryphonius.desktop.theme.warningForeground
+import app.tryphonius.desktop.updates.UpdateChecker
+import app.tryphonius.desktop.utils.DesktopUtils.browseLinkIfSupported
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nP
 import app.tryphonius.desktop.utils.PreviewUtils.preview
@@ -53,13 +56,13 @@ import app.tryphonius.desktop.utils.PreviewUtils.preview
 @Suppress("HardCodedStringLiteral")
 fun main() = preview {
     Column {
-        ExpirationBanner {}
+        ExpirationBanner()
     }
 }
 
 @Composable
 // [ColumnScope] needed for proper [AnimatedVisibility] implementation
-fun ColumnScope.ExpirationBanner(onExpired: () -> Unit) {
+fun ColumnScope.ExpirationBanner() {
 
     var daysLeft by remember { mutableStateOf(0) }
     var expired by remember { mutableStateOf(false) }
@@ -72,14 +75,44 @@ fun ColumnScope.ExpirationBanner(onExpired: () -> Unit) {
         periodicallyCheckIfExpired(
             reportDaysLeft = { daysLeft = it },
             reportHideThreshold = { showExpirationBanner = hideTimestamp <= it },
-            onExpiry = { showExpirationBanner = false; expired = true; onExpired() },
+            // An expired build is a hint, not a lock: the banner stays, the app keeps
+            // working and the user decides when to update.
+            onExpiry = { showExpirationBanner = false; expired = true },
         )
     }
 
-    AnimatedVisibility(false) {
+    AnimatedVisibility(expired) {
+        ExpiredBuildBanner()
+    }
+
+    AnimatedVisibility(showExpirationBanner && !expired) {
         ExpirationBanner(daysLeft) {
             hideTimestamp = System.currentTimeMillis()
             showExpirationBanner = false
+        }
+    }
+}
+
+/** Permanent, non-blocking hint for release builds that left their support window. */
+@Composable
+private fun ExpiredBuildBanner() = Surface(
+    color = MaterialTheme.colors.warningBackground,
+    contentColor = MaterialTheme.colors.warningForeground,
+    modifier = Modifier.fillMaxWidth(),
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(horizontal = 16.dp),
+    ) {
+        Icon(Icons.Filled.Warning, i18n("warning"), Modifier.size(40.dp).padding(vertical = 4.dp))
+        Text(
+            text = i18n("expiration.banner.expired"),
+            style = MaterialTheme.typography.body2,
+            modifier = Modifier.weight(1f, true).padding(vertical = 12.dp),
+        )
+        Button(onClick = { browseLinkIfSupported(UpdateChecker.DOWNLOAD_URL) }) {
+            Text(i18n("update.banner.download"))
         }
     }
 }

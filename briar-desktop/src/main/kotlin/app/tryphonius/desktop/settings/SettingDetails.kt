@@ -52,6 +52,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.tryphonius.desktop.settings.SettingsViewModel.Connection
 import app.tryphonius.desktop.settings.SettingsViewModel.NotificationProviderState
 import app.tryphonius.desktop.theme.warningBackground
 import app.tryphonius.desktop.theme.warningForeground
@@ -59,6 +60,7 @@ import app.tryphonius.desktop.ui.Constants.HEADER_SIZE
 import app.tryphonius.desktop.utils.DesktopUtils.openDirectoryIfSupported
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.LogUtils
+import org.briarproject.bramble.api.plugin.Plugin
 
 @Composable
 fun SettingDetails(viewModel: SettingsViewModel) {
@@ -196,7 +198,34 @@ fun SettingDetails(viewModel: SettingsViewModel) {
         }
 
         SettingCategory.CONNECTIONS -> {
-            SettingDetail(i18n("settings.connections.title")) {}
+            SettingDetail(i18n("settings.connections.title")) {
+                val states = viewModel.connectionStates.value
+                Connection.values().forEach { connection ->
+                    val state = states[connection] ?: Plugin.State.STARTING_STOPPING
+                    DetailItem(
+                        label = i18n("settings.connections.${connection.name.lowercase()}.title"),
+                        description = i18n("settings.connections.state.${state.name.lowercase()}"),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        ) {
+                            Text(i18n("settings.connections.state.${state.name.lowercase()}"))
+                            if (connection == Connection.TOR) {
+                                Button(
+                                    onClick = viewModel::restartTor,
+                                    enabled = !viewModel.restartingTor.value,
+                                ) { Text(i18n("settings.connections.restart")) }
+                            }
+                        }
+                    }
+                }
+                Text(
+                    text = i18n("settings.connections.description"),
+                    style = MaterialTheme.typography.body2,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
         }
 
         SettingCategory.SECURITY -> {

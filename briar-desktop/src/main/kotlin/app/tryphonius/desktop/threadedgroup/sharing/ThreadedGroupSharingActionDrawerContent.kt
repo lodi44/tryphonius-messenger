@@ -41,12 +41,6 @@ import androidx.compose.ui.Alignment.Companion.Center
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.ERROR
-import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.INVITE_RECEIVED
-import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.INVITE_SENT
-import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.NOT_SUPPORTED
-import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHAREABLE
-import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHARING
 import app.tryphonius.desktop.contact.ContactItemViewSmall
 import app.tryphonius.desktop.threadedgroup.SharingStrings
 import app.tryphonius.desktop.ui.Constants.HEADER_SIZE
@@ -54,6 +48,12 @@ import app.tryphonius.desktop.ui.HorizontalDivider
 import app.tryphonius.desktop.ui.ListItemView
 import app.tryphonius.desktop.ui.VerticallyScrollableArea
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
+import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.ERROR
+import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.INVITE_RECEIVED
+import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.INVITE_SENT
+import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.NOT_SUPPORTED
+import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHAREABLE
+import org.briarproject.briar.api.sharing.SharingManager.SharingStatus.SHARING
 
 @Composable
 fun ThreadedGroupSharingActionDrawerContent(

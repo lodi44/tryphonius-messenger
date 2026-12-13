@@ -19,6 +19,11 @@
 package app.tryphonius.desktop.login
 
 import androidx.compose.runtime.mutableStateOf
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.utils.KLoggerUtils.i
+import app.tryphonius.desktop.utils.KLoggerUtils.w
+import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
+import app.tryphonius.desktop.viewmodel.asState
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.bramble.api.account.AccountManager
 import org.briarproject.bramble.api.crypto.PasswordStrengthEstimator
@@ -30,11 +35,6 @@ import org.briarproject.bramble.api.lifecycle.LifecycleManager
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult.ALREADY_RUNNING
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.StartResult.SUCCESS
 import org.briarproject.bramble.api.lifecycle.event.LifecycleEvent
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.utils.KLoggerUtils.i
-import app.tryphonius.desktop.utils.KLoggerUtils.w
-import app.tryphonius.desktop.viewmodel.EventListenerDbViewModel
-import app.tryphonius.desktop.viewmodel.asState
 import javax.inject.Inject
 
 class StartupViewModel

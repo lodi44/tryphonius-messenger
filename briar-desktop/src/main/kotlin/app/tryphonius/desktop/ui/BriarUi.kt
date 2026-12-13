@@ -35,6 +35,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -154,6 +159,27 @@ constructor(
                 onClose()
             },
             state = windowState,
+            // Window-level shortcuts. Compose Desktop handles text fields and dialogs
+            // itself, so these only fire when they are not consumed by a focused control.
+            onPreviewKeyEvent = { event ->
+                if (event.type != KeyEventType.KeyDown) false
+                else when {
+                    event.isCtrlPressed && (event.key == Key.Q || event.key == Key.W) -> {
+                        saveWindowGeometry(windowState)
+                        onClose()
+                        true
+                    }
+                    event.key == Key.F11 -> {
+                        windowState.placement = when (windowState.placement) {
+                            WindowPlacement.Maximized -> WindowPlacement.Floating
+                            WindowPlacement.Fullscreen -> WindowPlacement.Floating
+                            else -> WindowPlacement.Maximized
+                        }
+                        true
+                    }
+                    else -> false
+                }
+            },
         ) {
             // changing the icon in the Composable itself automatically brings the window to front
             // see https://github.com/JetBrains/compose-jb/issues/1861
@@ -293,7 +319,7 @@ constructor(
                                 },
                             )
                         }
-                        ExpirationBanner { screenState = EXPIRED; stop() }
+                        ExpirationBanner()
                         when (screenState) {
                             STARTUP -> StartupScreen()
                             MAIN -> MainScreen()

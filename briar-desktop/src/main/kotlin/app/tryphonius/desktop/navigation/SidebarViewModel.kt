@@ -19,17 +19,6 @@
 package app.tryphonius.desktop.navigation
 
 import androidx.compose.runtime.mutableStateOf
-import org.briarproject.bramble.api.event.Event
-import org.briarproject.bramble.api.event.EventBus
-import org.briarproject.bramble.api.event.EventListener
-import org.briarproject.bramble.api.identity.Author
-import org.briarproject.bramble.api.identity.IdentityManager
-import org.briarproject.bramble.api.mailbox.event.MailboxProblemEvent
-import org.briarproject.bramble.api.plugin.Plugin
-import org.briarproject.bramble.api.plugin.PluginManager
-import org.briarproject.bramble.api.plugin.TorConstants
-import org.briarproject.bramble.api.plugin.TransportId
-import org.briarproject.bramble.api.plugin.event.TransportStateEvent
 import app.tryphonius.desktop.threading.UiExecutor
 import app.tryphonius.desktop.ui.MessageCounter
 import app.tryphonius.desktop.ui.MessageCounterData
@@ -41,6 +30,17 @@ import app.tryphonius.desktop.ui.UiMode
 import app.tryphonius.desktop.viewmodel.ViewModel
 import app.tryphonius.desktop.viewmodel.asState
 import app.tryphonius.desktop.viewmodel.update
+import org.briarproject.bramble.api.event.Event
+import org.briarproject.bramble.api.event.EventBus
+import org.briarproject.bramble.api.event.EventListener
+import org.briarproject.bramble.api.identity.Author
+import org.briarproject.bramble.api.identity.IdentityManager
+import org.briarproject.bramble.api.mailbox.event.MailboxProblemEvent
+import org.briarproject.bramble.api.plugin.Plugin
+import org.briarproject.bramble.api.plugin.PluginManager
+import org.briarproject.bramble.api.plugin.TorConstants
+import org.briarproject.bramble.api.plugin.TransportId
+import org.briarproject.bramble.api.plugin.event.TransportStateEvent
 import javax.inject.Inject
 
 class SidebarViewModel

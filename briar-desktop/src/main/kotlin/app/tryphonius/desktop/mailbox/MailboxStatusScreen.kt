@@ -53,11 +53,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.mailbox.MailboxConstants.API_CLIENT_TOO_OLD
-import org.briarproject.bramble.api.mailbox.MailboxConstants.CLIENT_SUPPORTS
-import org.briarproject.bramble.api.mailbox.MailboxConstants.PROBLEM_MS_SINCE_LAST_SUCCESS
-import org.briarproject.bramble.api.mailbox.MailboxStatus
-import org.briarproject.bramble.api.mailbox.MailboxVersion
 import app.tryphonius.desktop.theme.Lime500
 import app.tryphonius.desktop.theme.Orange500
 import app.tryphonius.desktop.theme.Red500
@@ -67,6 +62,11 @@ import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
 import app.tryphonius.desktop.utils.PreviewUtils.DropDownValues
 import app.tryphonius.desktop.utils.PreviewUtils.preview
 import app.tryphonius.desktop.utils.TimeUtils.getFormattedTimestamp
+import org.briarproject.bramble.api.mailbox.MailboxConstants.API_CLIENT_TOO_OLD
+import org.briarproject.bramble.api.mailbox.MailboxConstants.CLIENT_SUPPORTS
+import org.briarproject.bramble.api.mailbox.MailboxConstants.PROBLEM_MS_SINCE_LAST_SUCCESS
+import org.briarproject.bramble.api.mailbox.MailboxStatus
+import org.briarproject.bramble.api.mailbox.MailboxVersion
 
 @Suppress("HardCodedStringLiteral")
 fun main() = preview(

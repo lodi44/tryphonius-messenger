@@ -18,8 +18,8 @@
 
 package app.tryphonius.desktop.forum.conversation
 
-import org.briarproject.briar.api.forum.ForumPostHeader
 import app.tryphonius.desktop.threadedgroup.conversation.ThreadItem
+import org.briarproject.briar.api.forum.ForumPostHeader
 import javax.annotation.concurrent.NotThreadSafe
 
 @NotThreadSafe

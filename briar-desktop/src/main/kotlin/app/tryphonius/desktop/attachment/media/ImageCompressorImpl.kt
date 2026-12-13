@@ -18,9 +18,9 @@
 
 package app.tryphonius.desktop.attachment.media
 
+import app.tryphonius.desktop.utils.KLoggerUtils.i
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.briarproject.briar.api.attachment.MediaConstants.MAX_IMAGE_SIZE
-import app.tryphonius.desktop.utils.KLoggerUtils.i
 import java.awt.geom.AffineTransform
 import java.awt.image.AffineTransformOp
 import java.awt.image.BufferedImage

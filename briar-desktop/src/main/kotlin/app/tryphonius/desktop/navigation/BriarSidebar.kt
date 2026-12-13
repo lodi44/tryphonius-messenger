@@ -47,8 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import org.briarproject.bramble.api.identity.Author
-import org.briarproject.bramble.api.plugin.Plugin
 import app.tryphonius.desktop.contact.ProfileCircle
 import app.tryphonius.desktop.navigation.SidebarButtonState.None
 import app.tryphonius.desktop.navigation.SidebarButtonState.UnreadMessages
@@ -61,6 +59,8 @@ import app.tryphonius.desktop.ui.Tooltip
 import app.tryphonius.desktop.ui.UiMode
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.getConfiguration
+import org.briarproject.bramble.api.identity.Author
+import org.briarproject.bramble.api.plugin.Plugin
 
 val SIDEBAR_WIDTH = 56.dp
 

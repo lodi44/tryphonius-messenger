@@ -18,6 +18,11 @@
 
 package app.tryphonius.desktop.forum.conversation
 
+import app.tryphonius.desktop.forum.ForumItem
+import app.tryphonius.desktop.forum.sharing.ForumSharingViewModel
+import app.tryphonius.desktop.threadedgroup.conversation.ThreadedConversationViewModel
+import app.tryphonius.desktop.threading.BriarExecutors
+import app.tryphonius.desktop.threading.UiExecutor
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
@@ -39,11 +44,6 @@ import org.briarproject.bramble.api.system.Clock
 import org.briarproject.briar.api.client.MessageTracker
 import org.briarproject.briar.api.forum.ForumManager
 import org.briarproject.briar.api.forum.event.ForumPostReceivedEvent
-import app.tryphonius.desktop.forum.ForumItem
-import app.tryphonius.desktop.forum.sharing.ForumSharingViewModel
-import app.tryphonius.desktop.threadedgroup.conversation.ThreadedConversationViewModel
-import app.tryphonius.desktop.threading.BriarExecutors
-import app.tryphonius.desktop.threading.UiExecutor
 import java.lang.Long.max
 import javax.inject.Inject
 

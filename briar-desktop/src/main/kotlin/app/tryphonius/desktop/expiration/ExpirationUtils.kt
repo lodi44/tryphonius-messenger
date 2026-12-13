@@ -18,8 +18,8 @@
 
 package app.tryphonius.desktop.expiration
 
-import kotlinx.coroutines.delay
 import app.tryphonius.desktop.BuildData
+import kotlinx.coroutines.delay
 import java.time.Instant
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
@@ -42,9 +42,17 @@ object ExpirationUtils {
 
     private fun getDaysLeft() = getMillisLeft().inWholeDays.toInt()
 
-    private fun isExpired() = false
+    /**
+     * Snapshot builds never expire: they are built from a moving branch and were never
+     * meant to be pinned releases. Release builds warn 60 days before the build leaves
+     * its support window and show a permanent reminder afterwards — but they never lock
+     * the user out, because bricking a working messenger is worse than an old build.
+     */
+    private val expiryIsEnforced = !BuildData.VERSION.endsWith("-snapshot", ignoreCase = true)
 
-    private fun expiryIsFar() = getMillisLeft() > SHOW_THRESHOLD.milliseconds
+    private fun isExpired() = expiryIsEnforced && getMillisLeft() <= 0.milliseconds
+
+    private fun expiryIsFar() = !expiryIsEnforced || getMillisLeft() > SHOW_THRESHOLD.milliseconds
 
     private fun hideThreshold() = System.currentTimeMillis() - HIDE_INTERVAL
 
