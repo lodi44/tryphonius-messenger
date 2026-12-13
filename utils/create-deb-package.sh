@@ -55,8 +55,11 @@ echo "  every dependency resolves here ($(dpkg --print-architecture), Debian $(c
 
 echo
 echo "Smoke testing the packaged launcher ..."
-# /tmp is often mounted noexec, so unpack somewhere that can execute the launcher
-testdir=$(mktemp -d "${HOME}/.cache/tryphonius-pkgtest.XXXXXX")
+# /tmp is often mounted noexec, so unpack somewhere that can execute the launcher;
+# a fresh CI runner has no ~/.cache yet
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}"
+mkdir -p "$cache_dir"
+testdir=$(mktemp -d "$cache_dir/tryphonius-pkgtest.XXXXXX")
 trap 'rm -rf "$testdir"' EXIT
 dpkg-deb -x "$in_deb" "$testdir"
 "$testdir/opt/tryphonius/bin/Tryphonius" --version
