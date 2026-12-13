@@ -52,6 +52,12 @@ buildscript {
 
 allprojects {
     repositories {
+        // Google mirrors Maven Central and answers far more patiently than Central does
+        // itself; a release build should not fail because Central replied 429 to a freshly
+        // published artefact. Central stays as the fallback for anything the mirror lacks.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") {
+            name = "mavenCentralMirror"
+        }
         mavenCentral()
         google()
     }
