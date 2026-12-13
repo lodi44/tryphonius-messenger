@@ -31,15 +31,26 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OWNER_REPO="lodi44/tryphonius-messenger"
-TAG="v0.6.5"
-TITLE="Tryphonius 0.6.5"
-NOTES="$REPO_DIR/dist/RELEASE_NOTES-$TAG.md"
-DIST="$REPO_DIR/dist"
 API="https://api.github.com"
 
+# Version comes from the tag on HEAD, or from VERSION/TAG in the environment, so that a
+# release only needs a tag - the file names below are built from the same number.
+if [ -z "${TAG:-}" ]; then
+    TAG="$(git -C "$REPO_DIR" describe --tags --abbrev=0 2>/dev/null || true)"
+fi
+VERSION="${VERSION:-${TAG#v}}"
+if [ -z "${VERSION:-}" ]; then
+    echo "error: could not work out the version; tag the commit or set VERSION=x.y.z" >&2
+    exit 1
+fi
+TAG="v$VERSION"
+TITLE="Tryphonius $VERSION"
+NOTES="$REPO_DIR/dist/RELEASE_NOTES-$TAG.md"
+DIST="$REPO_DIR/dist"
+
 ASSETS=(
-    "tryphonius-ubuntu-24.04-x64-0.6.5-snapshot.deb"
-    "tryphonius-0.6.5-1-x86_64.pkg.tar.zst"
+    "tryphonius-ubuntu-24.04-x64-$VERSION-snapshot.deb"
+    "tryphonius-$VERSION-1-x86_64.pkg.tar.zst"
 )
 
 # ---------------------------------------------------------------- token handling
@@ -77,13 +88,17 @@ done
 if api "$API/repos/$OWNER_REPO/releases/tags/$TAG" | jq -e '.id' >/dev/null 2>&1; then
     echo "Release for tag $TAG exists already, syncing its content."
     RELEASE_ID=$(api "$API/repos/$OWNER_REPO/releases/tags/$TAG" | jq -r '.id')
-    PATCH=$(jq -n --arg title "$TITLE" --rawfile body "$NOTES" '{name: $title, body: $body}')
+    DRAFT=$(api "$API/repos/$OWNER_REPO/releases/tags/$TAG" | jq -r '.draft')
+    if [ "$DRAFT" = "true" ]; then echo "  it is a draft"; else echo "  it is already published"; fi
+    PATCH=$(jq -n --arg title "$TITLE" --rawfile body "$NOTES" '{name: $title, body: $body, draft: true}')
     api -X PATCH "$API/repos/$OWNER_REPO/releases/$RELEASE_ID" -d "$PATCH" >/dev/null
     echo "  name and description updated"
 else
-    echo "Creating release $TAG ..."
+    # A draft first: if an upload dies half way (this happens on slow uplinks), nobody
+    # sees a release whose assets are missing. It is published at the very end.
+    echo "Creating release $TAG as a draft ..."
     PAYLOAD=$(jq -n --arg tag "$TAG" --arg title "$TITLE" --rawfile body "$NOTES" \
-        '{tag_name: $tag, target_commitish: "main", name: $title, body: $body, draft: false, prerelease: false}')
+        '{tag_name: $tag, target_commitish: "main", name: $title, body: $body, draft: true, prerelease: false}')
     RESPONSE=$(api -X POST "$API/repos/$OWNER_REPO/releases" -d "$PAYLOAD")
     RELEASE_ID=$(echo "$RESPONSE" | jq -r '.id')
     if [ "$RELEASE_ID" = "null" ]; then
@@ -113,14 +128,33 @@ for file in "${ASSETS[@]}"; do
     fi
 
     echo "  uploading $name ($(( size / 1024 / 1024 )) MB) ..."
-    api -X POST "$UPLOAD_URL?name=$name" \
+    # Slow uplinks drop these transfers; retry, and give up early when the rate collapses
+    # instead of hanging for fifteen minutes.
+    if ! curl -sS -X POST "$UPLOAD_URL?name=$name" \
+        -H "Authorization: Bearer $GITHUB_TOKEN" \
+        -H "Accept: application/vnd.github+json" \
         -H "Content-Type: application/octet-stream" \
         --data-binary "@$DIST/$file" \
-        | jq -e '.state == "uploaded"' >/dev/null || {
-            echo "error: upload of $name failed" >&2
-            exit 1
-        }
+        --connect-timeout 30 \
+        --retry 5 --retry-delay 15 --retry-all-errors \
+        --speed-limit 30000 --speed-time 120 \
+        -w '\n  uploaded in %{time_total}s (%{speed_upload} B/s)' \
+        -o /tmp/gh-upload-response.json; then
+        echo "error: upload of $name failed" >&2
+        exit 1
+    fi
+    if ! jq -e '.state == "uploaded"' /tmp/gh-upload-response.json >/dev/null 2>&1; then
+        echo "error: upload of $name was rejected:" >&2
+        jq -r '.message? // .' /tmp/gh-upload-response.json >&2 || true
+        exit 1
+    fi
+    echo
 done
+
+# ---------------------------------------------------------------- publish
+echo
+echo "Publishing the draft ..."
+api -X PATCH "$API/repos/$OWNER_REPO/releases/$RELEASE_ID" -d '{"draft": false}' >/dev/null
 
 echo
 echo "Release published: https://github.com/$OWNER_REPO/releases/tag/$TAG"
