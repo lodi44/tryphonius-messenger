@@ -30,6 +30,7 @@ The week-1 batch below is **implemented** on top of `main`, verified with
 | C1 connection panel | done | Settings → Connections shows Tor, local network and mailbox state live, with a *Reconnect* action for Tor (`settings/SettingsViewModel.kt`, `settings/SettingDetails.kt`) |
 | C3 non-blocking transport hint | done | `ui/TransportStatusBanner.kt` above the content area when Tor is inactive (silent while connecting or deliberately disabled) |
 | C4 keyboard shortcuts | done | `Ctrl+Q`/`Ctrl+W` close, `F11` toggles maximised (`ui/BriarUi.kt`) |
+| B5 Tor posture audit | done (report) | `docs/analysis/tor-teardown.md`: torrc, cookie auth, ports 59050/59051 loopback-only, baked bridge lists, locale-based country, both binaries unmodified upstream. Follow-ups F1/F2/F5 need a bramble/onionwrapper patch |
 | C6 drag-and-drop attachments | done | `ui/ImageDropTarget.kt`: files dropped anywhere in the window reach the composer that is on screen (one window-level `TransferHandler`, the sink is registered by `ConversationInput`); only png/jpg/jpeg that really decode are accepted, everything else is refused with the normal "no drop" cursor. `ImageDropTargetTest` (11 tests) |
 
 Two additional bugs were found while implementing:
@@ -47,8 +48,8 @@ written with the directory at 0700, no uncaught exceptions, no update banner whi
 check is disabled.
 
 Still open after the second batch: A8 (only Linux CI exists — macOS packaging and signing need
-a real Mac to validate), B5 (Tor configuration posture lives in the bramble submodule and needs
-a fork of it, not a patch here), and the product work in WS-C: C2 (tray icon and notification
+a real Mac to validate), the bramble/onionwrapper side of B5 (the audit is done and documented,
+but F1/F2/F5 need a patch in those two upstream components), and the product work in WS-C: C2 (tray icon and notification
 click-through), C5 (search inside conversations), C8 (full accessibility audit), C9 (backup/export needs
 core changes). Signal that B8 needs a decision: the endpoint does not exist yet, so treat it as
 inert until someone publishes the version file.
@@ -113,7 +114,7 @@ review. Effort is S (<1 day), M (1–3 days), L (>3 days).
 | SEC2 | **HTML is parsed, never sanitised**: `Jsoup.parse(html)` walks whatever a contact sends. Harmless today because only text nodes are rendered, but unbounded size/nesting is a jank/DoS vector, and the parser is one feature away (images, spans) from becoming an injection surface. | `blog/HtmlText.kt:311`, comment at `:99-101` |
 | SEC3 | Clipboard: handshake links and pasted content persist indefinitely; the add-contact dialog **reads the clipboard automatically** on open (covert read / clipboard-hijack assist). | `contact/add/remote/AddContactDialog.kt:403-405`, `:328` |
 | SEC4 | Password held as `String` in a Compose state that is not cleared after successful login. | `login/LoginSubViewModel.kt:49-60` |
-| SEC5 | Tor control port defaults to the well-known `9051` with no user-facing warning that a local process could talk to a control port; SOCKS `9050`. Verify cookie auth + random port preference in bramble. | `Main.kt:80-89`, `utils/DesktopUtils.kt` consumers |
+| SEC5 | Tor control port: **reviewed, see `docs/analysis/tor-teardown.md`**. It is `59051` (SOCKS `59050`, override via `--control-port`), both bound to `127.0.0.1` only, with `CookieAuthentication 1` and a `0600` cookie in a `0700` directory — plain COOKIE auth, no password, no `SAFECOOKIE`. Residual risk is a same-user process, which could read the cookie either way. Remaining gap: the chosen ports are not logged or shown, so support cannot see them. | `AbstractTorWrapper` (onionwrapper 0.1.4), `bramble-api/.../TorConstants.java:12-13` |
 | SEC6 | Unencrypted `java.util.prefs` store is *correct today* (theme/lang/scale only) but undocumented and untested — a future "remember last view" key silently downgrades privacy. | `settings/UnencryptedSettingsImpl.kt:41-52`, `HACKING.md` |
 | SEC7 | No integrity check on the DB file permissions at startup (group/world-readable DB after a botched restore or a permissive umask). | `Main.kt:147`, `utils/FileUtils.kt` |
 | SEC8 | No auto-update and no security-advisory surface: stale Tor/lyrebird with known CVEs is the dominant real-world risk for a Tor app distributed as semi-official `.deb`/AppImage/MSI. | `README.md` (download section), `expiration/*` |
@@ -234,7 +235,13 @@ Clear `_password` on successful login and on dialog dismissal; add a
 "show password" toggle on the login and change-password screens (helps UX7 too);
 prefer `CharArray` in the dialog-to-manager handoff where the API allows.
 
-**B5. Tor/config posture review (M) — cross-repo with briar.**
+**B5. Tor/config posture review (M) — cross-repo with briar — AUDIT DONE, see `docs/analysis/tor-teardown.md`.**
+The torrc, the control channel, the bridge data and both native binaries were read end to
+end. The posture is sound (loopback-only, cookie auth, `DisableNetwork 1`, `SafeSocks 1`,
+unmodified upstream tor/lyrebird). Three follow-ups came out of it: connection padding is
+permanently off on desktop (F1, needs a bramble patch), `torrc`/`done` are written `0664`
+(F2), and tor's own log lines never reach the log file (F5, needs an onionwrapper fork).
+Original task text:
 Verify and, if needed, patch in `bramble-core`: cookie authentication on the control port,
 prefer an ephemeral control port, no world-writable torrc, log the chosen ports at INFO.
 Document the default ports in Settings → Connections, with a warning when a control port is

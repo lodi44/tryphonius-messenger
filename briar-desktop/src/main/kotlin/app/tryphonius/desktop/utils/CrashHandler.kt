@@ -19,6 +19,7 @@
 package app.tryphonius.desktop.utils
 
 import app.tryphonius.desktop.BuildData
+import app.tryphonius.desktop.Strings
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18nF
 import app.tryphonius.desktop.utils.KLoggerUtils.e
@@ -106,7 +107,7 @@ object CrashHandler {
 
     /** Renders the report that is shown to the user and written to disk. */
     internal fun describe(thread: Thread, throwable: Throwable): String = buildString {
-        appendLine("Briar Desktop crash report") // NON-NLS
+        appendLine("${Strings.APP_NAME} crash report") // NON-NLS
         appendLine("Versions: ${BuildData.VERSION} (${BuildData.GIT_HASH})") // NON-NLS
         appendLine(
             "System: ${System.getProperty("os.name")} ${System.getProperty("os.version")} " + // NON-NLS
