@@ -277,7 +277,11 @@ constructor(
                         // Only set when the user opted in and a newer release exists.
                         var availableUpdate by remember { mutableStateOf<String?>(null) }
                         LaunchedEffect(Unit) {
-                            availableUpdate = updateChecker.findUpdate(BuildData.VERSION)
+                            // Belt and braces: the update check must never be able to take
+                            // the window down (it already swallows its own errors).
+                            availableUpdate = runCatching {
+                                updateChecker.findUpdate(BuildData.VERSION)
+                            }.getOrNull()
                         }
                         availableUpdate?.let { version ->
                             UpdateBanner(
