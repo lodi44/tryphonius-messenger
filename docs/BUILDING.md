@@ -18,6 +18,15 @@ cd tryphonius-messenger
 
 If the submodule is missing later: `git submodule update --init --recursive`.
 
+## Local patches for the submodule
+
+`briar/` tracks upstream and cannot be pushed to from here, so the few changes this project
+needs in bramble are kept as patches in [`patches/`](../patches/README.md). Gradle applies
+them to the submodule's working tree before it compiles `:bramble-api`/`:bramble-core`, so a
+fresh clone (and CI) builds the same code that ships. Nothing to do by hand; if a patch no
+longer applies, the build stops with an error naming the file instead of silently building
+without it.
+
 ## Everyday commands
 
 ```bash

@@ -1,0 +1,78 @@
+diff --git a/bramble-core/src/main/java/org/briarproject/bramble/plugin/tor/TorPlugin.java b/bramble-core/src/main/java/org/briarproject/bramble/plugin/tor/TorPlugin.java
+index ab6ac6b44..a5e0af493 100644
+--- a/bramble-core/src/main/java/org/briarproject/bramble/plugin/tor/TorPlugin.java
++++ b/bramble-core/src/main/java/org/briarproject/bramble/plugin/tor/TorPlugin.java
+@@ -78,6 +78,7 @@ import static org.briarproject.bramble.api.plugin.TorConstants.REASON_BATTERY;
+ import static org.briarproject.bramble.api.plugin.TorConstants.REASON_MOBILE_DATA;
+ import static org.briarproject.bramble.plugin.tor.TorRendezvousCrypto.SEED_BYTES;
+ import static org.briarproject.bramble.util.IoUtils.tryToClose;
++import static org.briarproject.bramble.util.OsUtils.isAndroid;
+ import static org.briarproject.bramble.util.LogUtils.logException;
+ import static org.briarproject.bramble.util.PrivacyUtils.scrubOnion;
+ import static org.briarproject.bramble.util.StringUtils.isNullOrEmpty;
+@@ -479,6 +480,21 @@ class TorPlugin implements DuplexPlugin, EventListener {
+ 		}
+ 	}
+ 
++	/**
++	 * Connection padding hides circuit fingerprints at the cost of some
++	 * bandwidth. On Android it is tied to Wi-Fi and mains power, because both
++	 * the radio and the battery are scarce there. A desktop has neither
++	 * constraint and no mobile data at all, so padding stays on there -
++	 * reporting it as off (which the old rule did, since
++	 * {@link org.briarproject.bramble.api.network.NetworkStatus#isWifi()} is
++	 * always false outside Android) gives away more than the saved bandwidth
++	 * is worth.
++	 */
++	static boolean shouldEnableConnectionPadding(boolean isAndroid,
++			boolean wifi, boolean charging) {
++		return !isAndroid || (wifi && charging);
++	}
++
+ 	private void updateConnectionStatus(NetworkStatus status,
+ 			boolean charging) {
+ 		connectionStatusExecutor.execute(() -> {
+@@ -547,7 +563,8 @@ class TorPlugin implements DuplexPlugin, EventListener {
+ 					} else {
+ 						LOG.info("Not using bridges");
+ 					}
+-					if (wifi && charging) {
++					if (shouldEnableConnectionPadding(isAndroid(),
++							wifi, charging)) {
+ 						LOG.info("Enabling connection padding");
+ 						enableConnectionPadding = true;
+ 					} else {
+diff --git a/bramble-core/src/test/java/org/briarproject/bramble/plugin/tor/TorPluginTest.java b/bramble-core/src/test/java/org/briarproject/bramble/plugin/tor/TorPluginTest.java
+new file mode 100644
+index 000000000..3cb2603d3
+--- /dev/null
++++ b/bramble-core/src/test/java/org/briarproject/bramble/plugin/tor/TorPluginTest.java
+@@ -0,0 +1,28 @@
++package org.briarproject.bramble.plugin.tor;
++
++import org.junit.Test;
++
++import static org.briarproject.bramble.plugin.tor.TorPlugin.shouldEnableConnectionPadding;
++import static org.junit.Assert.assertFalse;
++import static org.junit.Assert.assertTrue;
++
++public class TorPluginTest {
++
++	@Test
++	public void testPaddingIsOnForDesktopWhateverThePowerState() {
++		// Desktops report neither Wi-Fi nor a charging battery, which is the
++		// combination that used to switch padding off for good.
++		assertTrue(shouldEnableConnectionPadding(false, false, false));
++		assertTrue(shouldEnableConnectionPadding(false, false, true));
++		assertTrue(shouldEnableConnectionPadding(false, true, false));
++		assertTrue(shouldEnableConnectionPadding(false, true, true));
++	}
++
++	@Test
++	public void testPaddingKeepsTheBatteryRuleOnAndroid() {
++		assertTrue(shouldEnableConnectionPadding(true, true, true));
++		assertFalse(shouldEnableConnectionPadding(true, true, false));
++		assertFalse(shouldEnableConnectionPadding(true, false, true));
++		assertFalse(shouldEnableConnectionPadding(true, false, false));
++	}
++}

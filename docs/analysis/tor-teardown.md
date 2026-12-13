@@ -138,7 +138,10 @@ here.
 
 ## 6. Findings
 
-**F1 — Connection padding is permanently off on desktop (privacy, actionable).**
+**F1 — Connection padding is permanently off on desktop (privacy) — FIXED.**
+Status: fixed by `patches/bramble-desktop-connection-padding.patch`, which turns padding on
+for every non-Android platform (Android keeps its battery rule) and is applied to the
+submodule by Gradle before it compiles.
 The torrc starts with `ConnectionPadding 0`; `TorPlugin` only turns padding on when
 `wifi && charging`. On desktop `BatteryManager.isCharging()` is hard-wired to `false`
 (`DefaultBatteryManagerModule` returns `() -> false`), so padding is *never* enabled —
