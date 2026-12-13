@@ -37,9 +37,11 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
@@ -49,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import app.tryphonius.desktop.theme.sendButton
 import app.tryphonius.desktop.ui.ColoredIconButton
 import app.tryphonius.desktop.ui.HorizontalDivider
+import app.tryphonius.desktop.ui.LocalImageDropTarget
 import app.tryphonius.desktop.ui.LocalWindowScope
 import app.tryphonius.desktop.utils.ImagePicker.pickImageUsingDialog
 import app.tryphonius.desktop.utils.ImageUtils.loadImageBitmap
@@ -86,6 +89,16 @@ fun ConversationInput(
     updateImage: (ImageBitmap?) -> Unit,
     onSend: () -> Unit,
 ) {
+    // Take over files that are dropped onto the window while this composer is open.
+    val dropTarget = LocalImageDropTarget.current
+    val currentUpdateImage = rememberUpdatedState(updateImage)
+    DisposableEffect(dropTarget) {
+        if (dropTarget == null) return@DisposableEffect onDispose {}
+        val sink: (ImageBitmap?) -> Unit = { currentUpdateImage.value(it) }
+        dropTarget.install(sink)
+        onDispose { dropTarget.uninstall(sink) }
+    }
+
     Column {
         HorizontalDivider()
         if (image != null) {

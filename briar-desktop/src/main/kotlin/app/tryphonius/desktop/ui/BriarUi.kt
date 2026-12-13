@@ -142,6 +142,7 @@ constructor(
     @Composable
     override fun start(onClose: () -> Unit) {
         val focusState = remember { WindowFocusState() }
+        val imageDropTarget = remember { ImageDropTarget() }
 
         // Restore the window geometry of the last session. Sizes are stored in dp so
         // that a change of the UI scale (or of the display density) keeps them sane.
@@ -181,6 +182,12 @@ constructor(
                 }
             },
         ) {
+            // Files dropped anywhere in the window go to the composer that is on screen.
+            DisposableEffect(window) {
+                val restore = installImageDrop(window, imageDropTarget)
+                onDispose { restore() }
+            }
+
             // changing the icon in the Composable itself automatically brings the window to front
             // see https://github.com/JetBrains/compose-jb/issues/1861
             // therefore the icon is set here on the AWT Window
@@ -282,6 +289,7 @@ constructor(
 
             CompositionLocalProvider(
                 LocalWindowScope provides this,
+                LocalImageDropTarget provides imageDropTarget,
                 LocalWindowFocusState provides focusState,
                 LocalViewModelProvider provides viewModelProvider,
                 LocalAvatarManager provides avatarManager,

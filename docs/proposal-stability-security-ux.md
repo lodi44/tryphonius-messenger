@@ -30,6 +30,7 @@ The week-1 batch below is **implemented** on top of `main`, verified with
 | C1 connection panel | done | Settings → Connections shows Tor, local network and mailbox state live, with a *Reconnect* action for Tor (`settings/SettingsViewModel.kt`, `settings/SettingDetails.kt`) |
 | C3 non-blocking transport hint | done | `ui/TransportStatusBanner.kt` above the content area when Tor is inactive (silent while connecting or deliberately disabled) |
 | C4 keyboard shortcuts | done | `Ctrl+Q`/`Ctrl+W` close, `F11` toggles maximised (`ui/BriarUi.kt`) |
+| C6 drag-and-drop attachments | done | `ui/ImageDropTarget.kt`: files dropped anywhere in the window reach the composer that is on screen (one window-level `TransferHandler`, the sink is registered by `ConversationInput`); only png/jpg/jpeg that really decode are accepted, everything else is refused with the normal "no drop" cursor. `ImageDropTargetTest` (11 tests) |
 
 Two additional bugs were found while implementing:
 
@@ -47,8 +48,8 @@ check is disabled.
 
 Still open after the second batch: A8 (only Linux CI exists — macOS packaging and signing need
 a real Mac to validate), B5 (Tor configuration posture lives in the bramble submodule and needs
-a fork of it, not a patch here), and the product work in WS-C: C2 (tray icon), C5 (search),
-C6 (drag and drop onto a conversation), C8 (full accessibility audit), C9 (backup/export needs
+a fork of it, not a patch here), and the product work in WS-C: C2 (tray icon and notification
+click-through), C5 (search inside conversations), C8 (full accessibility audit), C9 (backup/export needs
 core changes). Signal that B8 needs a decision: the endpoint does not exist yet, so treat it as
 inert until someone publishes the version file.
 
