@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="TestDeterministicConversationsKt" type="JetRunConfigurationType" nameIsGenerated="true">
-    <option name="MAIN_CLASS_NAME" value="org.briarproject.briar.desktop.TestDeterministicConversationsKt" />
+    <option name="MAIN_CLASS_NAME" value="app.tryphonius.desktop.TestDeterministicConversationsKt" />
     <module name="briar-desktop.briar-desktop.test" />
     <shortenClasspath name="NONE" />
     <method v="2">

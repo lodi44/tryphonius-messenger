@@ -52,7 +52,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
-import org.briarproject.briar.desktop.utils.PreviewUtils.preview
+import app.tryphonius.desktop.utils.PreviewUtils.preview
 
 // ExposedDropDownMenu is not yet available in JetBrains Compose
 // This is a reimplementation while waiting.

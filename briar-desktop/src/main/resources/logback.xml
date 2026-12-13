@@ -10,7 +10,7 @@
     <!-- possible log levels: TRACE, DEBUG, INFO, WARN and ERROR -->
 
     <logger name="org.briarproject.briar" level="INFO"/>
-    <logger name="org.briarproject.briar.desktop" level="INFO"/>
+    <logger name="app.tryphonius.desktop" level="INFO"/>
 
     <root level="INFO">
         <appender-ref ref="STDOUT"/>

@@ -327,7 +327,7 @@ B8 auto-update plumbing, C9 backup, B5 bramble patch if the audit finds gaps.
   (local only, opt-in).
 * **No silent telemetry:** A2/A3 are local-only; any crash reporting must be explicit opt-in,
   content-free, and documented — this is a privacy product.
-* **i18n:** every new string goes through `strings/BriarDesktop.properties` + Transifex
+* **i18n:** every new string goes through `strings/Tryphonius.properties` + Transifex
   (`.tx/config`); do not hardcode.
 * **Compose quirks:** threading rule from `HACKING.md` (no composable `State` in other
   threads) must be respected in A1/A7; use local snapshots.

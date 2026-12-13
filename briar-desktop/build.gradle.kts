@@ -18,7 +18,7 @@
 
 @file:Suppress("HardCodedStringLiteral")
 
-import org.briarproject.briar.desktop.os.currentOS
+import app.tryphonius.gradle.os.currentOS
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
@@ -30,7 +30,7 @@ plugins {
     id("java")
     id("idea")
     id("org.jlleitschuh.gradle.ktlint") version "10.1.0"
-    id("org.briarproject.briar.desktop.build-data-gradle-plugin")
+    id("app.tryphonius.build-data")
     id("com.github.ben-manes.versions") version "0.52.0"
 }
 
@@ -81,14 +81,14 @@ sourceSets {
 
 val versionCode = "0.6.5"
 val buildType = if (project.hasProperty("buildType")) project.properties["buildType"] else "snapshot"
-group = "app.briar.desktop"
+group = "app.tryphonius"
 version = "$versionCode-$buildType"
 val appVendor = "Sus Anntigoon"
 val appName = "Tryphonius"
 val appDescription = "Secure messaging, anywhere"
 
 buildData {
-    packageName = "org.briarproject.briar.desktop"
+    packageName = "app.tryphonius.desktop"
     windowsAumi = appName
 }
 
@@ -178,7 +178,7 @@ tasks.jar {
 
 pinpit.desktop {
     application {
-        mainClass = "org.briarproject.briar.desktop.MainKt"
+        mainClass = "app.tryphonius.desktop.MainKt"
         nativeDistributions {
             jvmVendor = "adoptium"
             jvmVersion = "17.0.14+7"
@@ -311,7 +311,7 @@ pinpit.desktop {
                 packageVersion = versionCode
                 iconFile.set(project.file("../assets/tryphonius.icns"))
                 appCategory = "public.app-category.social-networking"
-                bundleID = "org.briarproject.briar.desktop"
+                bundleID = "app.tryphonius.desktop"
                 distributableArchive {
                     format = "zip"
                     arch = "arm64"
@@ -336,7 +336,7 @@ tasks.create<Jar>("notificationTest") {
     archiveFileName.set("notificationTest.jar") // Version-agnostic name of the jar
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
-        attributes("Main-Class" to "org.briarproject.briar.desktop.notification.linux.TestNativeNotificationsKt")
+        attributes("Main-Class" to "app.tryphonius.desktop.notification.linux.TestNativeNotificationsKt")
     } // Provided we set it up in the application plugin configuration
     val sourcesTest = sourceSets.test.get()
     val contents = configurations.runtimeClasspath.get()

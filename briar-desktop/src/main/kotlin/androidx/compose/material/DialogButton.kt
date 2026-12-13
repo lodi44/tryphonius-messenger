@@ -19,9 +19,9 @@
 package androidx.compose.material
 
 import androidx.compose.runtime.Composable
-import org.briarproject.briar.desktop.theme.buttonTextNegative
-import org.briarproject.briar.desktop.theme.buttonTextPositive
-import org.briarproject.briar.desktop.utils.InternationalizationUtils
+import app.tryphonius.desktop.theme.buttonTextNegative
+import app.tryphonius.desktop.theme.buttonTextPositive
+import app.tryphonius.desktop.utils.InternationalizationUtils
 
 enum class ButtonType {
     NEUTRAL,

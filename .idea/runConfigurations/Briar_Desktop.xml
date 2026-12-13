@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Briar Desktop" type="JetRunConfigurationType">
-    <option name="MAIN_CLASS_NAME" value="org.briarproject.briar.desktop.MainKt" />
+    <option name="MAIN_CLASS_NAME" value="app.tryphonius.desktop.MainKt" />
     <module name="briar-desktop.briar-desktop.main" />
     <option name="PROGRAM_PARAMETERS" value="--debug" />
     <shortenClasspath name="NONE" />
