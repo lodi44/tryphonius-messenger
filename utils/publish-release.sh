@@ -20,6 +20,12 @@
 #   ./utils/publish-release.sh           # or: GITHUB_TOKEN=... ./utils/publish-release.sh
 #
 # After a successful run the token can be revoked; the file is not needed any more.
+#
+#   FORCE=1 ./utils/publish-release.sh   # replace already uploaded assets
+#
+# The release name and description are always synced from dist/RELEASE_NOTES-<tag>.md, and
+# existing assets with the same name are replaced only with FORCE=1 (otherwise identical
+# sizes are treated as already uploaded).
 
 set -euo pipefail
 
@@ -69,8 +75,11 @@ done
 
 # ---------------------------------------------------------------- release
 if api "$API/repos/$OWNER_REPO/releases/tags/$TAG" | jq -e '.id' >/dev/null 2>&1; then
-    echo "Release for tag $TAG exists already, adding missing assets to it."
+    echo "Release for tag $TAG exists already, syncing its content."
     RELEASE_ID=$(api "$API/repos/$OWNER_REPO/releases/tags/$TAG" | jq -r '.id')
+    PATCH=$(jq -n --arg title "$TITLE" --rawfile body "$NOTES" '{name: $title, body: $body}')
+    api -X PATCH "$API/repos/$OWNER_REPO/releases/$RELEASE_ID" -d "$PATCH" >/dev/null
+    echo "  name and description updated"
 else
     echo "Creating release $TAG ..."
     PAYLOAD=$(jq -n --arg tag "$TAG" --arg title "$TITLE" --rawfile body "$NOTES" \
@@ -95,11 +104,11 @@ for file in "${ASSETS[@]}"; do
         | jq -r --arg n "$name" '.[] | select(.name == $n) | "\(.id) \(.size)"')
     if [ -n "$existing" ]; then
         existing_size=${existing#* }
-        if [ "$existing_size" = "$size" ]; then
-            echo "  $name already uploaded ($size bytes) - skipping"
+        if [ "$existing_size" = "$size" ] && [ "${FORCE:-0}" != "1" ]; then
+            echo "  $name already uploaded ($size bytes) - skipping (FORCE=1 replaces it)"
             continue
         fi
-        echo "  removing incomplete upload of $name"
+        echo "  replacing existing asset $name"
         api -X DELETE "$API/repos/$OWNER_REPO/releases/assets/${existing%% *}" >/dev/null
     fi
 
