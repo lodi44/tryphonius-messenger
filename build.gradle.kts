@@ -107,6 +107,70 @@ val applySubmodulePatches by tasks.registering {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Keep the Android-only parts of the vendored submodule out of the checkout.
+//
+// This project builds a desktop app, so briar-android, bramble-android and the
+// mailbox's mailbox-android are never compiled (see settings.gradle.kts). Left
+// on disk they cost space and, worse, invite the assumption that an Android
+// rule found in them constrains the core - the connection-padding bug came
+// from exactly that. They are excluded with `git sparse-checkout` rather than
+// deleted, because a deletion only lasts until the next `git submodule update`.
+// ---------------------------------------------------------------------------
+val submoduleExclusions = listOf(
+    "/briar-android/",
+    "/bramble-android/",
+    "/.idea/runConfigurations/All_tests_in_bramble_android.xml",
+    "/.idea/runConfigurations/All_tests_in_briar_android.xml"
+)
+
+val mailboxExclusions = listOf(
+    "/mailbox-android/",
+    "/.run/_mailbox-android_test.run.xml"
+)
+
+val excludeSubmodulePaths by tasks.registering {
+    group = "build setup"
+    description = "Excludes the Android-only modules from the briar submodule checkout."
+    // the checkout is not tracked as an output, so always re-check
+    outputs.upToDateWhen { false }
+    doLast {
+        if (!File(submoduleDir, ".git").exists()) {
+            logger.warn("briar submodule is not checked out, skipping sparse checkout")
+            return@doLast
+        }
+        excludePaths(submoduleDir, submoduleExclusions, "briar")
+        val mailbox = File(submoduleDir, "briar-mailbox")
+        if (File(mailbox, ".git").exists()) {
+            excludePaths(mailbox, mailboxExclusions, "briar-mailbox")
+        }
+    }
+}
+
+fun excludePaths(dir: File, exclusions: List<String>, label: String) {
+    // "/*" includes everything at the root, every entry prefixed with "!"
+    // carves a path back out. Without the "!" these would be includes.
+    val wanted = (listOf("/*") + exclusions.map { "!$it" }).toSet()
+    if (currentSparseCheckoutPatterns(dir).containsAll(wanted)) {
+        logger.info("$label: Android-only paths are already excluded")
+        return
+    }
+    exec(dir, "git", "sparse-checkout", "set", "--no-cone", *wanted.toTypedArray())
+    logger.lifecycle("$label: excluded Android-only paths from the checkout")
+}
+
+fun currentSparseCheckoutPatterns(dir: File): Set<String> {
+    val process = ProcessBuilder("git", "sparse-checkout", "list")
+        .directory(dir)
+        .redirectErrorStream(true)
+        .start()
+    val out = process.inputStream.bufferedReader().readText()
+    // exits non-zero when the worktree is not sparse at all, which is the
+    // normal state of a fresh clone
+    if (process.waitFor() != 0) return emptySet()
+    return out.lines().map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+}
+
 fun gitApplySucceeds(dir: File, patch: File, reverseCheck: Boolean): Boolean {
     val args = mutableListOf("git", "apply")
     if (reverseCheck) args.add("--reverse")
@@ -129,10 +193,11 @@ fun exec(dir: File, vararg args: String) {
 }
 
 // bramble is compiled before the desktop module, so the patches have to be in
-// place before any of its sources are built.
+// place - and the Android-only sources out of the way - before any of its
+// sources are built.
 gradle.projectsEvaluated {
     for (path in listOf(":bramble-api", ":bramble-core")) {
         rootProject.project(path).tasks.matching { it.name.startsWith("compile") }
-            .configureEach { dependsOn(applySubmodulePatches) }
+            .configureEach { dependsOn(excludeSubmodulePaths, applySubmodulePatches) }
     }
 }
