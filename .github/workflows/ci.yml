@@ -108,25 +108,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Only the release notes and the version string are needed here, and neither
+      # needs the history or the submodule.
       - uses: actions/checkout@v7
-        with:
-          submodules: recursive
-          fetch-depth: 0
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Cache Gradle
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-release-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
-          restore-keys: gradle-release-${{ runner.os }}-
 
       - name: Work out the version
         id: version
@@ -142,11 +126,16 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Build .deb (Debian, installs on 13)
-        run: ./utils/create-deb-package.sh
-
-      - name: Build Arch package
-        run: ./utils/create-arch-package.sh
+      # The package job builds and smoke-tests both packages and uploads them as
+      # linux-packages. Building them a second time here only added a way for the
+      # release to fail on its own - it did, on a cold Gradle cache that could not
+      # resolve buildSrc's Kotlin plugin - and it published bytes other than the
+      # ones that were smoke-tested.
+      - name: Take the packages the package job built
+        uses: actions/download-artifact@v7
+        with:
+          name: linux-packages
+          path: dist
 
       - name: Publish release with both packages
         env:
