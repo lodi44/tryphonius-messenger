@@ -169,7 +169,7 @@ constructor(
                 // area and keep receiving, unless the user turned that off or the desktop
                 // has no tray to hide into.
                 if (AppTray.isInstalled && unencryptedSettings.closeToTray) {
-                    windowHolder.value?.isVisible = false
+                    dismissWindow(windowHolder.value)
                 } else {
                     onClose()
                 }
@@ -189,7 +189,7 @@ constructor(
                     event.isCtrlPressed && event.key == Key.W -> {
                         saveWindowGeometry(windowState)
                         if (AppTray.isInstalled && unencryptedSettings.closeToTray) {
-                            windowHolder.value?.isVisible = false
+                            dismissWindow(windowHolder.value)
                         } else {
                             onClose()
                         }
@@ -422,6 +422,36 @@ private val TRAY_LOG = KotlinLogging.logger("app.tryphonius.desktop.ui.AppTray")
  */
 internal fun restoredExtendedState(extendedState: Int): Int =
     extendedState and Frame.ICONIFIED.inv()
+
+/**
+ * Whether a desktop hands a click on a legacy XEmbed tray icon to the application.
+ *
+ * Plasma 6 does not: measured on Plasma 6.3.6 / kwin_x11, a left click on the icon reached
+ * the window manager's panel only and a right click opened the panel's own menu - no mouse
+ * event ever arrived in the app. See [dismissWindow] for the consequence.
+ */
+internal fun trayClickReachesApp(desktop: String?): Boolean {
+    val d = desktop?.uppercase() ?: return true
+    return !d.contains("KDE") && !d.contains("PLASMA")
+}
+
+/**
+ * Gets the window out of the way when the user closes it with "close to tray" enabled.
+ *
+ * Unmapping it is the nicer behaviour and stays the default, but it is only safe where a
+ * click on the tray icon can bring it back. Where that click is swallowed, hiding the window
+ * would leave a running messenger that nothing on screen points at, so the window is
+ * minimised instead: the taskbar entry stays and the window manager restores it itself.
+ */
+private fun dismissWindow(window: ComposeWindow?) {
+    window ?: return
+    if (trayClickReachesApp(System.getenv("XDG_CURRENT_DESKTOP"))) {
+        window.isVisible = false
+    } else {
+        window.extendedState = window.extendedState or Frame.ICONIFIED
+        TRAY_LOG.i { "Closed to the taskbar instead of the tray (desktop swallows tray clicks)" }
+    }
+}
 
 /**
  * Brings the window back after a click on the status area icon.

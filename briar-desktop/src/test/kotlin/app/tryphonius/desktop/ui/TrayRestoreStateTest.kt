@@ -9,6 +9,8 @@ package app.tryphonius.desktop.ui
 import java.awt.Frame
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 /**
  * A click on the status area icon has to bring the window back. The part of that which can
@@ -31,6 +33,21 @@ class TrayRestoreStateTest {
     fun testMaximisedWindowKeepsItsSize() {
         val maximisedAndIconified = Frame.MAXIMIZED_BOTH or Frame.ICONIFIED
         assertEquals(Frame.MAXIMIZED_BOTH, restoredExtendedState(maximisedAndIconified))
+    }
+
+    @Test
+    fun testPlasmaDoesNotHandOverTrayClicks() {
+        // measured: the click never reached the app on Plasma 6.3.6 / kwin_x11
+        assertFalse(trayClickReachesApp("KDE"))
+        assertFalse(trayClickReachesApp("plasma"))
+        assertFalse(trayClickReachesApp("KDE:Plasma"))
+    }
+
+    @Test
+    fun testOtherDesktopsKeepHidingToTheTray() {
+        assertTrue(trayClickReachesApp("GNOME"))
+        assertTrue(trayClickReachesApp("XFCE"))
+        assertTrue(trayClickReachesApp(null))
     }
 
     @Test
