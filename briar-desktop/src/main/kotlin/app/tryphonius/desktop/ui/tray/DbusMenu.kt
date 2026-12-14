@@ -52,7 +52,10 @@ internal class DbusMenu(
             )
             "org.freedesktop.DBus.Properties" -> return menuProperties(message)
             "com.canonical.dbusmenu" -> return when (message.member) {
-                "GetLayout" -> getLayout(message)
+                "GetLayout" -> {
+                    LOG.info { "Status area menu: layout requested" }
+                    getLayout(message)
+                }
                 "GetGroupProperties" -> getGroupProperties(message)
                 "GetProperty" -> getProperty(message)
                 "Event" -> event(message)
@@ -99,10 +102,11 @@ internal class DbusMenu(
 
     private fun getGroupProperties(message: DBusMessage): DBusReply {
         val reader = message.reader()
+        // 'ai' is an array, so its length is in bytes, not in elements.
         reader.align(4)
-        val count = reader.i32()
+        val byteLength = reader.i32()
         reader.align(4)
-        val ids = IntArray(count) { reader.i32() }
+        val ids = IntArray(byteLength / 4) { reader.i32() }
         val body = DBusWriter().apply {
             array(8) {
                 for (id in ids) {
@@ -139,6 +143,7 @@ internal class DbusMenu(
         val reader = message.reader()
         val id = reader.i32()
         val eventId = reader.str()
+        LOG.info { "Status area menu: item $id, event $eventId" }
         if (eventId == "clicked") {
             LOG.info { "Status area menu: entry $id clicked" }
             when (id) {

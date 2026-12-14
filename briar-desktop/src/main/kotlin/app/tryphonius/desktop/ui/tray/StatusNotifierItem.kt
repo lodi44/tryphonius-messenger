@@ -174,7 +174,10 @@ internal class StatusNotifierItem(
             "IconName" -> writer.str("")
             "IconThemePath" -> writer.str("")
             "Menu" -> writer.objectPath(DbusMenu.PATH)
-            "ItemIsMenu" -> writer.bool(true)
+            // false: a left click must reach Activate and show the window. With this true
+            // Plasma opens the context menu instead and Activate never arrives, which is
+            // exactly how the icon ended up doing nothing on a click.
+            "ItemIsMenu" -> writer.bool(false)
             "WindowId" -> writer.i32(0)
             "AttentionIconName" -> writer.str("")
             "IconPixmap" -> writer.iconPixmaps(if (unread) badgePixels else normalPixels)
