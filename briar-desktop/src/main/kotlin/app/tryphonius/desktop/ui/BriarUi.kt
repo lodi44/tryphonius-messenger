@@ -74,6 +74,7 @@ import app.tryphonius.desktop.ui.Screen.STARTUP
 import app.tryphonius.desktop.updates.UpdateChecker
 import app.tryphonius.desktop.utils.DesktopUtils.browseLinkIfSupported
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
+import app.tryphonius.desktop.utils.KLoggerUtils.i
 import app.tryphonius.desktop.utils.KLoggerUtils.w
 import app.tryphonius.desktop.utils.UiUtils.DensityDimension
 import app.tryphonius.desktop.viewmodel.ViewModelProvider
@@ -412,6 +413,8 @@ constructor(
     }
 }
 
+private val TRAY_LOG = KotlinLogging.logger("app.tryphonius.desktop.ui.AppTray")
+
 /**
  * The extended state a window should have after being raised from the tray: the same state
  * with the iconified bit cleared. Written as its own function because the bit has to go while
@@ -431,13 +434,28 @@ internal fun restoredExtendedState(extendedState: Int): Int =
  * flag is given up again on the next event queue turn, so the user's stacking is unchanged.
  */
 private fun raiseToFront(window: ComposeWindow) {
+    TRAY_LOG.i {
+        "Raising window: visible=${window.isVisible} showing=${window.isShowing} " +
+            "active=${window.isActive} extendedState=${window.extendedState}"
+    }
     val restored = restoredExtendedState(window.extendedState)
     if (restored != window.extendedState) window.extendedState = restored
     window.isVisible = true
     window.toFront()
     window.requestFocus()
-    if (!window.isAlwaysOnTop) {
-        window.isAlwaysOnTop = true
-        EventQueue.invokeLater { window.isAlwaysOnTop = false }
+    val wasOnTop = window.isAlwaysOnTop
+    if (!wasOnTop) window.isAlwaysOnTop = true
+    // setVisible(true) is asynchronous on X11: the map request is still in flight when the
+    // next lines run, so a toFront() issued here can be applied to a window that is not on
+    // screen yet and is then lost. Doing it once more from the event queue - after the map
+    // request had its turn - is what actually raises the window under KWin.
+    EventQueue.invokeLater {
+        window.toFront()
+        window.requestFocus()
+        if (!wasOnTop) window.isAlwaysOnTop = false
+        TRAY_LOG.i {
+            "Window after raise: visible=${window.isVisible} showing=${window.isShowing} " +
+                "active=${window.isActive}"
+        }
     }
 }

@@ -7,6 +7,7 @@
 package app.tryphonius.desktop.ui
 
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
+import app.tryphonius.desktop.utils.KLoggerUtils.i
 import app.tryphonius.desktop.utils.KLoggerUtils.w
 import io.github.oshai.kotlinlogging.KotlinLogging
 import java.awt.AWTException
@@ -66,7 +67,9 @@ object AppTray {
             iconNormal = normal
             iconBadge = badge
             val menu = PopupMenu()
-            MenuItem(i18n("tray.show")).apply { addActionListener { onShow() } }.also(menu::add)
+            MenuItem(i18n("tray.show"))
+                .apply { addActionListener { LOG.i { "Status area menu: show selected" }; onShow() } }
+                .also(menu::add)
             menu.addSeparator()
             MenuItem(i18n("tray.quit")).apply { addActionListener { onQuit() } }.also(menu::add)
 
@@ -74,11 +77,16 @@ object AppTray {
             icon.isImageAutoSize = true
             icon.addMouseListener(object : MouseAdapter() {
                 override fun mouseClicked(e: MouseEvent) {
+                    // Logged because whether a desktop tray forwards clicks at all is not
+                    // something this code can find out on its own - Plasma, for one, shows
+                    // legacy XEmbed icons but does not always hand the click to the app.
+                    LOG.i { "Status area icon clicked: button=${e.button} count=${e.clickCount}" }
                     if (e.button == MouseEvent.BUTTON1) onShow()
                 }
             })
             SystemTray.getSystemTray().add(icon)
             trayIcon = icon
+            LOG.i { "Status area icon installed" }
             true
         } catch (e: AWTException) {
             LOG.w(e) { "Could not install the tray icon" }
