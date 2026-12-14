@@ -439,13 +439,15 @@ internal fun trayClickReachesApp(desktop: String?): Boolean {
  * Gets the window out of the way when the user closes it with "close to tray" enabled.
  *
  * Unmapping it is the nicer behaviour and stays the default, but it is only safe where a
- * click on the tray icon can bring it back. Where that click is swallowed, hiding the window
- * would leave a running messenger that nothing on screen points at, so the window is
- * minimised instead: the taskbar entry stays and the window manager restores it itself.
+ * click on the tray icon can bring it back. A StatusNotifierItem always can, because the
+ * host calls `Activate` on it; a legacy XEmbed icon on Plasma cannot. Where the click is
+ * swallowed, hiding the window would leave a running messenger that nothing on screen
+ * points at, so the window is minimised instead: the taskbar entry stays and the window
+ * manager restores it itself.
  */
 private fun dismissWindow(window: ComposeWindow?) {
     window ?: return
-    if (trayClickReachesApp(System.getenv("XDG_CURRENT_DESKTOP"))) {
+    if (AppTray.usesStatusNotifier || trayClickReachesApp(System.getenv("XDG_CURRENT_DESKTOP"))) {
         window.isVisible = false
     } else {
         window.extendedState = window.extendedState or Frame.ICONIFIED
