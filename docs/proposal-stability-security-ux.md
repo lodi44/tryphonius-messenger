@@ -32,6 +32,7 @@ The week-1 batch below is **implemented** on top of `main`, verified with
 | C4 keyboard shortcuts | done | `Ctrl+Q`/`Ctrl+W` close, `F11` toggles maximised (`ui/BriarUi.kt`) |
 | B5 Tor posture fix (F1) | done | `patches/bramble-desktop-connection-padding.patch` + `TorPluginTest`: connection padding is on for non-Android platforms (it was off forever because `isWifi()` is always false outside Android), applied automatically to the submodule |
 | B5 Tor posture audit | done (report) | `docs/analysis/tor-teardown.md`: torrc, cookie auth, ports 59050/59051 loopback-only, baked bridge lists, locale-based country, both binaries unmodified upstream. Follow-ups F1/F2/F5 need a bramble/onionwrapper patch |
+| C2 runs in the background | done | `ui/AppTray.kt`: status-area icon with the unread badge, *Show*/*Quit* menu, Ctrl+W hides, Ctrl+Q quits, and the window close button hides instead of quitting unless the user turns it off (setting only offered when the desktop has a tray). Notification click-through is still open |
 | C6 drag-and-drop attachments | done | `ui/ImageDropTarget.kt`: files dropped anywhere in the window reach the composer that is on screen (one window-level `TransferHandler`, the sink is registered by `ConversationInput`); only png/jpg/jpeg that really decode are accepted, everything else is refused with the normal "no drop" cursor. `ImageDropTargetTest` (11 tests) |
 
 Two additional bugs were found while implementing:

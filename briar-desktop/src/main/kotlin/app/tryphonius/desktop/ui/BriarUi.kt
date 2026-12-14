@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.input.key.Key
@@ -153,11 +154,22 @@ constructor(
             else WindowPlacement.Floating,
         )
 
+        // The window is only reachable inside the content lambda, but closing and Ctrl+W are
+        // handled outside of it, so the reference is kept here.
+        val windowHolder = remember { mutableStateOf<ComposeWindow?>(null) }
+
         Window(
             title = Strings.APP_NAME,
             onCloseRequest = {
                 saveWindowGeometry(windowState)
-                onClose()
+                // Closing the window is not "stop being reachable": hide to the status
+                // area and keep receiving, unless the user turned that off or the desktop
+                // has no tray to hide into.
+                if (AppTray.isInstalled && unencryptedSettings.closeToTray) {
+                    windowHolder.value?.isVisible = false
+                } else {
+                    onClose()
+                }
             },
             state = windowState,
             // Window-level shortcuts. Compose Desktop handles text fields and dialogs
@@ -165,9 +177,19 @@ constructor(
             onPreviewKeyEvent = { event ->
                 if (event.type != KeyEventType.KeyDown) false
                 else when {
-                    event.isCtrlPressed && (event.key == Key.Q || event.key == Key.W) -> {
+                    // Ctrl+Q ends the app, Ctrl+W only closes the window into the tray.
+                    event.isCtrlPressed && event.key == Key.Q -> {
                         saveWindowGeometry(windowState)
                         onClose()
+                        true
+                    }
+                    event.isCtrlPressed && event.key == Key.W -> {
+                        saveWindowGeometry(windowState)
+                        if (AppTray.isInstalled && unencryptedSettings.closeToTray) {
+                            windowHolder.value?.isVisible = false
+                        } else {
+                            onClose()
+                        }
                         true
                     }
                     event.key == Key.F11 -> {
@@ -196,6 +218,29 @@ constructor(
             val iconBadge = painterResource("images/tryphonius_icon_badge.png") // NON-NLS
                 .toAwtImage(LocalDensity.current, LocalLayoutDirection.current, Size(32f, 32f))
 
+            windowHolder.value = window
+
+            // Status area icon: lets the app keep running with no window open.
+            DisposableEffect(window) {
+                AppTray.install(
+                    normal = iconNormal,
+                    badge = iconBadge,
+                    onShow = {
+                        window.isVisible = true
+                        window.toFront()
+                        window.requestFocus()
+                    },
+                    onQuit = {
+                        saveWindowGeometry(windowState)
+                        onClose()
+                    },
+                )
+                onDispose {
+                    AppTray.dispose()
+                    windowHolder.value = null
+                }
+            }
+
             DisposableEffect(Unit) {
 
                 val notificationCoolDown = 5.seconds.inWholeMilliseconds
@@ -214,6 +259,7 @@ constructor(
                     override fun windowGainedFocus(e: WindowEvent?) {
                         focusState.focused = true
                         window.iconImage = iconNormal
+                        AppTray.setUnread(false)
                     }
 
                     override fun windowLostFocus(e: WindowEvent?) {
@@ -261,6 +307,7 @@ constructor(
                         }
 
                         window.iconImage = iconBadge
+                        AppTray.setUnread(true)
                         val currentTime = System.currentTimeMillis()
                         if (currentTime - lastNotification > notificationCoolDown) {
                             if (configuration.visualNotifications)

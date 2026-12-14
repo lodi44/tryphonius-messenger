@@ -51,6 +51,7 @@ const val PREF_WINDOW_HEIGHT = "windowHeight" // NON-NLS
 const val PREF_WINDOW_MAXIMIZED = "windowMaximized" // NON-NLS
 const val PREF_CHECK_FOR_UPDATES = "checkForUpdates" // NON-NLS
 const val PREF_SKIPPED_UPDATE_VERSION = "skippedUpdateVersion" // NON-NLS
+const val PREF_CLOSE_TO_TRAY = "closeToTray" // NON-NLS
 
 /** Preference node of the previous branding, read once to migrate the UI settings. */
 private const val LEGACY_PREFS_NODE = "org/briarproject/briar/desktop/settings" // NON-NLS
@@ -132,6 +133,12 @@ class UnencryptedSettingsImpl(
     override var checkForUpdates by Entry(
         PREF_CHECK_FOR_UPDATES,
         false,
+        deserialize = { it.toBoolean() },
+    )
+
+    override var closeToTray by Entry(
+        PREF_CLOSE_TO_TRAY,
+        true,
         deserialize = { it.toBoolean() },
     )
 

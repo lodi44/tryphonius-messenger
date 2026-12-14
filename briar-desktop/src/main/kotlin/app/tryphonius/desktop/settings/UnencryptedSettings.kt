@@ -38,6 +38,12 @@ interface UnencryptedSettingsReadOnly {
     /** Whether the user allowed Briar to check for new releases on start. */
     val checkForUpdates: Boolean
 
+    /**
+     * Whether closing the window keeps the app running in the status area instead of
+     * quitting. A messenger that stops receiving once its window is closed is not one.
+     */
+    val closeToTray: Boolean
+
     /** Version the user dismissed the update banner for, or null. */
     val skippedUpdateVersion: String?
 
@@ -77,6 +83,7 @@ interface UnencryptedSettings : UnencryptedSettingsReadOnly {
     override var windowHeight: Int?
     override var windowMaximized: Boolean
     override var checkForUpdates: Boolean
+    override var closeToTray: Boolean
     override var skippedUpdateVersion: String?
 
     override val invalidateScreen: SingleStateEvent<Unit>

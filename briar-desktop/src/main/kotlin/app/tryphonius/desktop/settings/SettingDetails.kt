@@ -57,6 +57,7 @@ import app.tryphonius.desktop.settings.SettingsViewModel.NotificationProviderSta
 import app.tryphonius.desktop.settings.SettingsViewModel.TorNetworkMode
 import app.tryphonius.desktop.theme.warningBackground
 import app.tryphonius.desktop.theme.warningForeground
+import app.tryphonius.desktop.ui.AppTray
 import app.tryphonius.desktop.ui.Constants.HEADER_SIZE
 import app.tryphonius.desktop.utils.DesktopUtils.openDirectoryIfSupported
 import app.tryphonius.desktop.utils.InternationalizationUtils.i18n
@@ -257,6 +258,23 @@ fun SettingDetails(viewModel: SettingsViewModel) {
             SettingDetail(i18n("settings.actions.title")) {
                 val logDir = LogUtils.logDir
                 val checkForUpdates = viewModel.checkForUpdates.value
+                // Only offered when the desktop actually has a status area; otherwise the
+                // setting would promise background operation that cannot happen.
+                if (AppTray.isSupported) {
+                    val closeToTray = viewModel.closeToTray.value
+                    DetailItem(
+                        label = i18n("settings.actions.tray.title"),
+                        description = (
+                            if (closeToTray) i18n("access.settings.currently_enabled")
+                            else i18n("access.settings.currently_disabled")
+                            ) + ". " + i18n("settings.actions.tray.description")
+                    ) {
+                        Switch(
+                            checked = closeToTray,
+                            onCheckedChange = { viewModel.toggleCloseToTray() },
+                        )
+                    }
+                }
                 DetailItem(
                     label = i18n("settings.actions.updates.title"),
                     description = (

@@ -50,6 +50,7 @@ class UnencryptedSettingsImplTest {
         PREF_WINDOW_MAXIMIZED,
         PREF_CHECK_FOR_UPDATES,
         PREF_SKIPPED_UPDATE_VERSION,
+        PREF_CLOSE_TO_TRAY,
     )
     private val oldGeometry = mutableMapOf<String, String?>()
 
@@ -156,8 +157,9 @@ class UnencryptedSettingsImplTest {
             PREF_WINDOW_MAXIMIZED,
             PREF_CHECK_FOR_UPDATES,
             PREF_SKIPPED_UPDATE_VERSION,
+            PREF_CLOSE_TO_TRAY,
         )
-        assertEquals(8, keys.size, "the unencrypted key contract changed")
+        assertEquals(9, keys.size, "the unencrypted key contract changed")
     }
 
     @Test

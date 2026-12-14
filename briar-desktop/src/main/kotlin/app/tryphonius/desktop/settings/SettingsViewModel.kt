@@ -88,6 +88,9 @@ constructor(
     private val _checkForUpdates = mutableStateOf(unencryptedSettings.checkForUpdates)
     val checkForUpdates = _checkForUpdates.asState()
 
+    private val _closeToTray = mutableStateOf(unencryptedSettings.closeToTray)
+    val closeToTray = _closeToTray.asState()
+
     private val _changePasswordDialogVisible = mutableStateOf(false)
     val changePasswordDialogVisible = _changePasswordDialogVisible.asState()
 
@@ -239,6 +242,12 @@ constructor(
         val newValue = !_checkForUpdates.value
         _checkForUpdates.value = newValue
         briarExecutors.onIoThread { unencryptedSettings.checkForUpdates = newValue }
+    }
+
+    fun toggleCloseToTray() {
+        val newValue = !_closeToTray.value
+        _closeToTray.value = newValue
+        briarExecutors.onIoThread { unencryptedSettings.closeToTray = newValue }
     }
 
     fun showChangePasswordDialog() {
