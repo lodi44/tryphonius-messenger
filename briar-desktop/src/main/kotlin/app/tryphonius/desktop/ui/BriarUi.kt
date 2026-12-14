@@ -83,6 +83,8 @@ import org.briarproject.bramble.api.event.EventListener
 import org.briarproject.bramble.api.lifecycle.LifecycleManager
 import org.briarproject.bramble.api.lifecycle.LifecycleManager.LifecycleState.RUNNING
 import org.briarproject.bramble.api.lifecycle.event.LifecycleEvent
+import java.awt.EventQueue
+import java.awt.Frame
 import java.awt.event.WindowEvent
 import java.awt.event.WindowFocusListener
 import javax.annotation.concurrent.Immutable
@@ -225,11 +227,7 @@ constructor(
                 AppTray.install(
                     normal = iconNormal,
                     badge = iconBadge,
-                    onShow = {
-                        window.isVisible = true
-                        window.toFront()
-                        window.requestFocus()
-                    },
+                    onShow = { raiseToFront(window) },
                     onQuit = {
                         saveWindowGeometry(windowState)
                         onClose()
@@ -411,5 +409,35 @@ constructor(
         private val LOG = KotlinLogging.logger {}
         const val DEFAULT_WINDOW_WIDTH = 800
         const val DEFAULT_WINDOW_HEIGHT = 600
+    }
+}
+
+/**
+ * The extended state a window should have after being raised from the tray: the same state
+ * with the iconified bit cleared. Written as its own function because the bit has to go while
+ * the layout bits stay - un-minimising a maximised window must not silently un-maximise it.
+ */
+internal fun restoredExtendedState(extendedState: Int): Int =
+    extendedState and Frame.ICONIFIED.inv()
+
+/**
+ * Brings the window back after a click on the status area icon.
+ *
+ * `toFront()` on its own is not enough on most Linux window managers: for a window that does
+ * not hold focus it only marks the taskbar entry as urgent, and for an iconified window it
+ * does nothing at all. That is why clicking the icon looked like the click had been
+ * swallowed. Restoring the iconified state first and then briefly taking the window
+ * always-on-top is the sequence window managers reliably react to by raising the window; the
+ * flag is given up again on the next event queue turn, so the user's stacking is unchanged.
+ */
+private fun raiseToFront(window: ComposeWindow) {
+    val restored = restoredExtendedState(window.extendedState)
+    if (restored != window.extendedState) window.extendedState = restored
+    window.isVisible = true
+    window.toFront()
+    window.requestFocus()
+    if (!window.isAlwaysOnTop) {
+        window.isAlwaysOnTop = true
+        EventQueue.invokeLater { window.isAlwaysOnTop = false }
     }
 }
