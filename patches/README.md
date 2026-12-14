@@ -19,6 +19,14 @@ without it.
 |---|---|---|
 | `bramble-desktop-connection-padding.patch` | `TorPlugin`: connection padding is on for non-Android platforms, Android keeps the `wifi && charging` rule | `NetworkStatus.isWifi()` is hard-wired to `false` outside Android and the desktop `BatteryManager` never reports charging, so the old rule switched padding off permanently on every desktop. See `docs/analysis/tor-teardown.md`, finding F1. |
 
+## Not a patch: the Android-only paths
+
+`excludeSubmodulePaths` in the root `build.gradle.kts` keeps `briar-android`,
+`bramble-android` and `briar-mailbox/mailbox-android` out of the checkout with
+`git sparse-checkout`. That is a checkout setting, not a code change, so it is deliberately not
+a patch file. A patch would have to be regenerated on every submodule bump; a sparse-checkout
+exclusion survives the bump and only needs revisiting when upstream renames one of the paths.
+
 ## Adding a patch
 
 ```bash

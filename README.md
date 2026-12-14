@@ -133,6 +133,21 @@ More: [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/SECURITY.md](docs/SECURITY.md
 
 Requirements, artefact paths and troubleshooting: [docs/BUILDING.md](docs/BUILDING.md).
 
+### What the build does to the `briar/` submodule
+
+Two idempotent setup tasks run automatically before `:bramble-core` compiles. Both can also be
+run by hand.
+
+| Task | What it does | Why |
+|---|---|---|
+| `applySubmodulePatches` | applies every file in `patches/` to the submodule's working tree | the submodule tracks upstream, which this project cannot push to — see [patches/README.md](patches/README.md) |
+| `excludeSubmodulePaths` | keeps `briar-android`, `bramble-android` and `briar-mailbox/mailbox-android` out of the checkout via `git sparse-checkout` | this project ships no Android target, and those sources on disk invite the assumption that an Android rule in them constrains the core — the permanently-disabled connection padding came from exactly that misreading |
+
+`excludeSubmodulePaths` is deliberately a checkout setting and not a patch: a patch changes
+code, this changes which code is on disk at all. Because it is `git sparse-checkout`, it
+survives `git checkout` and `git submodule update`; a fresh clone needs no manual step once the
+build has run once.
+
 If you change dependencies, `gradle/verification-metadata.xml` has to be regenerated:
 
 ```bash
